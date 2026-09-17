@@ -1,22 +1,27 @@
-# Clevr — second design iteration
+# Clevr — cinematic iteration
 
-Paper Tiger-inspired dark editorial direction, rebuilt after the original Portfolio-Page folder was deleted.
+This branch explores a focused motion direction for Clevr while `main` remains the baseline.
+
+## Direction
+
+- Video-led hero with masked typography and scroll-linked growth.
+- Floating, sticky capsule navigation.
+- Sticky “What we do” sequence with four editorial chapters.
+- Original Clevr quote sequence with cinematic line reveals.
+- Short opening message and restrained scene transitions.
+- Inter Black for display and logo typography; Apple Garamond Black Italic with EB Garamond fallback for secondary editorial copy.
+
+The interaction language is informed by the approved references without reproducing their layouts, copy, or assets.
 
 ## Preview
 
-Run `python3 -m http.server 4174 --bind 127.0.0.1` from this directory.
+Run `python3 -m http.server 4174 --bind 127.0.0.1` and open `http://127.0.0.1:4174`.
 
-## Content and assets
+## Assets
 
-- `content/*.png`: recovered stills extracted from the original Porto, Le Scandinave and Idium films.
-- Original client videos were deleted; project overlays currently present still images.
-- Hero video: temporary Pexels footage, https://www.pexels.com/video/a-female-barista-grounding-coffee-beans-on-a-machine-4794515/ . This is stock footage, not Clevr client work. Remotely streamed; network required.
-- Client strip uses typeset names, not official logo files.
-- Fonts: Anton and DM Sans via Google Fonts.
-- `recovered-v1/`: recovered temporary source from the first iteration; original media dependencies are missing.
+- `content/*.png` are recovered Clevr project stills.
+- The hero uses temporary remote Pexels footage already present in the baseline; replace it with final Clevr film before launch.
 
-## Motion
+## Accessibility
 
-Native scroll with requestAnimationFrame updates: hero image-stack rotation, background scale, word emphasis and project-card fan. Pointer/keyboard project overlays use native dialog. Reduced-motion and pause controls disable the continuous scroll effects. Mobile simplifies the layout.
-
-No deployment or Git push performed.
+Reduced-motion preferences skip the loader, disable scroll transforms, and pause the hero video. The motion toggle provides an additional manual pause.
