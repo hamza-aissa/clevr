@@ -1,148 +1,57 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080908">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080908">
   <meta name="description" content="Clevr est une agence de communication et de croissance basée à Tunis.">
-  <title>Clevr — On capte. On crée. On fait grandir.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Clevr — Communication et croissance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
 </head>
 <body class="is-loading">
-  <div class="loader" aria-live="polite">
-    <div class="loader-center">
-      <p>Nous créons ce qui vous fait avancer.</p>
-      <div class="loader-state" aria-label="Chargement"><i></i></div>
-    </div>
-  </div>
+  <div class="loader" aria-live="polite"><div class="loader-center"><p>Nous créons ce qui vous fait avancer.</p><div class="loader-state" aria-label="Chargement"><i></i></div></div></div>
+  <header class="nav-shell"><div class="nav-bar">
+    <a class="wordmark" href="index.html" aria-label="Clevr, accueil">CLEVR.</a>
+    <nav id="site-nav" aria-label="Navigation principale"><a href="work.html">Projets</a><a href="index.html#services">Expertises</a><a href="about.html">Agence</a><a href="actualites.html">Actualités</a></nav>
+    <a class="nav-cta" href="#contact">Parlons-nous</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button>
+  </div></header>
 
-  <header class="nav-shell">
-    <div class="nav-bar">
-      <a class="wordmark" href="#top" aria-label="Clevr, accueil">CLEVR.</a>
-      <nav id="site-nav" aria-label="Navigation principale">
-        <a href="#work">Projets</a>
-        <a href="#services">Expertises</a>
-        <a href="#studio">Agence</a>
-      </nav>
-      <a class="nav-cta" href="#contact">Parlons-nous</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button>
-    </div>
-  </header>
+  <main class="page-frame" data-page="home">
+    <section class="hero" id="top" aria-labelledby="hero-title"><div class="hero-sticky">
+      <div class="hero-media"><video id="hero-video" src="https://videos.pexels.com/video-files/4794515/4794515-sd_960_506_25fps.mp4" muted loop playsinline poster="content/porto.png"></video><div class="hero-shade"></div></div>
+      <div class="hero-content"><h1 id="hero-title" aria-label="On capte. On crée. On fait grandir."><span class="title-mask"><span>On capte.</span></span><span class="title-mask"><span>On crée.</span></span><span class="title-mask title-grow"><span>On fait <em>grandir.</em></span></span></h1><p>Stratégie, contenu et diffusion.<br>Une seule direction : la croissance.</p></div>
+      <a class="scroll-cue" href="#statement"><span>Découvrir Clevr</span><i>↓</i></a><button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+    </div></section>
 
-  <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-sticky">
-        <div class="hero-media">
-          <video id="hero-video" src="https://videos.pexels.com/video-files/4794515/4794515-sd_960_506_25fps.mp4" muted loop playsinline poster="content/porto.png"></video>
-          <div class="hero-shade"></div>
-        </div>
-        <div class="hero-content">
-          <h1 id="hero-title" aria-label="On capte. On crée. On fait grandir.">
-            <span class="title-mask"><span>On capte.</span></span>
-            <span class="title-mask"><span>On crée.</span></span>
-            <span class="title-mask title-grow"><span>On fait <em>grandir.</em></span></span>
-          </h1>
-          <p>Stratégie, contenu et diffusion.<br>Une seule direction : la croissance.</p>
-        </div>
-        <a class="scroll-cue" href="#statement"><span>Découvrir Clevr</span><i>↓</i></a>
-        <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
-      </div>
+    <section class="statement reveal-section" id="statement"><h2>Nous transformons ce qui vous rend <em>singulier</em> en une présence qui compte.</h2><p>De la première idée à la dernière publication, nous relions création et performance sans perdre ce qui fait votre caractère.</p></section>
+
+    <section class="partners" aria-labelledby="partners-title">
+      <h2 id="partners-title">Nous avançons avec des marques qui soignent les détails.</h2>
+      <div class="partner-lines" aria-label="Partenaires Clevr"><div class="partner-line"><span>PORTO</span><span class="partner-scandi">Le Scandinave</span><span class="partner-idium">idium</span><span>PORTO</span><span class="partner-scandi">Le Scandinave</span><span class="partner-idium">idium</span></div><div class="partner-line reverse" aria-hidden="true"><span class="partner-idium">idium</span><span>PORTO</span><span class="partner-scandi">Le Scandinave</span><span class="partner-idium">idium</span><span>PORTO</span><span class="partner-scandi">Le Scandinave</span></div></div>
     </section>
 
-    <section class="statement reveal-section" id="statement" aria-labelledby="statement-title">
-      <h2 id="statement-title">Nous transformons ce qui vous rend <em>singulier</em> en une présence qui compte.</h2>
-      <p>De la première idée à la dernière publication, nous relions création et performance sans perdre ce qui fait votre caractère.</p>
-    </section>
-
-    <section class="work" id="work" aria-labelledby="work-title">
-      <div class="work-heading reveal-section">
-        <h2 id="work-title">Le travail<br><em>prend la parole.</em></h2>
-        <p>Trois regards. Trois façons de créer une présence qui reste.</p>
-      </div>
-
-      <article class="project project-wide" tabindex="0">
-        <div class="project-sticky">
-          <div class="project-media"><img src="content/porto.png" alt="Intérieur du café Porto"></div>
-          <div class="project-title"><h3>Porto</h3><p>Faire ressentir un lieu avant même d’y entrer.</p></div>
-        </div>
-      </article>
-
-      <article class="project project-tall" tabindex="0">
-        <div class="project-sticky">
-          <div class="project-media"><img src="content/scandinave.png" alt="Interview pour Le Scandinave" loading="lazy"></div>
-          <div class="project-title"><h3>Le Scandinave</h3><p>Créer du lien par la conversation.</p></div>
-        </div>
-      </article>
-
-      <article class="project project-offset" tabindex="0">
-        <div class="project-sticky">
-          <div class="project-media"><img src="content/idium.png" alt="Film de présentation Idium" loading="lazy"></div>
-          <div class="project-title"><h3>Idium</h3><p>Donner une présence claire à une idée forte.</p></div>
-        </div>
-      </article>
+    <section class="selected-work" id="work" aria-labelledby="selected-title">
+      <div class="selected-heading"><h2 id="selected-title">Projets sélectionnés</h2><a href="work.html">Voir tous les projets ↗</a></div>
+      <div class="carousel" aria-roledescription="carousel"><div class="carousel-track">
+        <article class="carousel-slide"><a href="project-porto.html" aria-label="Découvrir le projet Porto"><div class="carousel-media"><img src="content/porto.png" alt="Intérieur du café Porto"></div><div class="carousel-copy"><h3>Porto</h3><p>Faire ressentir un lieu avant même d’y entrer.</p></div></a></article>
+        <article class="carousel-slide"><a href="project-scandinave.html" aria-label="Découvrir le projet Le Scandinave"><div class="carousel-media"><img src="content/scandinave.png" alt="Interview pour Le Scandinave"></div><div class="carousel-copy"><h3>Le Scandinave</h3><p>Créer du lien par la conversation.</p></div></a></article>
+        <article class="carousel-slide"><a href="project-idium.html" aria-label="Découvrir le projet Idium"><div class="carousel-media"><img src="content/idium.png" alt="Film de présentation Idium"></div><div class="carousel-copy"><h3>Idium</h3><p>Donner une présence claire à une idée forte.</p></div></a></article>
+      </div><div class="carousel-controls"><button class="carousel-prev" type="button" aria-label="Projet précédent">←</button><div class="carousel-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div><button class="carousel-next" type="button" aria-label="Projet suivant">→</button></div></div>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
-      <div class="services-sticky">
-        <h2 id="services-title" class="sr-only">Nos expertises</h2>
-        <div class="service-panel active">
-          <div class="service-image"><img src="content/idium.png" alt=""></div>
-          <div class="service-copy"><h3>Stratégie</h3><p>Trouver l’angle juste, le message clair et le chemin qui transforme l’attention en action.</p></div>
-        </div>
-        <div class="service-panel">
-          <div class="service-image"><img src="content/porto.png" alt=""></div>
-          <div class="service-copy"><h3>Production</h3><p>Capter les gestes, la matière et l’énergie qui rendent votre marque impossible à confondre.</p></div>
-        </div>
-        <div class="service-panel">
-          <div class="service-image"><img src="content/scandinave.png" alt=""></div>
-          <div class="service-copy"><h3>Social</h3><p>Créer une présence vivante, régulière et pensée pour les codes de chaque plateforme.</p></div>
-        </div>
-        <div class="service-panel">
-          <div class="service-image service-image-last"><img src="content/porto.png" alt=""></div>
-          <div class="service-copy"><h3>Croissance</h3><p>Diffuser, mesurer et apprendre pour que chaque campagne fasse avancer la suivante.</p></div>
-        </div>
-      </div>
+      <div class="services-intro"><h2 id="services-title">Ce que nous faisons,<br><em>exactement.</em></h2></div>
+      <article class="service-card service-strategy"><div class="service-card-inner"><div class="service-text"><h3>Stratégie</h3><p>Trouver l’angle juste, le message clair et le chemin qui transforme l’attention en action.</p><a href="#contact">Construire votre direction ↗</a></div><div class="service-art service-art-strategy"><span></span><span></span><span></span></div></div></article>
+      <article class="service-card service-production"><div class="service-card-inner"><div class="service-text"><h3>Production</h3><p>Capter les gestes, la matière et l’énergie qui rendent votre marque impossible à confondre.</p><a href="#contact">Donner forme à votre idée ↗</a></div><div class="service-art service-art-production"><img src="content/porto.png" alt="Production visuelle pour Porto"></div></div></article>
+      <article class="service-card service-social"><div class="service-card-inner"><div class="service-text"><h3>Social</h3><p>Créer une présence vivante, régulière et pensée pour les usages de chaque plateforme.</p><a href="#contact">Créer une présence durable ↗</a></div><div class="service-art service-art-social"><img src="content/scandinave.png" alt="Contenu social pour Le Scandinave"><img src="content/idium.png" alt="Contenu social pour Idium"></div></div></article>
+      <article class="service-card service-growth"><div class="service-card-inner"><div class="service-text"><h3>Croissance</h3><p>Diffuser, mesurer et apprendre pour que chaque campagne fasse avancer la suivante.</p><a href="#contact">Faire avancer votre marque ↗</a></div><div class="service-art service-art-growth"><span>C</span></div></div></article>
     </section>
 
-    <section class="quote" aria-label="Notre conviction">
-      <div class="quote-sticky">
-        <blockquote>
-          <span class="quote-line">« Une marque ne grandit pas</span>
-          <span class="quote-line">parce qu’elle parle plus fort.</span>
-          <span class="quote-line">Elle grandit quand chaque idée,</span>
-          <span class="quote-line">chaque image et chaque action</span>
-          <span class="quote-line quote-final">avancent dans la même direction. »</span>
-        </blockquote>
-        <p class="quote-author">— Clevr</p>
-      </div>
-    </section>
+    <section class="quote" aria-label="Notre conviction"><div class="quote-sticky"><blockquote><span class="quote-line">« Une marque ne grandit pas</span><span class="quote-line">parce qu’elle parle plus fort.</span><span class="quote-line">Elle grandit quand chaque idée,</span><span class="quote-line">chaque image et chaque action</span><span class="quote-line quote-final">avancent dans la même direction. »</span></blockquote><p class="quote-author">— Clevr</p></div></section>
 
-    <section class="studio reveal-section" id="studio" aria-labelledby="studio-title">
-      <div class="studio-grid">
-        <h2 id="studio-title">Petite équipe.<br><em>Grande implication.</em></h2>
-        <div class="studio-copy">
-          <p>Née à Tunis en 2025, Clevr accompagne les marques dans leur communication, leur contenu et leur croissance.</p>
-          <p>Pas d’intermédiaire. Vous échangez avec les personnes qui pensent, tournent et font avancer votre projet.</p>
-        </div>
-      </div>
-    </section>
+    <section class="studio-teaser reveal-section"><h2>Petite équipe.<br><em>Grande implication.</em></h2><div><p>Née à Tunis en 2025, Clevr accompagne les marques dans leur communication, leur contenu et leur croissance.</p><a href="about.html">Découvrir l’agence ↗</a></div></section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p>Une idée, un projet, une ambition ?</p>
-      <a id="contact-title" class="contact-title" href="mailto:professionalchedly@gmail.com">
-        <span>Faisons</span><span><em>parler</em> de vous.</span><i>↗</i>
-      </a>
-      <div class="contact-links">
-        <a href="mailto:professionalchedly@gmail.com">Email ↗</a>
-        <a href="tel:+21628762120">+216 28 762 120 ↗</a>
-        <a href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">Instagram ↗</a>
-      </div>
-      <footer><a class="wordmark" href="#top">CLEVR.</a><span>Tunis, Tunisie · © 2026</span></footer>
-    </section>
+    <section class="contact" id="contact"><p>Une idée, un projet, une ambition ?</p><a class="contact-title" href="mailto:professionalchedly@gmail.com"><span>Faisons</span><span><em>parler</em> de vous.</span><i>↗</i></a><div class="contact-links"><a href="mailto:professionalchedly@gmail.com">Email ↗</a><a href="tel:+21628762120">+216 28 762 120 ↗</a><a href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">Instagram ↗</a></div><footer><a class="wordmark" href="index.html">CLEVR.</a><span>Tunis, Tunisie · © 2026</span></footer></section>
   </main>
 </body>
 </html>

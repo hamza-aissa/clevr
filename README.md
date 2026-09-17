@@ -7,10 +7,20 @@ This branch explores a focused motion direction for Clevr while `main` remains t
 - Quiet black loading screen with centered copy and a subtle loading line.
 - Video aperture expanding into a full-screen, scroll-responsive hero.
 - Floating sticky navigation that compresses smoothly while scrolling.
-- Media-led project scenes that grow into the viewport.
-- One continuous, sticky “What we do” sequence with four scroll-blended chapters.
+- Partner marquee using the three current Clevr client names.
+- Selected-work carousel with drag, arrow controls, and dedicated case-study routes.
+- Paper Tiger-inspired “What we do” sequence built from consecutive full-viewport sticky panels.
 - Original Clevr quote sequence with progressive focus and line reveals.
 - Inter for the interface and restrained display type; Apple Garamond Black Italic with EB Garamond fallback for selected emotional emphasis.
+- Shared 1.4-second page transition: the current page lifts and scales back while the destination rises from below.
+
+## Pages
+
+- `index.html`: homepage
+- `work.html`: complete project index
+- `about.html`: agency story
+- `actualites.html`: Clevr editorial notes
+- `project-porto.html`, `project-scandinave.html`, `project-idium.html`: project details
 
 The interaction language is informed by the approved references without reproducing their layouts, copy, or assets.
 
