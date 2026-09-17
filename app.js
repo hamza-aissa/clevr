@@ -3,32 +3,21 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const body = document.body;
   const loader = document.querySelector('.loader');
-  const loaderCount = document.querySelector('.loader-count');
   const navShell = document.querySelector('.nav-shell');
+  const navBar = document.querySelector('.nav-bar');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const motionToggle = document.querySelector('.motion-toggle');
   const hero = document.querySelector('.hero');
   const heroVideo = document.querySelector('#hero-video');
-  const services = document.querySelector('.services');
-  const serviceTitle = document.querySelector('.service-copy h2');
-  const serviceDescription = document.querySelector('.service-description');
-  const serviceCounter = document.querySelector('.service-counter');
-  const serviceFrames = [...document.querySelectorAll('.service-frame')];
-  const serviceLabels = [...document.querySelectorAll('.service-nav span')];
-  const quote = document.querySelector('.quote');
-  const quoteLines = [...document.querySelectorAll('.quote-line')];
   const projects = [...document.querySelectorAll('.project')];
   const revealSections = [...document.querySelectorAll('.reveal-section')];
-  const motionToggle = document.querySelector('.motion-toggle');
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navBar = document.querySelector('.nav-bar');
-  const servicesData = [
-    ['STRATÉGIE', 'Trouver l’angle juste, le message clair et le chemin qui transforme l’attention en action.'],
-    ['PRODUCTION', 'Capter les gestes, la matière et l’énergie qui rendent votre marque impossible à confondre.'],
-    ['SOCIAL', 'Créer une présence vivante, régulière et pensée pour les codes de chaque plateforme.'],
-    ['CROISSANCE', 'Diffuser, mesurer et apprendre pour que chaque campagne fasse avancer la suivante.']
-  ];
+  const services = document.querySelector('.services');
+  const servicePanels = [...document.querySelectorAll('.service-panel')];
+  const quote = document.querySelector('.quote');
+  const quoteLines = [...document.querySelectorAll('.quote-line')];
+  const quoteAuthor = document.querySelector('.quote-author');
   let paused = reduced.matches;
   let frame = 0;
-  let currentService = 0;
 
   const syncVideo = () => {
     const visible = hero.getBoundingClientRect().bottom > 0;
@@ -43,70 +32,59 @@
     syncVideo();
   };
 
-  if (reduced.matches) {
-    finishLoader();
-  } else {
-    const started = performance.now();
-    const loadTick = now => {
-      const progress = clamp((now - started) / 1450);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      loaderCount.textContent = String(Math.round(eased * 100)).padStart(2, '0');
-      loader.style.setProperty('--load', `${eased * 100}%`);
-      if (progress < 1) requestAnimationFrame(loadTick);
-      else finishLoader();
-    };
-    requestAnimationFrame(loadTick);
-  }
-
-  const setService = index => {
-    if (index === currentService) return;
-    currentService = index;
-    serviceTitle.classList.add('is-changing');
-    serviceDescription.classList.add('is-changing');
-    window.setTimeout(() => {
-      serviceTitle.textContent = servicesData[index][0];
-      serviceDescription.textContent = servicesData[index][1];
-      serviceCounter.textContent = `${String(index + 1).padStart(2,'0')} — 04`;
-      serviceTitle.classList.remove('is-changing');
-      serviceDescription.classList.remove('is-changing');
-    }, reduced.matches ? 0 : 220);
-    serviceFrames.forEach((item, i) => item.classList.toggle('active', i === index));
-    serviceLabels.forEach((item, i) => item.classList.toggle('active', i === index));
-  };
+  if (reduced.matches) finishLoader();
+  else window.setTimeout(finishLoader, 1900);
 
   const update = () => {
     frame = 0;
     const height = innerHeight;
+    const staticMotion = paused || reduced.matches;
     const heroRect = hero.getBoundingClientRect();
-    const heroProgress = reduced.matches || paused ? 0 : clamp(-heroRect.top / Math.max(1, heroRect.height - height));
+    const heroProgress = staticMotion ? 0 : clamp(-heroRect.top / Math.max(1, heroRect.height - height));
     hero.style.setProperty('--hero-progress', heroProgress);
-    navShell.classList.toggle('is-scrolled', scrollY > 60);
+    navShell.classList.toggle('is-scrolled', scrollY > 70);
 
     revealSections.forEach(section => {
       const rect = section.getBoundingClientRect();
-      const reveal = reduced.matches ? 1 : clamp((height * .86 - rect.top) / (height * .65));
+      const reveal = staticMotion ? 1 : clamp((height * .85 - rect.top) / (height * .62));
       section.style.setProperty('--reveal', reveal);
     });
 
     projects.forEach(project => {
       const rect = project.getBoundingClientRect();
-      const reveal = reduced.matches ? 1 : clamp((height * .92 - rect.top) / (height * .68));
-      project.style.setProperty('--project-reveal', reveal);
+      const progress = staticMotion ? 1 : clamp((height * .92 - rect.top) / (height * .72));
+      project.style.setProperty('--project-progress', progress);
     });
 
     const servicesRect = services.getBoundingClientRect();
     const servicesProgress = clamp(-servicesRect.top / Math.max(1, servicesRect.height - height));
-    services.style.setProperty('--services-progress', `${servicesProgress * 100}%`);
-    services.style.setProperty('--service-scale', 1 + Math.sin((servicesProgress % .25) * Math.PI * 4) * .025);
-    setService(Math.min(3, Math.floor(servicesProgress * 4)));
+    const servicePosition = servicesProgress * (servicePanels.length - 1);
+    const staticIndex = Math.round(servicePosition);
+    servicePanels.forEach((panel, index) => {
+      const distance = servicePosition - index;
+      const presence = staticMotion ? Number(index === staticIndex) : clamp(1 - Math.abs(distance) * 1.08);
+      const travel = staticMotion ? 0 : (index - servicePosition) * 90;
+      const blur = staticMotion ? 0 : Math.min(18, Math.abs(distance) * 14);
+      const scale = staticMotion ? 1 : 1 - Math.min(.025, Math.abs(distance) * .018);
+      const imageScale = 1.075 - presence * .035;
+      panel.style.setProperty('--presence', presence);
+      panel.style.setProperty('--travel', `${travel}px`);
+      panel.style.setProperty('--blur', `${blur}px`);
+      panel.style.setProperty('--panel-scale', scale);
+      panel.style.setProperty('--image-scale', imageScale);
+      panel.classList.toggle('active', presence > .5);
+    });
 
     const quoteRect = quote.getBoundingClientRect();
-    const quoteProgress = clamp(-quoteRect.top / Math.max(1, quoteRect.height - height));
-    quote.style.setProperty('--quote-progress', quoteProgress);
+    const quoteProgress = staticMotion ? 1 : clamp(-quoteRect.top / Math.max(1, quoteRect.height - height));
     quoteLines.forEach((line, index) => {
-      const lineReveal = reduced.matches ? 1 : .12 + .88 * clamp((quoteProgress - index * .11) / .24);
-      line.style.setProperty('--line-reveal', lineReveal);
+      const reveal = clamp((quoteProgress - index * .105) / .26);
+      line.style.setProperty('--line-opacity', .13 + reveal * .87);
+      line.style.setProperty('--line-blur', `${(1 - reveal) * 8}px`);
+      line.style.setProperty('--line-shift', `${(1 - reveal) * 25}px`);
+      if (line.classList.contains('quote-final')) line.style.setProperty('--final-scale', .96 + reveal * .04);
     });
+    quoteAuthor.style.setProperty('--author-opacity', clamp((quoteProgress - .72) / .18));
     syncVideo();
   };
 
@@ -134,6 +112,7 @@
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.querySelector('span').textContent = open ? 'Fermer' : 'Menu';
   });
+
   document.querySelectorAll('#site-nav a').forEach(link => link.addEventListener('click', () => {
     navBar.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');

@@ -3,24 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0a">
+  <meta name="theme-color" content="#080908">
   <meta name="description" content="Clevr est une agence de communication et de croissance basée à Tunis.">
   <title>Clevr — On capte. On crée. On fait grandir.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,800&family=Inter:wght@400;500;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
 <body class="is-loading">
   <div class="loader" aria-live="polite">
-    <div class="loader-top"><a class="wordmark" href="#top" aria-label="Clevr, accueil">CLEVR.</a><span>PORTFOLIO / 2026</span></div>
-    <div class="loader-message" aria-label="Clevr crée des marques en mouvement">
-      <span class="loader-line">DES IDÉES</span>
-      <span class="loader-line loader-serif">en mouvement.</span>
+    <div class="loader-center">
+      <p>Nous créons ce qui vous fait avancer.</p>
+      <div class="loader-state" aria-label="Chargement"><i></i></div>
     </div>
-    <div class="loader-bottom"><span>TUNIS · TUNISIE</span><span class="loader-count">00</span></div>
-    <div class="loader-progress"></div>
   </div>
 
   <header class="nav-shell">
@@ -31,7 +28,7 @@
         <a href="#services">Expertises</a>
         <a href="#studio">Agence</a>
       </nav>
-      <a class="nav-cta" href="#contact"><span class="nav-status"></span>Parlons-nous</a>
+      <a class="nav-cta" href="#contact">Parlons-nous</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><i></i></button>
     </div>
   </header>
@@ -43,108 +40,108 @@
           <video id="hero-video" src="https://videos.pexels.com/video-files/4794515/4794515-sd_960_506_25fps.mp4" muted loop playsinline poster="content/porto.png"></video>
           <div class="hero-shade"></div>
         </div>
-        <div class="hero-kicker"><span>AGENCE CRÉATIVE & CROISSANCE</span><span>TUNIS → PARTOUT</span></div>
-        <h1 id="hero-title" aria-label="On capte. On crée. On fait grandir.">
-          <span class="title-mask"><span>ON CAPTE.</span></span>
-          <span class="title-mask title-right"><span>ON CRÉE.</span></span>
-          <span class="title-mask title-grow"><span>ON FAIT <em>grandir.</em></span></span>
-        </h1>
-        <div class="hero-footer">
+        <div class="hero-content">
+          <h1 id="hero-title" aria-label="On capte. On crée. On fait grandir.">
+            <span class="title-mask"><span>On capte.</span></span>
+            <span class="title-mask"><span>On crée.</span></span>
+            <span class="title-mask title-grow"><span>On fait <em>grandir.</em></span></span>
+          </h1>
           <p>Stratégie, contenu et diffusion.<br>Une seule direction : la croissance.</p>
-          <a class="scroll-cue" href="#work"><span>Voir nos projets</span><i>↓</i></a>
-          <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
         </div>
+        <a class="scroll-cue" href="#statement"><span>Découvrir Clevr</span><i>↓</i></a>
+        <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
       </div>
     </section>
 
-    <section class="statement reveal-section" aria-labelledby="statement-title">
-      <div class="section-index"><span>00 / NOTRE RÔLE</span><span>CRÉER DU MOUVEMENT</span></div>
+    <section class="statement reveal-section" id="statement" aria-labelledby="statement-title">
       <h2 id="statement-title">Nous transformons ce qui vous rend <em>singulier</em> en une présence qui compte.</h2>
       <p>De la première idée à la dernière publication, nous relions création et performance sans perdre ce qui fait votre caractère.</p>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="section-index"><span>01 / PROJETS SÉLECTIONNÉS</span><span>IMAGE · CONTENU · CROISSANCE</span></div>
-      <div class="work-heading">
+      <div class="work-heading reveal-section">
         <h2 id="work-title">Le travail<br><em>prend la parole.</em></h2>
-        <p>Trois regards. Trois façons de créer<br>une présence qui reste.</p>
+        <p>Trois regards. Trois façons de créer une présence qui reste.</p>
       </div>
-      <div class="project-list">
-        <article class="project project-wide" tabindex="0">
-          <div class="project-media"><img src="content/porto.png" alt="Intérieur du café Porto" loading="lazy"></div>
-          <div class="project-meta"><span>01 / FILM DE MARQUE</span><h3>PORTO</h3><span>ATMOSPHÈRE & DÉSIR</span></div>
-        </article>
-        <article class="project project-tall" tabindex="0">
+
+      <article class="project project-wide" tabindex="0">
+        <div class="project-sticky">
+          <div class="project-media"><img src="content/porto.png" alt="Intérieur du café Porto"></div>
+          <div class="project-title"><h3>Porto</h3><p>Faire ressentir un lieu avant même d’y entrer.</p></div>
+        </div>
+      </article>
+
+      <article class="project project-tall" tabindex="0">
+        <div class="project-sticky">
           <div class="project-media"><img src="content/scandinave.png" alt="Interview pour Le Scandinave" loading="lazy"></div>
-          <div class="project-meta"><span>02 / CONTENU SOCIAL</span><h3>LE SCANDINAVE</h3><span>CONVERSATION & LIEN</span></div>
-        </article>
-        <article class="project project-offset" tabindex="0">
+          <div class="project-title"><h3>Le Scandinave</h3><p>Créer du lien par la conversation.</p></div>
+        </div>
+      </article>
+
+      <article class="project project-offset" tabindex="0">
+        <div class="project-sticky">
           <div class="project-media"><img src="content/idium.png" alt="Film de présentation Idium" loading="lazy"></div>
-          <div class="project-meta"><span>03 / CRÉATION VIDÉO</span><h3>IDIUM</h3><span>PRÉSENCE & VOIX</span></div>
-        </article>
-      </div>
+          <div class="project-title"><h3>Idium</h3><p>Donner une présence claire à une idée forte.</p></div>
+        </div>
+      </article>
     </section>
 
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services-sticky">
-        <div class="section-index"><span>02 / CE QUE NOUS FAISONS</span><span class="service-counter">01 — 04</span></div>
-        <div class="service-stage">
-          <div class="service-copy">
-            <p class="service-eyebrow">DE L'IDÉE À L'IMPACT</p>
-            <h2 id="services-title" aria-live="polite">STRATÉGIE</h2>
-            <p class="service-description">Trouver l’angle juste, le message clair et le chemin qui transforme l’attention en action.</p>
-          </div>
-          <div class="service-visual" aria-hidden="true">
-            <div class="service-frame frame-one active"><img src="content/idium.png" alt=""></div>
-            <div class="service-frame frame-two"><img src="content/porto.png" alt=""></div>
-            <div class="service-frame frame-three"><img src="content/scandinave.png" alt=""></div>
-            <div class="service-frame frame-four"><span>C.</span></div>
-          </div>
+        <h2 id="services-title" class="sr-only">Nos expertises</h2>
+        <div class="service-panel active">
+          <div class="service-image"><img src="content/idium.png" alt=""></div>
+          <div class="service-copy"><h3>Stratégie</h3><p>Trouver l’angle juste, le message clair et le chemin qui transforme l’attention en action.</p></div>
         </div>
-        <div class="service-nav" aria-hidden="true">
-          <span class="active">STRATÉGIE</span><span>PRODUCTION</span><span>SOCIAL</span><span>CROISSANCE</span>
+        <div class="service-panel">
+          <div class="service-image"><img src="content/porto.png" alt=""></div>
+          <div class="service-copy"><h3>Production</h3><p>Capter les gestes, la matière et l’énergie qui rendent votre marque impossible à confondre.</p></div>
         </div>
-        <div class="service-progress"><i></i></div>
+        <div class="service-panel">
+          <div class="service-image"><img src="content/scandinave.png" alt=""></div>
+          <div class="service-copy"><h3>Social</h3><p>Créer une présence vivante, régulière et pensée pour les codes de chaque plateforme.</p></div>
+        </div>
+        <div class="service-panel">
+          <div class="service-image service-image-last"><img src="content/porto.png" alt=""></div>
+          <div class="service-copy"><h3>Croissance</h3><p>Diffuser, mesurer et apprendre pour que chaque campagne fasse avancer la suivante.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="quote" aria-label="Notre conviction">
       <div class="quote-sticky">
-        <div class="quote-orbit" aria-hidden="true"></div>
         <blockquote>
           <span class="quote-line">« Une marque ne grandit pas</span>
-          <span class="quote-line quote-indent">parce qu’elle parle plus fort.</span>
+          <span class="quote-line">parce qu’elle parle plus fort.</span>
           <span class="quote-line">Elle grandit quand chaque idée,</span>
-          <span class="quote-line quote-indent">chaque image et chaque action</span>
-          <span class="quote-line">avancent dans la même direction. »</span>
+          <span class="quote-line">chaque image et chaque action</span>
+          <span class="quote-line quote-final">avancent dans la même direction. »</span>
         </blockquote>
-        <div class="quote-credit"><span>NOTRE CONVICTION</span><span>CLEVR AGENCY · TUNIS</span></div>
+        <p class="quote-author">— Clevr</p>
       </div>
     </section>
 
     <section class="studio reveal-section" id="studio" aria-labelledby="studio-title">
-      <div class="section-index"><span>03 / CLEVr, DE PRÈS</span><span>INDÉPENDANTE DEPUIS 2025</span></div>
       <div class="studio-grid">
-        <h2 id="studio-title">PETITE ÉQUIPE.<br><em>Grande implication.</em></h2>
+        <h2 id="studio-title">Petite équipe.<br><em>Grande implication.</em></h2>
         <div class="studio-copy">
-          <p>Née à Tunis, Clevr accompagne les marques dans leur communication, leur contenu et leur croissance.</p>
+          <p>Née à Tunis en 2025, Clevr accompagne les marques dans leur communication, leur contenu et leur croissance.</p>
           <p>Pas d’intermédiaire. Vous échangez avec les personnes qui pensent, tournent et font avancer votre projet.</p>
-          <span>PROXIMITÉ · AGILITÉ · RIGUEUR</span>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="section-index"><span>04 / COMMENÇONS</span><span>UNE IDÉE, UN PROJET, UNE AMBITION ?</span></div>
+      <p>Une idée, un projet, une ambition ?</p>
       <a id="contact-title" class="contact-title" href="mailto:professionalchedly@gmail.com">
-        <span>FAISONS</span><span><em>parler</em> DE VOUS.</span><i>↗</i>
+        <span>Faisons</span><span><em>parler</em> de vous.</span><i>↗</i>
       </a>
       <div class="contact-links">
-        <a href="mailto:professionalchedly@gmail.com">EMAIL ↗</a>
+        <a href="mailto:professionalchedly@gmail.com">Email ↗</a>
         <a href="tel:+21628762120">+216 28 762 120 ↗</a>
-        <a href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
+        <a href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">Instagram ↗</a>
       </div>
-      <footer><a class="wordmark" href="#top">CLEVR.</a><span>COMMUNICATION & CROISSANCE<br>TUNIS, TUNISIE</span><span>© 2026</span></footer>
+      <footer><a class="wordmark" href="#top">CLEVR.</a><span>Tunis, Tunisie · © 2026</span></footer>
     </section>
   </main>
 </body>
