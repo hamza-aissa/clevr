@@ -54,3 +54,7 @@ html.is-changing,html.is-changing body{overflow:hidden}.page-frame{position:rela
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.loader{display:none}body.is-loading{overflow:auto}.nav-shell,.title-mask>span{transform:none!important}.hero-media{clip-path:none!important}.hero-media video,.reveal-section h2,.reveal-section>p,.reveal-section>div,.quote-line,.service-art *,.work-stage-item{transform:none!important;filter:none!important}.page-frame.is-next-page{position:relative;height:auto;overflow:visible;clip-path:none}}
 .motion-paused .partner-line{animation-play-state:paused}
 .case-tags,.work-stage-count,.work-number{display:none}.work-project p,.home-news-card p{font-size:16px;line-height:1.55}
+
+/* Hero typography returns to the scale and placement of the main baseline. */
+.hero-content{inset:0 3vw;bottom:auto;display:block}.hero h1{position:absolute;top:27%;left:0;right:0;font-size:clamp(70px,10.5vw,175px);line-height:.9}.hero h1 .title-mask:nth-child(3){margin-top:20px;text-align:right}.hero-content>p{position:absolute;left:0;bottom:48px;padding:0}
+@media(max-width:800px){.hero-content{inset:0 5vw}.hero h1{top:30%;font-size:12.4vw;line-height:.92}.hero h1 .title-mask:nth-child(3){margin-top:24px}.hero-content>p{left:0;bottom:105px;margin:0}}
