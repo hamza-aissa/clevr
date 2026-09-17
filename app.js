@@ -9,8 +9,7 @@
   let frame = 0;
   let transitioning = false;
   let page = {};
-  let carouselIndex = 0;
-  let dragStart = null;
+  let activeWork = 0;
 
   const updateNavigation = url => {
     const current = new URL(url || location.href, location.href);
@@ -36,30 +35,23 @@
       quote: document.querySelector('.quote'),
       quoteLines: [...document.querySelectorAll('.quote-line')],
       quoteAuthor: document.querySelector('.quote-author'),
-      caseHero: document.querySelector('.case-hero'),
-      carousel: document.querySelector('.carousel'),
-      carouselTrack: document.querySelector('.carousel-track'),
-      carouselSlides: [...document.querySelectorAll('.carousel-slide')],
-      carouselDots: [...document.querySelectorAll('.carousel-dots i')]
+      workStage: document.querySelector('.work-stage'),
+      workItems: [...document.querySelectorAll('[data-work-item]')],
+      workMedia: [...document.querySelectorAll('[data-work-media]')],
+      workCount: document.querySelector('.work-stage-count b')
     };
-    carouselIndex = 0;
-    dragStart = null;
-    renderCarousel();
+    activeWork = 0;
+    setActiveWork(0);
     updateNavigation();
     schedule();
   };
 
-  const renderCarousel = () => {
-    if (!page.carouselTrack || !page.carouselSlides.length) return;
-    carouselIndex = Math.max(0, Math.min(page.carouselSlides.length - 1, carouselIndex));
-    const base = page.carouselSlides[0].offsetLeft;
-    const offset = page.carouselSlides[carouselIndex].offsetLeft - base;
-    page.carouselTrack.style.transform = `translate3d(${-offset}px,0,0)`;
-    page.carouselDots.forEach((dot, index) => dot.classList.toggle('active', index === carouselIndex));
-    const previous = document.querySelector('.carousel-prev');
-    const next = document.querySelector('.carousel-next');
-    if (previous) previous.disabled = carouselIndex === 0;
-    if (next) next.disabled = carouselIndex === page.carouselSlides.length - 1;
+  const setActiveWork = index => {
+    if (!page.workItems?.length) return;
+    activeWork = Math.max(0, Math.min(page.workItems.length - 1, index));
+    page.workItems.forEach((item, itemIndex) => item.classList.toggle('active', itemIndex === activeWork));
+    page.workMedia.forEach((media, mediaIndex) => media.classList.toggle('active', mediaIndex === activeWork));
+    if (page.workCount) page.workCount.textContent = String(activeWork + 1).padStart(2, '0');
   };
 
   const syncVideo = () => {
@@ -93,6 +85,17 @@
       card.style.setProperty('--panel-progress', progress);
     });
 
+    if (page.workItems.length && innerWidth > 800) {
+      let nearest = activeWork;
+      let distance = Infinity;
+      page.workItems.forEach((item, index) => {
+        const rect = item.getBoundingClientRect();
+        const current = Math.abs(rect.top + rect.height / 2 - height / 2);
+        if (current < distance) { distance = current; nearest = index; }
+      });
+      setActiveWork(nearest);
+    }
+
     if (page.quote) {
       const rect = page.quote.getBoundingClientRect();
       const progress = staticMotion ? 1 : clamp(-rect.top / Math.max(1, rect.height - height));
@@ -106,11 +109,6 @@
       page.quoteAuthor?.style.setProperty('--author-opacity', clamp((progress - .72) / .18));
     }
 
-    if (page.caseHero) {
-      const rect = page.caseHero.getBoundingClientRect();
-      const progress = staticMotion ? 0 : clamp(-rect.top / Math.max(1, rect.height - height));
-      page.caseHero.style.setProperty('--case-progress', progress);
-    }
     syncVideo();
   };
 
@@ -178,9 +176,6 @@
       schedule();
       return;
     }
-    if (button?.classList.contains('carousel-prev')) { carouselIndex -= 1; renderCarousel(); return; }
-    if (button?.classList.contains('carousel-next')) { carouselIndex += 1; renderCarousel(); return; }
-
     const link = event.target.closest('a');
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
     const url = new URL(link.href, location.href);
@@ -191,20 +186,17 @@
     transitionTo(url.href);
   });
 
-  document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('.carousel')) return;
-    dragStart = event.clientX;
+  document.addEventListener('pointerover', event => {
+    const item = event.target.closest('[data-work-item]');
+    if (item) setActiveWork(Number(item.dataset.workItem));
   });
-  document.addEventListener('pointerup', event => {
-    if (dragStart === null || !event.target.closest('.carousel')) { dragStart = null; return; }
-    const distance = event.clientX - dragStart;
-    if (Math.abs(distance) > 55) carouselIndex += distance < 0 ? 1 : -1;
-    dragStart = null;
-    renderCarousel();
+  document.addEventListener('focusin', event => {
+    const item = event.target.closest('[data-work-item]');
+    if (item) setActiveWork(Number(item.dataset.workItem));
   });
 
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', () => { renderCarousel(); schedule(); });
+  addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', schedule);
   addEventListener('popstate', () => transitionTo(location.href, false));
   reduced.addEventListener('change', () => { paused = reduced.matches; body.classList.toggle('motion-paused', paused); schedule(); });
