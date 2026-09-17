@@ -53,3 +53,4 @@ html.is-changing,html.is-changing body{overflow:hidden}.page-frame{position:rela
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.loader{display:none}body.is-loading{overflow:auto}.nav-shell,.title-mask>span{transform:none!important}.hero-media{clip-path:none!important}.hero-media video,.reveal-section h2,.reveal-section>p,.reveal-section>div,.quote-line,.service-art *,.work-stage-item{transform:none!important;filter:none!important}.page-frame.is-next-page{position:relative;height:auto;overflow:visible;clip-path:none}}
 .motion-paused .partner-line{animation-play-state:paused}
+.case-tags,.work-stage-count,.work-number{display:none}.work-project p,.home-news-card p{font-size:16px;line-height:1.55}
