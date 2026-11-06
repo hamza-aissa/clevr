@@ -10,6 +10,7 @@
   let transitioning = false;
   let page = {};
   let activeWork = 0;
+  let loadedPath = location.pathname;
 
   const updateNavigation = url => {
     const current = new URL(url || location.href, location.href);
@@ -25,6 +26,7 @@
   };
 
   const initPage = () => {
+    loadedPath = location.pathname;
     page = {
       main: document.querySelector('main.page-frame'),
       hero: document.querySelector('.hero'),
@@ -198,7 +200,11 @@
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   document.addEventListener('visibilitychange', schedule);
-  addEventListener('popstate', () => transitionTo(location.href, false));
+  addEventListener('popstate', () => {
+    // Let native fragment navigation scroll within the current document.
+    if (location.pathname === loadedPath) return;
+    transitionTo(location.href, false);
+  });
   reduced.addEventListener('change', () => { paused = reduced.matches; body.classList.toggle('motion-paused', paused); schedule(); });
 
   initPage();
