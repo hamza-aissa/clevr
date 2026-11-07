@@ -1,0 +1,1083 @@
+[
+  {
+    "slug": "marwen-riahi",
+    "name": "Marwen Riahi",
+    "group": "marwen",
+    "date": "Depuis avril 2026",
+    "status": "Contenus publiés",
+    "services": "Montage · Éditorial · Carrousels",
+    "tagline": "Donner une seconde vie aux prises de parole.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "L’accompagnement de Marwen Riahi part d’une matière déjà existante : ses interventions et prises de parole. Clevr travaille leur adaptation aux réseaux sociaux à travers la sélection des extraits, le montage de clips courts et l’organisation éditoriale des publications.",
+      "Les thèmes abordés sont également déclinés en carrousels, pour proposer plusieurs façons de découvrir un même sujet. Cette réutilisation éditoriale cherche à préserver le sens du propos tout en l’adaptant à des formats plus courts et à une lecture sur mobile. Des carrousels sont documentés comme publiés. Des scripts face caméra complètent le travail d’écriture, sans être confondus avec les contenus déjà tournés ou diffusés."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "marwen",
+        "kind": "video",
+        "src": "content/portfolio/marwen/nodhj-3atifi.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 50.784067,
+        "poster": "content/portfolio/marwen/nodhj-3atifi-poster.jpg",
+        "bytes": 3041463,
+        "caption": "La maturité affective"
+      },
+      {
+        "group": "marwen",
+        "kind": "video",
+        "src": "content/portfolio/marwen/reel-psy-khiyena-v1-0.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 45.278583,
+        "poster": "content/portfolio/marwen/reel-psy-khiyena-v1-0-poster.jpg",
+        "bytes": 3974454,
+        "caption": "Prise de parole — extrait monté"
+      },
+      {
+        "group": "marwen",
+        "kind": "video",
+        "src": "content/portfolio/marwen/enti-lghalet-wena-dima-shih.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 57.791067,
+        "poster": "content/portfolio/marwen/enti-lghalet-wena-dima-shih-poster.jpg",
+        "bytes": 3684565,
+        "caption": "Les relations — extrait monté"
+      },
+      {
+        "group": "marwen",
+        "kind": "image",
+        "src": "content/portfolio/marwen/photo-de-profil-de-marwen.webp",
+        "width": 980,
+        "height": 980,
+        "bytes": 128604,
+        "caption": "photo de profil de marwen"
+      }
+    ],
+    "logo": {
+      "placeholder": true,
+      "name": "Marwen Riahi",
+      "initials": "MR",
+      "background": "#eef0e9"
+    }
+  },
+  {
+    "slug": "ishri",
+    "name": "Ishri",
+    "group": "ishri",
+    "date": "À partir d’avril 2026",
+    "status": "Reels produits et publiés",
+    "services": "Stratégie · Scripting · Production",
+    "tagline": "Le e-commerce, à partir du quotidien des vendeurs.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Ishri est une plateforme e-commerce destinée aux vendeurs tunisiens, permettant de présenter une boutique ou un catalogue et de centraliser la gestion des commandes. Le défi éditorial était de rendre cette solution concrète en partant des situations rencontrées par les vendeurs sur Instagram et WhatsApp.",
+      "Clevr est intervenu sur le positionnement, la stratégie de contenu, le storytelling et l’écriture des scénarios. Les axes retenus associaient problèmes de terrain, pédagogie, récit du fondateur et présentation de la solution. L’accompagnement a donné lieu à la production et à la publication de reels. L’approche cherchait à relier les usages de la plateforme à des besoins compréhensibles, plutôt qu’à présenter une simple liste de fonctionnalités."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/eni-rhouma-v2-0.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 21.633333,
+        "poster": "content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg",
+        "bytes": 4320304,
+        "caption": "Présentation du fondateur"
+      },
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/reel-4-vf.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 107.166667,
+        "poster": "content/portfolio/ishri/reel-4-vf-poster.jpg",
+        "bytes": 7452978,
+        "caption": "Ishri — format court"
+      },
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/reel-c-est-quoi-ishri-vf.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 79.424,
+        "poster": "content/portfolio/ishri/reel-c-est-quoi-ishri-vf-poster.jpg",
+        "bytes": 10685721,
+        "caption": "C’est quoi Ishri ?"
+      },
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/rhouma-vf.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 66.8,
+        "poster": "content/portfolio/ishri/rhouma-vf-poster.jpg",
+        "bytes": 10265626,
+        "caption": "La parole du fondateur"
+      },
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/rush-hour-versio-arab.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 40.133333,
+        "poster": "content/portfolio/ishri/rush-hour-versio-arab-poster.jpg",
+        "bytes": 5763044,
+        "caption": "Les commandes au quotidien"
+      },
+      {
+        "group": "ishri",
+        "kind": "video",
+        "src": "content/portfolio/ishri/vf-reel-1-month-2-final.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 44.970667,
+        "poster": "content/portfolio/ishri/vf-reel-1-month-2-final-poster.jpg",
+        "bytes": 4628759,
+        "caption": "Un nouveau format pour Ishri"
+      },
+      {
+        "group": "ishri",
+        "kind": "image",
+        "src": "content/portfolio/ishri/logo-ishri.webp",
+        "width": 1408,
+        "height": 768,
+        "bytes": 49648,
+        "caption": "logo ishri"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/ishri.png",
+      "background": "#f7f7f1",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "laffa",
+    "name": "Laffa",
+    "group": "laffa",
+    "date": "Février–août 2026",
+    "status": "Vidéos réalisées",
+    "services": "Stratégie · Scripting · Vidéo sociale",
+    "tagline": "Des produits, de l’humour et une présence reconnaissable.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Laffa souhaitait construire une présence sociale reconnaissable pour son enseigne de restauration rapide. Le travail de Clevr a porté sur la stratégie de contenu, les concepts et les scénarios, puis sur la production de vidéos courtes. La réflexion a également abordé le nom de marque et la manière de présenter l’enseigne.",
+      "Les axes préparés associaient la mise en avant des produits — chapati, mlewi et malfouf — à des formats humoristiques, des challenges et des saynètes. L’intention était de montrer l’offre sans réduire la communication à une succession de présentations commerciales. Les publications documentées traduisent cette approche en alternant présentation produit, accroches et divertissement, avec un langage adapté aux réseaux sociaux."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/chappati-mahdia.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 10.466667,
+        "poster": "content/portfolio/laffa/chappati-mahdia-poster.jpg",
+        "bytes": 1477740,
+        "caption": "Chappati mahdia"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/ena-l-boss.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 21.3,
+        "poster": "content/portfolio/laffa/ena-l-boss-poster.jpg",
+        "bytes": 3469880,
+        "caption": "Ena l boss"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/laffa-final-product-conematique.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 28.733333,
+        "poster": "content/portfolio/laffa/laffa-final-product-conematique-poster.jpg",
+        "bytes": 5759803,
+        "caption": "Laffa final product conematique"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/laffa-firstvid-vf-modified.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 9.033333,
+        "poster": "content/portfolio/laffa/laffa-firstvid-vf-modified-poster.jpg",
+        "bytes": 1970783,
+        "caption": "Laffa firstvid  modified"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/micro-trorr-vf.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 33.2,
+        "poster": "content/portfolio/laffa/micro-trorr-vf-poster.jpg",
+        "bytes": 8091681,
+        "caption": "Micro trorr"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/noknes-laffa-reel-3.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 9.166667,
+        "poster": "content/portfolio/laffa/noknes-laffa-reel-3-poster.jpg",
+        "bytes": 1473715,
+        "caption": "Noknes laffa reel 3"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/pov-reel.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 11.533333,
+        "poster": "content/portfolio/laffa/pov-reel-poster.jpg",
+        "bytes": 1633013,
+        "caption": "Pov reel"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/reel-dhamir-vf.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 19.133333,
+        "poster": "content/portfolio/laffa/reel-dhamir-vf-poster.jpg",
+        "bytes": 2379993,
+        "caption": "Reel dhamir"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/sabri-yahki.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 30.266667,
+        "poster": "content/portfolio/laffa/sabri-yahki-poster.jpg",
+        "bytes": 4259110,
+        "caption": "Sabri yahki"
+      },
+      {
+        "group": "laffa",
+        "kind": "video",
+        "src": "content/portfolio/laffa/time-break.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 12.866667,
+        "poster": "content/portfolio/laffa/time-break-poster.jpg",
+        "bytes": 1684131,
+        "caption": "Time break"
+      },
+      {
+        "group": "laffa",
+        "kind": "image",
+        "src": "content/portfolio/laffa/laffa-logo.webp",
+        "width": 999,
+        "height": 999,
+        "bytes": 112646,
+        "caption": "laffa logo"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/laffa.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "first-step-immobiliere",
+    "name": "First Step Immobilière",
+    "group": "first-step",
+    "date": "Janvier–mai 2026",
+    "status": "Contenus réalisés",
+    "services": "Stratégie · Vidéo · Photographie",
+    "tagline": "Faire percevoir la qualité des biens à l’écran.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Pour First Step Immobilière, l’enjeu était de rapprocher la qualité des biens de la perception digitale de l’agence. Le contenu devait permettre de se projeter dans un lieu et rassurer avant une prise de contact, plutôt que se limiter à une succession de caractéristiques techniques.",
+      "Clevr a travaillé la stratégie éditoriale, l’écriture des scénarios et la mise en valeur des biens. Les contenus documentés associent visites vidéo, présentation d’un appartement avec voix off, photographies et carrousels. L’atmosphère, la lumière et les détails servent à raconter un cadre de vie. Des sujets éducatifs sur l’investissement immobilier et le choix d’une agence complètent les présentations, en associant découverte des biens et information utile."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/12-milliards-video-100k-lac.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 89.344,
+        "poster": "content/portfolio/first-step/12-milliards-video-100k-lac-poster.jpg",
+        "bytes": 18916495,
+        "caption": "Visite d’un bien au Lac"
+      },
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/comment-investir.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 62.485333,
+        "poster": "content/portfolio/first-step/comment-investir-poster.jpg",
+        "bytes": 4576753,
+        "caption": "Investir dans l’immobilier"
+      },
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/expo.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 40.512,
+        "poster": "content/portfolio/first-step/expo-poster.jpg",
+        "bytes": 8458567,
+        "caption": "Présentation d’un penthouse à Gammarth"
+      },
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/bts-pain.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 13.077333,
+        "poster": "content/portfolio/first-step/bts-pain-poster.jpg",
+        "bytes": 2033073,
+        "caption": "Dans les coulisses du tournage"
+      },
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/terrain-marsa-saada.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 33.6,
+        "poster": "content/portfolio/first-step/terrain-marsa-saada-poster.jpg",
+        "bytes": 6148778,
+        "caption": "Terrain à La Marsa Saada"
+      },
+      {
+        "group": "first-step",
+        "kind": "video",
+        "src": "content/portfolio/first-step/villa-8-expo-with-reem.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 24.704,
+        "poster": "content/portfolio/first-step/villa-8-expo-with-reem-poster.jpg",
+        "bytes": 4194763,
+        "caption": "Présentation d’une villa"
+      },
+      {
+        "group": "first-step",
+        "kind": "image",
+        "src": "content/portfolio/first-step/logo-first-step-immobiliere.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 17994,
+        "caption": "logo first step immobiliere"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/first-step-immobiliere.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "remember-me",
+    "name": "Dexon",
+    "group": "remember-me",
+    "date": "Juin 2026",
+    "status": "Shooting et teaser réalisés",
+    "services": "Direction créative · Photo · Vidéo",
+    "tagline": "Un univers photo et vidéo pour Remember Me, un produit Dexon.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Pour Dexon, Clevr a travaillé un univers visuel associant streetwear et inspiration old money autour du produit Remember Me. Les vêtements, notamment les t-shirts oversize noirs et blancs, constituent le point de départ de la direction créative.",
+      "Le travail photographique a été préparé à partir de références, de poses solo et duo et d’une attention aux détails des pièces. Le projet comprend également l’écriture et les prises de vue d’un teaser de lancement. Le scénario exploite un décor de garage et une transition entre le noir et le blanc pour placer le vêtement au centre de la mise en scène. L’intervention associe ainsi préparation créative, shooting et conception vidéo dans un même langage de marque."
+    ],
+    "note": "Teaser et photographies présentés ci-dessous. La diffusion finale du teaser n’est pas précisée.",
+    "media": [
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00358.webp",
+        "width": 3842,
+        "height": 5124,
+        "bytes": 213248,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00365.webp",
+        "width": 3885,
+        "height": 5277,
+        "bytes": 221276,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00411.webp",
+        "width": 4000,
+        "height": 6000,
+        "bytes": 182252,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00413.webp",
+        "width": 3935,
+        "height": 5310,
+        "bytes": 202698,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00414.webp",
+        "width": 4000,
+        "height": 6000,
+        "bytes": 208332,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00437.webp",
+        "width": 3885,
+        "height": 5974,
+        "bytes": 257158,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/dsc00438.webp",
+        "width": 3491,
+        "height": 5556,
+        "bytes": 179786,
+        "caption": "Dexon — photographie du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "video",
+        "src": "content/portfolio/remember-me/remember-me-teaser-v2-0.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 44.711333,
+        "poster": "content/portfolio/remember-me/remember-me-teaser-v2-0-poster.jpg",
+        "bytes": 6489636,
+        "caption": "Dexon — teaser du produit Remember Me"
+      },
+      {
+        "group": "remember-me",
+        "kind": "image",
+        "src": "content/portfolio/remember-me/logo-dexon-tn.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 29264,
+        "caption": "Dexon — photographie du produit Remember Me"
+      }
+    ],
+    "product": "Remember Me",
+    "logo": {
+      "src": "content/logos/dexon.png",
+      "background": "#000000",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "landalucci",
+    "name": "Landalucci",
+    "group": "landalucci",
+    "date": "Juillet–août 2026",
+    "status": "Film réalisé",
+    "services": "Stratégie · Direction créative · Vidéo",
+    "tagline": "Construire un univers de marque autour de Qamraya.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Landalucci est une marque tunisienne fondée par des jeunes pour leur génération, avec l’ambition de construire une marque dans la durée. Le pantalon Qamraya, au centre du projet, est une pièce légère pour l’été, dans un registre habillé d’inspiration old money.",
+      "Le travail stratégique de Clevr a consisté à clarifier cet univers et les occasions d’usage, au-delà de la seule présentation d’un pantalon. La préparation créative associait un trailer, des reels et un shooting. Les intentions de tournage comprenaient notamment des scènes dans les dunes et sur la plage, avec du jeu, des rires et des moments de vie. La stratégie guidait ainsi l’écriture et la préparation des contenus.",
+      "Le film final présenté ici prolonge cette préparation : une pièce portée, des gestes et une atmosphère réunis dans un même univers visuel."
+    ],
+    "note": "Film disponible dans le portfolio. La diffusion finale n’est pas précisée.",
+    "media": [
+      {
+        "group": "landalucci",
+        "kind": "video",
+        "src": "content/portfolio/landalucci/landalucci-final.mp4",
+        "width": 2160,
+        "height": 3840,
+        "duration": 73.9739,
+        "poster": "content/portfolio/landalucci/landalucci-final-poster.jpg",
+        "bytes": 10412848,
+        "caption": "Landalucci — film Qamraya"
+      },
+      {
+        "group": "landalucci",
+        "kind": "image",
+        "src": "content/portfolio/landalucci/logo-landalucci-2.webp",
+        "width": 3508,
+        "height": 2481,
+        "bytes": 52016,
+        "caption": "logo landalucci 2"
+      },
+      {
+        "group": "landalucci",
+        "kind": "image",
+        "src": "content/portfolio/landalucci/logo-landalucci.webp",
+        "width": 3508,
+        "height": 2481,
+        "bytes": 51336,
+        "caption": "logo landalucci"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/landalucci.png",
+      "background": "#101112",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "porto",
+    "name": "Porto",
+    "group": "porto",
+    "date": "2026 · Date de mission non précisée",
+    "status": "Reel pilote réalisé",
+    "services": "Vidéo · Mise en place des comptes sociaux",
+    "tagline": "Les premiers pas d’une présence sociale.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Pour Porto, café souhaitant développer sa présence sur les réseaux sociaux, le travail a pris la forme d’une première expérimentation : la réalisation d’un reel pilote et la création de comptes sociaux.",
+      "L’intervention associait un contenu vidéo test à la mise en place initiale des comptes de l’établissement. Cette référence permet de présenter un travail concret de création vidéo et de démarrage de présence sociale, avec un périmètre ponctuel clairement défini. Elle reste distincte d’une campagne mensuelle ou d’un accompagnement éditorial récurrent, dont la concrétisation n’est pas établie."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "porto",
+        "kind": "video",
+        "src": "content/portfolio/porto/porto-version-final.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 27.733333,
+        "poster": "content/portfolio/porto/porto-version-final-poster.jpg",
+        "bytes": 3584062,
+        "caption": "Porto — reel pilote"
+      }
+    ],
+    "logo": {
+      "placeholder": true,
+      "name": "Porto",
+      "initials": "P.",
+      "background": "#eef0e9"
+    }
+  },
+  {
+    "slug": "apex",
+    "name": "Apex Luxury Recruitment",
+    "group": "apex",
+    "date": "Date de mission non précisée",
+    "status": "Conception stratégique et vidéo",
+    "services": "Positionnement · Concepts · Vidéo",
+    "tagline": "La préparation Cabin Crew, mise en images.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Apex est un centre de préparation aux entretiens et aux carrières Cabin Crew. Le travail retrouvé porte sur le diagnostic de l’activité et la définition d’une stratégie de communication : préciser le positionnement du centre et présenter un accompagnement autour de la confiance, de la posture et des attentes des recruteurs.",
+      "La stratégie proposait un univers visuel premium, une place pour les prises de parole de l’équipe et des contenus éducatifs. Des concepts ont été définis pour organiser les sujets à traiter.",
+      "La vidéo présentée ici complète ce travail de conception. Elle est conservée comme réalisation vidéo, sans attribuer à cette référence une campagne complète ou des résultats chiffrés."
+    ],
+    "note": "Vidéo réalisée ; périmètre de diffusion non précisé.",
+    "media": [
+      {
+        "group": "apex",
+        "kind": "video",
+        "src": "content/portfolio/apex/final-apex-expo.mp4",
+        "width": 1080,
+        "height": 1920,
+        "duration": 24.533333,
+        "poster": "content/portfolio/apex/final-apex-expo-poster.jpg",
+        "bytes": 3425180,
+        "caption": "Apex — film de présentation"
+      },
+      {
+        "group": "apex",
+        "kind": "image",
+        "src": "content/portfolio/apex/logo-phpto-de-profil-instagram.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 29072,
+        "caption": "logo (phpto de profil instagram)"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/apex.png",
+      "background": "#eeeef0",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "sg-creations",
+    "name": "SG Creations",
+    "group": "sg-creations",
+    "date": "Date de mission non précisée",
+    "status": "Photographies réalisées",
+    "services": "Photographie · Mise en valeur produit",
+    "tagline": "Des pièces et des détails, en images.",
+    "category": "Contenus & campagnes",
+    "paragraphs": [
+      "Une série photographique réalisée pour SG Creations met en valeur les vêtements portés et leurs détails.",
+      "Les images associent des portraits en situation et des cadrages rapprochés sur les matières, les manches et les gestes."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "sg-creations",
+        "kind": "image",
+        "src": "content/portfolio/sg-creations/dsc00481.webp",
+        "width": 4000,
+        "height": 6000,
+        "bytes": 159028,
+        "caption": "SG Creations — photographie"
+      },
+      {
+        "group": "sg-creations",
+        "kind": "image",
+        "src": "content/portfolio/sg-creations/dsc00497.webp",
+        "width": 3478,
+        "height": 4273,
+        "bytes": 246274,
+        "caption": "SG Creations — photographie"
+      },
+      {
+        "group": "sg-creations",
+        "kind": "image",
+        "src": "content/portfolio/sg-creations/dsc00523.webp",
+        "width": 3427,
+        "height": 2782,
+        "bytes": 477768,
+        "caption": "SG Creations — photographie"
+      },
+      {
+        "group": "sg-creations",
+        "kind": "image",
+        "src": "content/portfolio/sg-creations/logo-sg-ceations.webp",
+        "width": 622,
+        "height": 622,
+        "bytes": 7604,
+        "caption": "SG Creations — photographie"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/sg-creations.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "darkafe",
+    "name": "Darkafé",
+    "group": "darkafe",
+    "date": "Depuis octobre 2026",
+    "status": "Production et montage en cours",
+    "services": "Conception · Scripting · Reels",
+    "tagline": "L’univers du café, au plus près de ses usages.",
+    "category": "Stratégie & projets en cours",
+    "paragraphs": [
+      "Pour Darkafé, le travail créatif consiste à expliquer l’offre et à rendre l’univers du café concret par la vidéo. Clevr intervient sur la conception des contenus, l’écriture et la production de reels, en reliant les produits à leurs usages.",
+      "Le premier reel a fait l’objet de variantes d’accroche, tandis qu’un autre s’appuie sur une voix off. Les premiers montages restent en finalisation et un troisième reel est en production, avec un travail de montage et d’étalonnage. D’autres axes sont préparés autour du showroom et du café à la maison. Ils ouvrent deux contextes éditoriaux complémentaires : la découverte de l’offre sur place et les usages domestiques du café."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "darkafe",
+        "kind": "image",
+        "src": "content/portfolio/darkafe/logo-darkafe.webp",
+        "width": 195,
+        "height": 56,
+        "bytes": 3124,
+        "caption": "Logo_Darkafe"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/darkafe.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "archigora",
+    "name": "Archigora",
+    "group": "archigora",
+    "date": "Depuis octobre 2026",
+    "status": "Production en cours",
+    "services": "Stratégie · Scripting · Vidéo",
+    "tagline": "Une marketplace, deux publics à réunir.",
+    "category": "Stratégie & projets en cours",
+    "paragraphs": [
+      "Archigora met en relation des étudiants en architecture préqualifiés avec des agences, pour des micro-missions rémunérées. Le défi de communication consiste à expliquer ce fonctionnement sans le rendre abstrait, en tenant compte de deux publics différents.",
+      "Clevr travaille sur la compréhension de l’offre, la marque et la stratégie de contenu, puis sur leur traduction en vidéos courtes. Les documents distinguent le point de vue des étudiants de celui des agences. Cette double lecture guide l’écriture : chaque contenu doit rendre l’offre compréhensible pour le public auquel il s’adresse. Un dossier de scripts pour quatre vidéos a été préparé. La production reste en cours, avec une partie des vidéos en montage."
+    ],
+    "note": "Archigora, anciennement Archinest.",
+    "media": [
+      {
+        "group": "archigora",
+        "kind": "image",
+        "src": "content/portfolio/archigora/logo-archigora.webp",
+        "width": 232,
+        "height": 65,
+        "bytes": 2214,
+        "caption": "logo archigora"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/archigora.png",
+      "background": "#11213d",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "electroshop",
+    "name": "Electroshop",
+    "group": "electroshop",
+    "date": "Octobre–novembre 2026",
+    "status": "Préparation du tournage",
+    "services": "Stratégie · Concepts · Scripting",
+    "tagline": "Le conseil en showroom au cœur de la communication.",
+    "category": "Stratégie & projets en cours",
+    "paragraphs": [
+      "Electroshop dispose d’un showroom d’électroménager à La Marsa. Le défi de communication est de montrer sa qualité sans donner l’impression d’une offre inaccessible. L’axe retenu repose sur le service et le conseil, plutôt que sur une guerre des prix.",
+      "Clevr a préparé une stratégie et quatre scripts de reels qui organisent présentation de l’enseigne, pédagogie, humour et démonstration produit. La prise de parole du dirigeant doit rendre les produits, leurs usages et les conseils plus concrets. L’objectif est d’encourager les appels et les visites physiques au showroom. Le travail documenté porte sur les concepts, les scénarios et la préparation du tournage ; les vidéos finales ne sont pas encore présentées comme livrées."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "electroshop",
+        "kind": "image",
+        "src": "content/portfolio/electroshop/logo-electroshop.webp",
+        "width": 1080,
+        "height": 1080,
+        "bytes": 14400,
+        "caption": "logo electroshop"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/electroshop.png",
+      "background": "#164778",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "le-cercle-ibiza",
+    "name": "Le Cercle Ibiza",
+    "group": "le-cercle",
+    "date": "Mai 2026",
+    "status": "Stratégie et direction créative réalisées",
+    "services": "Positionnement · Identité · Stratégie éditoriale",
+    "tagline": "Structurer une marque de conciergerie autour de la confiance.",
+    "category": "Stratégie & projets en cours",
+    "paragraphs": [
+      "Pour Le Cercle Ibiza, le travail portait sur la présentation d’une offre de conciergerie de luxe à une clientèle internationale. La réflexion a notamment étudié les publics des pays du Golfe et du Moyen-Orient, avec un enjeu central : construire une communication capable de transmettre confiance, discrétion et qualité de service.",
+      "Clevr a structuré des documents consacrés au positionnement, aux clientèles cibles, aux piliers éditoriaux et au parcours de communication. Une recherche de direction visuelle a accompagné cette réflexion autour d’un univers méditerranéen premium. Les orientations ont ensuite été organisées dans des plans de contenu. Cette référence porte sur le travail stratégique et créatif ; elle ne suppose pas un tournage réalisé à Ibiza."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "le-cercle",
+        "kind": "image",
+        "src": "content/portfolio/le-cercle/logo-le-cercle-ibiza.webp",
+        "width": 184,
+        "height": 159,
+        "bytes": 10840,
+        "caption": "logo le cercle ibiza"
+      },
+      {
+        "group": "le-cercle",
+        "kind": "image",
+        "src": "content/portfolio/le-cercle/dossier-cover.webp",
+        "width": 1400,
+        "height": 990,
+        "caption": "Couverture du dossier de stratégie marketing — mai 2026"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/le-cercle-ibiza.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "clevr-nexus-prototype",
+    "name": "Nexus",
+    "group": "nexus",
+    "date": "Juin–octobre 2026 · En cours",
+    "status": "Application métier en développement",
+    "services": "Développement web · Parcours métier · Migration",
+    "tagline": "Du tableur à une application métier mobile.",
+    "category": "Solutions digitales",
+    "paragraphs": [
+      "Nexus prolonge le système de gestion initial du Scandinave par une reconstruction en application web, pensée pour une utilisation sur mobile. Le travail consiste à traduire les processus du salon dans une interface métier, avec des formulaires de transactions et un volet consacré à la paie.",
+      "Le suivi documente des corrections de navigation, des ajustements des parcours de saisie et des migrations de données entre la première et la deuxième version. La section paie et le transfert des données figurent parmi les étapes indiquées comme réalisées. Les besoins exprimés par le gérant alimentent les évolutions de l’application."
+    ],
+    "note": "Application en cours d’évolution pour Le Scandinave. Elle n’est pas présentée comme un SaaS commercialisé.",
+    "media": [
+      {
+        "group": "nexus",
+        "kind": "image",
+        "src": "content/portfolio/nexus/img-0342.webp",
+        "width": 1179,
+        "height": 2556,
+        "bytes": 38444,
+        "caption": "Nexus — interface de saisie et choix des services"
+      },
+      {
+        "group": "nexus",
+        "kind": "image",
+        "src": "content/portfolio/nexus/img-0343.webp",
+        "width": 1179,
+        "height": 2556,
+        "bytes": 43984,
+        "caption": "Nexus — interface de saisie et choix des services"
+      },
+      {
+        "group": "nexus",
+        "kind": "image",
+        "src": "content/portfolio/nexus/img-0344.webp",
+        "width": 1179,
+        "height": 2556,
+        "bytes": 36808,
+        "caption": "Nexus — interface de saisie et choix des services"
+      },
+      {
+        "group": "nexus",
+        "kind": "image",
+        "src": "content/portfolio/nexus/img-0345.webp",
+        "width": 1179,
+        "height": 2556,
+        "bytes": 44172,
+        "caption": "Nexus — interface de saisie et choix des services"
+      },
+      {
+        "group": "nexus",
+        "kind": "image",
+        "src": "content/portfolio/nexus/img-0346.webp",
+        "width": 1179,
+        "height": 2556,
+        "bytes": 47244,
+        "caption": "Nexus — interface de saisie et choix des services"
+      }
+    ],
+    "logo": {
+      "placeholder": true,
+      "name": "Nexus",
+      "initials": "N",
+      "background": "#eef0e9"
+    }
+  },
+  {
+    "slug": "le-scandinave-systeme-v1",
+    "name": "Le Scandinave — Gestion V1",
+    "group": null,
+    "date": "À partir du 24 septembre 2025",
+    "status": "Système réalisé par le fondateur",
+    "services": "Google Sheets · Apps Script · Looker Studio",
+    "tagline": "Du cahier de gestion au tableau de bord.",
+    "category": "Solutions digitales",
+    "paragraphs": [
+      "Pour remplacer le cahier de gestion du Scandinave, Chedly a conçu un système associant Google Sheets, Google Apps Script et Looker Studio. Des fichiers individuels permettent d’enregistrer les services et les dépenses, puis de regrouper les informations dans un fichier maître.",
+      "L’intervention réunit la structuration des données, l’automatisation de leur consolidation et leur restitution dans un tableau de bord. L’objectif était de disposer d’une organisation commune pour suivre l’activité du salon, depuis la saisie quotidienne jusqu’à la consultation des informations de gestion. Cette première version, décrite comme fonctionnelle par Chedly, constitue la base de la reconstruction ultérieure en application web sous le nom Nexus."
+    ],
+    "note": "",
+    "media": [],
+    "logo": {
+      "src": "content/logos/le-scandinave-contenu.png",
+      "background": "#17342e",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "idium",
+    "name": "Idium Tomorrow",
+    "group": "idium",
+    "date": "Avant le lancement de Clevr",
+    "status": "Réalisation du fondateur",
+    "services": "Création vidéo · Réseaux sociaux",
+    "tagline": "Des contenus courts pour un centre de langues.",
+    "category": "Parcours du fondateur",
+    "paragraphs": [
+      "Avant de lancer Clevr, Chedly a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
+      "Cette référence appartient au parcours du fondateur avant la création de l’agence. Elle témoigne d’une expérience de création de contenu pour le secteur de la formation, avec un périmètre ciblé sur la présence sociale de l’établissement."
+    ],
+    "note": "",
+    "media": [
+      {
+        "group": "idium",
+        "kind": "video",
+        "src": "content/portfolio/idium/idium.mp4",
+        "width": 720,
+        "height": 1280,
+        "duration": 43.023719,
+        "poster": "content/portfolio/idium/idium-poster.jpg",
+        "bytes": 6131454,
+        "caption": "Idium Tomorrow — format court"
+      }
+    ],
+    "logo": {
+      "placeholder": true,
+      "name": "Idium Tomorrow",
+      "initials": "IT",
+      "background": "#eef0e9"
+    }
+  },
+  {
+    "slug": "le-scandinave-contenu",
+    "name": "Le Scandinave",
+    "group": "scandinave",
+    "date": "Référence historique · Dates non précisées",
+    "status": "Contribution du fondateur",
+    "services": "Éditorial · Création de contenu",
+    "tagline": "Participer à la présence sociale d’un barbershop.",
+    "category": "Parcours du fondateur",
+    "paragraphs": [
+      "Le Scandinave, barbershop dirigé par Oussema, fait partie des expériences qui ont nourri la genèse de Clevr. Chedly a proposé de travailler le contenu du salon pour les réseaux sociaux et a contribué à sa présence digitale.",
+      "Cette référence réunit un apport éditorial et une participation à la création de contenus pour un commerce local. Le travail s’inscrit dans une contribution partagée avec d’autres créateurs. Il a compté dans la compréhension des enjeux de communication d’un établissement de proximité et dans la construction de l’approche du fondateur."
+    ],
+    "note": "Contribution partagée avec d’autres créateurs. La croissance globale du compte n’est pas attribuée à Clevr.",
+    "media": [
+      {
+        "group": "scandinave",
+        "kind": "video",
+        "src": "content/portfolio/scandinave/le-scandinave.mp4",
+        "width": 720,
+        "height": 1280,
+        "duration": 109.711429,
+        "poster": "content/portfolio/scandinave/le-scandinave-poster.jpg",
+        "bytes": 18429526,
+        "caption": "Le Scandinave — contenu social"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/le-scandinave-contenu.png",
+      "background": "#17342e",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "forum-orientation-oit",
+    "name": "Ordre des Ingénieurs Tunisiens",
+    "group": "oit",
+    "date": "27 juin 2026 · Forum d’orientation",
+    "status": "Réalisation de Chedly",
+    "services": "Captation · Prises de parole · Événementiel",
+    "tagline": "Filmer les échanges d’un forum d’orientation.",
+    "category": "Parcours du fondateur",
+    "paragraphs": [
+      "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, Chedly a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
+      "Le travail de terrain consistait à passer d’un stand à l’autre pour filmer les responsables présentant leur établissement. Les prises de parole portaient sur les écoles, les spécialités et les perspectives de carrière associées aux parcours d’études. Ce format plaçait les explications des responsables au centre de la captation, dans le contexte même de l’événement."
+    ],
+    "note": "Une réalisation personnelle de Chedly ; cette référence ne constitue pas un partenariat institutionnel de Clevr.",
+    "media": [
+      {
+        "group": "oit",
+        "kind": "image",
+        "src": "content/portfolio/oit/dsc00612.webp",
+        "width": 6000,
+        "height": 4000,
+        "bytes": 178388,
+        "caption": "OIT — photographie événementielle"
+      },
+      {
+        "group": "oit",
+        "kind": "image",
+        "src": "content/portfolio/oit/dsc00736.webp",
+        "width": 6000,
+        "height": 4000,
+        "bytes": 119062,
+        "caption": "OIT — photographie événementielle"
+      },
+      {
+        "group": "oit",
+        "kind": "image",
+        "src": "content/portfolio/oit/dsc00783.webp",
+        "width": 6000,
+        "height": 4000,
+        "bytes": 240550,
+        "caption": "OIT — photographie événementielle"
+      },
+      {
+        "group": "oit",
+        "kind": "image",
+        "src": "content/portfolio/oit/dsc00795.webp",
+        "width": 5680,
+        "height": 3787,
+        "bytes": 165130,
+        "caption": "OIT — photographie événementielle"
+      },
+      {
+        "group": "oit",
+        "kind": "image",
+        "src": "content/portfolio/oit/logo-oit.webp",
+        "width": 500,
+        "height": 500,
+        "bytes": 20204,
+        "caption": "OIT — photographie événementielle"
+      },
+      {
+        "group": "oit",
+        "kind": "video",
+        "src": "content/portfolio/oit/oit.mp4",
+        "width": 1920,
+        "height": 1080,
+        "duration": 105.020851,
+        "poster": "content/portfolio/oit/oit-poster.jpg",
+        "bytes": 7309074,
+        "caption": "Forum d’orientation — captation"
+      }
+    ],
+    "logo": {
+      "src": "content/logos/forum-orientation-oit.png",
+      "background": "#ffffff",
+      "placeholder": false
+    }
+  },
+  {
+    "slug": "melkart",
+    "name": "Melkart Junior Entreprise",
+    "group": null,
+    "date": "Septembre 2026",
+    "status": "Accord signé · Formations en préparation",
+    "services": "Transmission · Marketing · Communication",
+    "tagline": "Une transmission pratique du marketing.",
+    "category": "Partenariats & transmission",
+    "paragraphs": [
+      "Clevr et Melkart Junior Entreprise, association étudiante à ENICarthage, ont signé un partenariat consacré au marketing et à la communication. L’engagement prévoit deux formations destinées aux membres de l’association, dans une logique de transmission pratique.",
+      "Le programme envisagé part de la construction d’une stratégie médiatique, puis prévoit un suivi ou un audit de son application. L’objectif est de relier les notions abordées à un plan de communication que les membres pourront mettre en œuvre, analyser et ajuster."
+    ],
+    "note": "Le partenariat est signé. Les formations sont en préparation.",
+    "media": [],
+    "logo": {
+      "placeholder": true,
+      "name": "Melkart Junior Entreprise",
+      "initials": "M",
+      "background": "#eef0e9"
+    }
+  }
+]
