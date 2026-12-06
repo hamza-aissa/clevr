@@ -1,6 +1,6 @@
-# Clevr — cinematic motion iteration
+# Clevr Agency
 
-This branch explores a focused motion direction for Clevr while `main` remains the baseline.
+The Clevr Agency portfolio, currently migrating from standalone HTML pages to Next.js App Router.
 
 ## Direction
 
@@ -12,33 +12,42 @@ This branch explores a focused motion direction for Clevr while `main` remains t
 - Paper Tiger-inspired “What we do” sequence built from consecutive full-viewport sticky panels.
 - Original Clevr quote sequence with progressive focus and line reveals.
 - Inter for the interface and restrained display type; Apple Garamond Black Italic with EB Garamond fallback for selected emotional emphasis.
-- Shared 1.4-second page transition: the current page lifts and scales back while the destination rises from below.
+- Reduced-motion preferences and a manual motion toggle keep scroll-led effects accessible.
 
-## Pages
+## Existing pages
 
-- `index.html`: homepage
-- `work.html`: complete project index
-- `about.html`: agency story, team model, and philosophy
-- `actualites.html`: Clevr editorial notes
-- `project-porto.html`, `project-scandinave.html`, `project-idium.html`: project details
+- `/`: homepage
+- `/work.html`: complete project index
+- `/about.html`, `/contact.html`: agency and contact pages
+- `/blog` and `/blog/[slug]`: article index and detail pages (`/actualites.html` redirects to `/blog`)
+- `/project-*.html`: project case studies
 
 The interaction language is informed by the approved references without reproducing their code, copy, or assets. Case studies use a sticky editorial summary beside a long visual rail; all content and styling remain Clevr-specific.
 
 ## Development
 
-Install the development dependency once with `npm install`, then start Vite with `npm run dev`. Open the local URL printed by Vite.
+Install dependencies with `npm install`, then start the development server with `npm run dev`. Open the local URL printed by Next.js.
 
 ## Production build
 
-Run `npm run build` to generate the static site in `dist/`. Run `npm run preview` to test that production build locally before deploying it to static hosting.
+Run `npm run build` to create the production build. Pages are statically rendered at build time and served by the Next.js production server with `npm start`.
 
-Vite treats every top-level HTML file as a separate page, so existing page URLs continue to work without adding a client-side router. Shared header and footer components are injected from `src/components/`; per-page behavior is organized in `src/pages/`. These are source-organization changes only; page content, styling, and visual design are preserved.
+## Structure
 
-The main HTML pages remain at the project root as Vite entries. Project case-study source files are grouped in `src/pages/projects/`; their small root entries preserve the existing `project-*.html` URLs. `src/main.js` connects the shared components and page modules.
+- `app/` contains the App Router layout, homepage, and statically generated legacy URL route.
+- `components/` contains shared React navigation, footer, and page-interaction components.
+- `lib/legacy-pages.js` resolves existing HTML page sources and their metadata during the build.
+- `legacy/routes/` holds current page route entries during migration.
+- `legacy/project-pages/` temporarily holds case-study HTML while page content is migrated into React components.
+- `public/content/` serves portfolio images and video using their existing URLs.
+
+The route adapter parses the existing page bodies into React during server rendering and keeps current `.html` URLs and metadata intact. This is a migration bridge: new pages should use React components and Next.js metadata, and legacy bodies can be replaced incrementally.
+
+The contact form validates in the browser but does not send or store submissions until a destination is chosen. Blog comments are saved only in the visitor’s browser and are not shared or sent to a server.
 
 ## Assets
 
-- `content/*.png` are recovered Clevr project stills.
+- `public/content/*.png` are recovered Clevr project stills.
 - The hero uses temporary remote Pexels footage already present in the baseline; replace it with final Clevr film before launch.
 - Editorial and service atmosphere photography is loaded from [Unsplash](https://unsplash.com/) using the photo IDs embedded in the HTML. These are real temporary media references, not generated illustrations; replace the team atmosphere image with Clevr's own team portrait when available.
 
