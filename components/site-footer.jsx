@@ -3,12 +3,12 @@ import Link from 'next/link';
 const footerLinks = {
   about: [
     ['/work.html', 'Projets'],
-    ['/blog', 'Journal']
+    ['/blog', 'Actualités']
   ],
   contact: [
     ['/work.html', 'Projets'],
     ['/about.html', 'Agence'],
-    ['/blog', 'Journal'],
+    ['/blog', 'Actualités'],
     ['/contact.html', 'Contact']
   ],
   news: [
@@ -17,7 +17,7 @@ const footerLinks = {
   ],
   work: [
     ['/about.html', 'Agence'],
-    ['/blog', 'Journal']
+    ['/blog', 'Actualités']
   ],
   project: [
     ['/work.html', 'Tous les projets'],
