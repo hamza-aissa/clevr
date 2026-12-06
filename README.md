@@ -24,9 +24,17 @@ This branch explores a focused motion direction for Clevr while `main` remains t
 
 The interaction language is informed by the approved references without reproducing their code, copy, or assets. Case studies use a sticky editorial summary beside a long visual rail; all content and styling remain Clevr-specific.
 
-## Preview
+## Development
 
-Run `python3 -m http.server 4174 --bind 127.0.0.1` and open `http://127.0.0.1:4174`.
+Install the development dependency once with `npm install`, then start Vite with `npm run dev`. Open the local URL printed by Vite.
+
+## Production build
+
+Run `npm run build` to generate the static site in `dist/`. Run `npm run preview` to test that production build locally before deploying it to static hosting.
+
+Vite treats every top-level HTML file as a separate page, so existing page URLs continue to work without adding a client-side router. Shared header and footer components are injected from `src/components/`; per-page behavior is organized in `src/pages/`. These are source-organization changes only; page content, styling, and visual design are preserved.
+
+The main HTML pages remain at the project root as Vite entries. Project case-study source files are grouped in `src/pages/projects/`; their small root entries preserve the existing `project-*.html` URLs. `src/main.js` connects the shared components and page modules.
 
 ## Assets
 

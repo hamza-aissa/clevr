@@ -1,3 +1,7 @@
+import { closeNavigation, toggleNavigation, updateNavigation } from './components/navigation.js';
+import { collectPageElements } from './pages/index.js';
+import { activateWorkItem } from './pages/work.js';
+
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.max(0, Math.min(1, value));
@@ -12,36 +16,9 @@
   let activeWork = 0;
   let loadedPath = location.pathname;
 
-  const updateNavigation = url => {
-    const current = new URL(url || location.href, location.href);
-    const path = current.pathname.split('/').pop() || 'index.html';
-    document.querySelectorAll('#site-nav a').forEach(link => {
-      const linkPath = new URL(link.href, location.href).pathname.split('/').pop() || 'index.html';
-      const active = linkPath === path && !link.hash;
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    const cta = document.querySelector('.nav-cta');
-    if (cta) cta.href = path === 'index.html' ? '#contact' : 'index.html#contact';
-  };
-
   const initPage = () => {
     loadedPath = location.pathname;
-    page = {
-      main: document.querySelector('main.page-frame'),
-      hero: document.querySelector('.hero'),
-      heroVideo: document.querySelector('#hero-video'),
-      motionToggle: document.querySelector('.motion-toggle'),
-      reveals: [...document.querySelectorAll('.reveal-section')],
-      serviceCards: [...document.querySelectorAll('.service-card')],
-      quote: document.querySelector('.quote'),
-      quoteLines: [...document.querySelectorAll('.quote-line')],
-      quoteAuthor: document.querySelector('.quote-author'),
-      workStage: document.querySelector('.work-stage'),
-      workItems: [...document.querySelectorAll('[data-work-item]')],
-      workMedia: [...document.querySelectorAll('[data-work-media]')],
-      workCount: document.querySelector('.work-stage-count b')
-    };
+    page = collectPageElements();
     activeWork = 0;
     setActiveWork(0);
     updateNavigation();
@@ -49,11 +26,8 @@
   };
 
   const setActiveWork = index => {
-    if (!page.workItems?.length) return;
-    activeWork = Math.max(0, Math.min(page.workItems.length - 1, index));
-    page.workItems.forEach((item, itemIndex) => item.classList.toggle('active', itemIndex === activeWork));
-    page.workMedia.forEach((media, mediaIndex) => media.classList.toggle('active', mediaIndex === activeWork));
-    if (page.workCount) page.workCount.textContent = String(activeWork + 1).padStart(2, '0');
+    const selected = activateWorkItem(page, index);
+    if (selected !== null) activeWork = selected;
   };
 
   const syncVideo = () => {
@@ -68,6 +42,8 @@
     const height = innerHeight;
     const staticMotion = paused || reduced.matches;
     navShell.classList.toggle('is-scrolled', scrollY > 70);
+    const scrollRange = Math.max(1, root.scrollHeight - height);
+    root.style.setProperty('--scroll-progress', clamp(scrollY / scrollRange));
 
     if (page.hero) {
       const rect = page.hero.getBoundingClientRect();
@@ -164,10 +140,7 @@
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (button?.classList.contains('menu-toggle')) {
-      const open = !navBar.classList.contains('is-open');
-      navBar.classList.toggle('is-open', open);
-      button.setAttribute('aria-expanded', String(open));
-      button.querySelector('span').textContent = open ? 'Fermer' : 'Menu';
+      toggleNavigation(navBar, button);
       return;
     }
     if (button?.classList.contains('motion-toggle')) {
@@ -184,7 +157,7 @@
     if (url.origin !== location.origin || ['mailto:', 'tel:'].includes(url.protocol)) return;
     if (url.pathname === location.pathname && url.hash) return;
     event.preventDefault();
-    navBar.classList.remove('is-open');
+    closeNavigation(navBar);
     transitionTo(url.href);
   });
 

@@ -1,3 +1,5 @@
 
 # Local source archive; publish only the prepared portfolio assets.
 /content/Content from laptop/
+/node_modules/
+/dist/
