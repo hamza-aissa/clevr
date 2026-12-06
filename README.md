@@ -19,7 +19,7 @@ The Clevr Agency portfolio, currently migrating from standalone HTML pages to Ne
 - `/`: homepage
 - `/work.html`: complete project index
 - `/about.html`, `/contact.html`: agency and contact pages
-- `/blog` and `/blog/[slug]`: article index and detail pages (`/actualites.html` redirects to `/blog`)
+- `/blog` and `/blog/[slug]`: Actualités index and detail pages (`/actualites.html` redirects to `/blog`)
 - `/project-*.html`: project case studies
 
 The interaction language is informed by the approved references without reproducing their code, copy, or assets. Case studies use a sticky editorial summary beside a long visual rail; all content and styling remain Clevr-specific.
@@ -43,7 +43,9 @@ Run `npm run build` to create the production build. Pages are statically rendere
 
 The route adapter parses the existing page bodies into React during server rendering and keeps current `.html` URLs and metadata intact. This is a migration bridge: new pages should use React components and Next.js metadata, and legacy bodies can be replaced incrementally.
 
-The contact form validates in the browser but does not send or store submissions until a destination is chosen. Blog comments are saved only in the visitor’s browser and are not shared or sent to a server.
+The contact form validates in the browser but does not send or store submissions until a destination is chosen. Actualités comments are saved only in the visitor’s browser and are not shared or sent to a server.
+
+The Actualités index supports grid, list, and compact layouts.
 
 ## Assets
 

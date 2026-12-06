@@ -26,7 +26,7 @@ export default function BlogArticle({ post }) {
           ))}
         </div>
         <BlogComments postSlug={post.slug} />
-        <Link className="blog-back-link" href="/blog">← Revenir au journal</Link>
+        <Link className="blog-back-link" href="/blog">← Revenir aux actualités</Link>
       </article>
       <SiteFooter variant="news" />
     </main>

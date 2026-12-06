@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   if (!post) return {};
 
   return {
-    title: `${post.title} | Le journal de Clevr`,
+    title: `${post.title} | Actualités — Clevr`,
     description: post.excerpt
   };
 }
