@@ -1,15 +1,20 @@
 import '../style.css';
 import PageEffects from '../components/page-effects.jsx';
+import { Inter } from 'next/font/google';
 
 export const metadata = {
   title: 'Clevr Agency | Stratégie de contenu et production vidéo',
   description:
     'Clevr Agency structure l’expertise des professionnels et entreprises en contenus vidéo. Stratégie, tournage et montage pour rendre votre travail visible.'
 };
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={inter.variable}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
