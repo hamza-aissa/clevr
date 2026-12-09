@@ -912,9 +912,9 @@ img.real-logo {
   opacity: .9;
   transition: opacity .25s;
 }
-/* Invert the light-logo variant so it stays legible against the dark marquee. */
+/* Keep the original dark logo legible on the white marquee. */
 .client-marquee-group img.client-logo-light {
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 /* Pause the logo loop while its container is hovered or contains keyboard focus. */
 .client-marquee-group a:hover img {
@@ -1056,114 +1056,71 @@ img.real-logo {
   }
 }
 
-/* ── Agency values: circular blur-text scroller ──
- * The reference is a wheel, rather than individual words sliding into a box.
- * Each row sits 7.5deg from its neighbors around a shared offscreen pivot.
- * Its 1350px radius / 190px type size becomes 7.105263em, so the arc scales
- * with the responsive font size while retaining the reference's proportions.
+/* ── Agency hero: restrained Motion entrance ──
+ * AboutHero reveals the three headline lines through their clipping containers
+ * once per mount: 0.72s movement with a 0.12s line stagger. The introduction
+ * follows with a 0.55s fade/lift. Tailwind owns the layout and clipping; Motion
+ * owns the entrance transforms/opacity. There is no scroll animation or loop.
  *
- * React supplies only item indexes, cycle duration, and count-dependent timing
- * stops. All movement, blur, opacity, arrow feedback, and motion preferences
- * are defined here. The default cadence is 0.5s moving + 0.25s holding per word.
+ * These static overrides make the text immediately visible when motion is
+ * paused, reduced, or scripting is unavailable, including before hydration.
  */
-
-/* Register a numeric, inherited progress value so CSS can interpolate it and
- * every row can derive its own distance from the active, horizontal center row.
- */
-@property --blur-wheel-progress {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
+.motion-paused .about-hero-line,
+.motion-paused .about-hero-intro {
+  transform: none !important;
+  opacity: 1 !important;
 }
 
-/* Share the reference's horizontal nudge between the arrow and focused word,
- * keeping their gap intact as the arrow points toward the arriving text.
- */
-@property --blur-scroller-nudge {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-.blur-text-scroller {
-  --blur-wheel-progress: 0;
-  animation: blur-wheel-progress var(--duration) var(--blur-wheel-easing) infinite,
-    blur-scroller-arrow-nudge var(--blur-step-duration) ease-in-out infinite;
-}
-
-/* Advance through one complete phrase sequence. The supplied linear() stops
- * ease each move over two thirds of its interval and hold for the final third.
- * Repeated rows make progress=count and progress=0 look identical at the loop.
- */
-@keyframes blur-wheel-progress {
-  from {
-    --blur-wheel-progress: 0;
-  }
-  to {
-    --blur-wheel-progress: var(--blur-item-count);
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .about-hero-line,
+  .about-hero-intro {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 
+/* ── Agency values: Motion-driven circular blur-text scroller ──
+ * BlurTextScroller now owns playback through a scoped Motion timeline.
+ * Motion animates transform, filter, and opacity directly on the rows, labels,
+ * and arrow. There are no competing CSS keyframes or animated inherited vars.
+ *
+ * CSS retains responsive geometry, the initial frame before hydration, and the
+ * reduced-motion/single-phrase fallback. Rows remain 7.5deg apart around the
+ * reference's offscreen pivot (1350px radius / 190px font = 7.105263em).
+ * Full-screen sections override --blur-wheel-radius and --blur-scroller-height
+ * through their existing Tailwind classes; these are static layout inputs.
+ */
 .blur-word {
-  --blur-row-offset: calc(var(--blur-row-index) - var(--blur-wheel-progress));
-  /* max(x, -x) is the absolute distance, used symmetrically above/below center. */
-  --blur-row-distance: max(var(--blur-row-offset), calc(var(--blur-row-offset) * -1));
+  /* Initial distance from the center row, before Motion starts its timeline. */
+  --blur-row-distance: max(var(--blur-row-index), calc(var(--blur-row-index) * -1));
 
-  /* A common pivot produces the tilted neighboring rows and curved trajectory.
-   * The vertical translation centers the row before its wheel rotation.
-   * Full-screen sections can supply --blur-wheel-radius to spread the rows
-   * over their viewport height while keeping the text readable on narrow screens.
-   */
+  /* The pivot stays in CSS so its em/svh units adapt to responsive layout. */
   transform-origin: calc(var(--blur-wheel-radius, 7.105263em) * -1) 50%;
-  transform: translateY(-50%) rotate(calc(var(--blur-row-offset) * 7.5deg));
+  transform: translateY(-50%) rotate(calc(var(--blur-row-index) * 7.5deg));
 
-  /* The active row is fully sharp and opaque. Each row away adds the equivalent
-   * of 10px blur at the reference's 190px type size, capped at 60px. Neighbors
-   * retain 50% opacity instead of disappearing, keeping the whole list visible.
+  /* Match the timeline's first frame: sharp center, 50%-opacity blurred neighbors.
+   * Motion's inline animated values take over these three properties on mount.
    */
   filter: blur(calc(min(var(--blur-row-distance), 6) * .0526316em));
   opacity: max(.5, calc(1 - var(--blur-row-distance) * .5));
   will-change: transform, filter, opacity;
 }
 
-/* Only the rows passing through focus follow the pointer's horizontal nudge.
- * Keeping this translation on an inner span preserves the outer wheel pivot.
+/* A separate label transform lets the focused text follow the pointer nudge
+ * without disturbing the outer row's rotation around the wheel pivot.
  */
 .blur-word-label {
-  --blur-row-focus: clamp(0, calc((1 - var(--blur-row-distance)) * 2), 1);
-  transform: translateX(calc(var(--blur-scroller-nudge) * var(--blur-row-focus)));
+  transform: translateX(0);
 }
 
-/* Keep the arrow on the center line and nudge it toward each arriving word.
- * 0.263158em matches the reference's 50px nudge relative to its 190px type.
- */
+/* Initial centered pointer. Motion synchronizes its horizontal nudge with words. */
 .blur-scroller-arrow {
-  transform: translateY(-50%) translateX(var(--blur-scroller-nudge));
+  transform: translateY(-50%);
 }
 
-@keyframes blur-scroller-arrow-nudge {
-  0%, 6.667%, 73.333%, 100% {
-    --blur-scroller-nudge: 0em;
-  }
-  40% {
-    --blur-scroller-nudge: .263158em;
-  }
-}
-
-/* The site's manual motion toggle freezes both animations at their current
- * positions, keeping the wheel and arrow synchronized when playback resumes.
+/* A single phrase, or a resolved reduced-motion preference, needs no wheel.
+ * Keep only the original center copy; the accessible label retains all phrases.
  */
-.motion-paused .blur-text-scroller,
-.motion-paused .blur-scroller-arrow {
-  animation-play-state: paused;
-}
-
-/* A single phrase needs no wheel. Display its center copy without duplicates. */
-.blur-text-scroller[data-static="true"],
-.blur-text-scroller[data-static="true"] .blur-scroller-arrow {
-  animation: none;
-}
-
 .blur-text-scroller[data-static="true"] .blur-word {
   display: none;
 }
@@ -1176,15 +1133,10 @@ img.real-logo {
   will-change: auto;
 }
 
-/* Reduced motion resolves the wheel to one stationary, sharp word and arrow.
- * The group's accessible label still contains every supplied phrase.
+/* Apply reduced motion before React hydrates, too. The Motion hook cancels
+ * playback when this preference changes; CSS immediately selects a stable row.
  */
 @media (prefers-reduced-motion: reduce) {
-  .blur-text-scroller,
-  .blur-scroller-arrow {
-    animation: none;
-  }
-
   .blur-word {
     display: none;
     will-change: auto;
@@ -1195,5 +1147,20 @@ img.real-logo {
     filter: none;
     opacity: 1;
     transform: translateY(-50%);
+  }
+}
+
+/* ── About ticker: section-relative horizontal scrolling ──
+ * TickerSection maps its own viewport-crossing progress (0..1) to one repeated
+ * group's width. Normal rows move 0% to -50%; reverse rows move -50% to 0%.
+ * The duplicated, viewport-wide groups keep text visible at either endpoint.
+ * Motion owns the transform; no time-based CSS animation competes with it.
+ *
+ * Reduced motion is handled in CSS so the server and first client render use
+ * identical transforms, while the stationary state applies before hydration.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-section .ticker-line {
+    transform: none !important;
   }
 }

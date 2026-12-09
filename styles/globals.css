@@ -12,6 +12,10 @@
 
 /* Expose the existing brand colors and font stacks without changing their values. */
 @theme inline {
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-accent: var(--surface-accent);
+  --color-foreground: var(--text-primary);
   --color-black: var(--black);
   --color-ink: var(--ink);
   --color-paper: var(--paper);

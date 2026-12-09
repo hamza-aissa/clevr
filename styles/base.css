@@ -9,13 +9,14 @@
   }
   html {
     scroll-padding-top: 95px;
-    background: var(--black);
+    background: var(--surface);
+    color-scheme: light;
   }
   body {
     margin: 0;
     overflow-x: clip;
-    background: var(--black);
-    color: var(--ink);
+    background: var(--surface);
+    color: var(--text-primary);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
   }
@@ -82,10 +83,10 @@
   }
   nav a {
     padding: 11px 0;
-    color: #ffffffb8;
+    color: var(--muted);
   }
   nav a:hover {
-    color: #fff;
+    color: var(--text-primary);
   }
   input, textarea {
     font: inherit;
@@ -131,7 +132,7 @@
   line-height: 1;
 }
 nav a[aria-current=page] {
-  color: #fff;
+  color: var(--text-primary);
 }
 .scroll-cue {
   position: absolute;
@@ -192,7 +193,7 @@ nav a[aria-current=page] {
 }
 .selected-work {
   padding: 15vh 6vw 16vh;
-  background: var(--paper);
+  background: var(--surface);
   color: var(--black);
 }
 .selected-heading {
@@ -222,7 +223,7 @@ nav a[aria-current=page] {
   min-height: 560px;
   overflow: hidden;
   border-radius: 24px;
-  background: var(--green);
+  background: var(--surface-accent);
 }
 .work-stage-item {
   position: absolute;
@@ -276,7 +277,7 @@ nav a[aria-current=page] {
 .quote {
   height: 245svh;
   position: relative;
-  background: var(--black);
+  background: var(--surface);
 }
 .quote-sticky {
   position: sticky;
@@ -300,7 +301,7 @@ nav a[aria-current=page] {
 }
 .quote-final {
   margin-top: .25em;
-  color: #b8c5bf;
+  color: var(--green);
 }
 .quote-author {
   position: absolute;
@@ -316,7 +317,7 @@ nav a[aria-current=page] {
   grid-template-columns: 1.25fr .75fr;
   gap: 10vw;
   align-items: center;
-  background: var(--green);
+  background: var(--surface-accent);
 }
 .studio-teaser h2 {
   font-size: clamp(55px,7.7vw,122px);
@@ -336,7 +337,7 @@ nav a[aria-current=page] {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--black);
+  background: var(--surface);
 }
 .contact>p {
   font-size: 14px;
@@ -358,7 +359,7 @@ nav a[aria-current=page] {
   bottom: 0;
   padding: 14px 20px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--surface);
   color: var(--black);
   font-style: normal;
   font-size: 12px;
@@ -368,7 +369,7 @@ nav a[aria-current=page] {
   display: flex;
   justify-content: flex-end;
   gap: 35px;
-  color: #ffffffa8;
+  color: var(--muted);
   font-size: 12px;
 }
 .contact-links a {
@@ -379,7 +380,7 @@ nav a[aria-current=page] {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  color: #ffffff75;
+  color: var(--muted);
   font-size: 11px;
 }
 .page-footer .wordmark {
@@ -442,7 +443,7 @@ nav a[aria-current=page] {
 }
 .news-list {
   padding: 2vh 7vw 16vh;
-  background: var(--paper);
+  background: var(--surface);
   color: var(--black);
 }
 .news-feature {
@@ -469,7 +470,7 @@ nav a[aria-current=page] {
   min-height: 420px;
   overflow: hidden;
   border-radius: 18px;
-  background: var(--green);
+  background: var(--surface-accent);
 }
 .news-visual img {
   width: 100%;
@@ -492,7 +493,7 @@ nav a[aria-current=page] {
 .case-media {
   overflow: hidden;
   border-radius: 18px;
-  background: var(--green);
+  background: var(--surface-accent);
 }
 .case-media img {
   width: 100%;
@@ -668,7 +669,7 @@ nav a[aria-current=page] {
 }
 .agency-kpis {
   padding: 0 7vw 10vh;
-  background: var(--ink);
+  background: var(--surface);
   color: var(--black);
 }
 .kpi-grid {
@@ -725,7 +726,7 @@ nav a[aria-current=page] {
   position: absolute;
   right: 7vw;
   top: 10vh;
-  color: var(--ink);
+  color: var(--text-primary);
 }
 .service-step {
   display: flex;
@@ -814,7 +815,7 @@ nav a[aria-current=page] {
   justify-content: center;
   gap: 22px;
   padding: 12px 6vw 72px;
-  background: var(--ink);
+  background: var(--surface);
   color: var(--black);
 }
 .trust-mark {
@@ -938,7 +939,7 @@ nav a[aria-current=page] {
   letter-spacing: -.055em;
 }
 .services-intro-compact .section-eyebrow {
-  color: #ffffff8f;
+  color: var(--muted);
 }
 .agency-note .section-eyebrow {
   font-size: 10px;
@@ -947,7 +948,7 @@ nav a[aria-current=page] {
 }
 .contact-top .section-eyebrow {
   font-size: 10px;
-  color: #ffffff94;
+  color: var(--muted);
   margin-bottom: 28px;
 }
 .home-footer .wordmark {
@@ -1019,8 +1020,8 @@ nav a[aria-current=page] {
   }
 }
 .trust-panel {
-  background: #0b0d0c;
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text-primary);
   padding: 72px 0 28px;
 }
 .trust-panel .trust-summary {
@@ -1034,7 +1035,7 @@ nav a[aria-current=page] {
   letter-spacing: -.06em;
 }
 .trust-panel .trust-summary p>span {
-  color: #b7beb8;
+  color: var(--muted);
   font-size: 17px;
   margin-top: 8px;
 }
@@ -1042,22 +1043,22 @@ nav a[aria-current=page] {
   border-color: #0b0d0c;
 }
 .trust-panel .client-name-grid small {
-  color: #aebbb5;
+  color: var(--green);
 }
 .trust-panel .client-name-grid {
-  border-color: #ffffff25;
+  border-color: var(--line-dark);
 }
 .trust-panel .client-name-grid>a {
-  border-color: #ffffff25;
+  border-color: var(--line-dark);
 }
 .trust-panel .client-name-grid>a {
-  color: var(--ink);
+  color: var(--text-primary);
   font-size: clamp(15px,1.5vw,22px);
   min-height: 105px;
 }
 .trust-panel .client-name-grid>a:hover {
   background: #ffffff0c;
-  color: white;
+  color: var(--text-primary);
 }
 .services-intro-compact .section-eyebrow {
   font-size: 13px;
@@ -1260,7 +1261,7 @@ img.real-logo {
   color: var(--green);
 }
 .service-step i {
-  background: var(--green);
+  background: var(--surface-accent);
 }
 .agency-note::before {
   content: "";
@@ -1332,7 +1333,7 @@ img.real-logo {
   border-bottom: 1px solid var(--line-dark);
 }
 .about-team {
-  background: var(--paper);
+  background: var(--surface);
 }
 .about-image::after {
   content: "";
@@ -1378,29 +1379,29 @@ img.real-logo {
   }
 }
 .hero-sticky::after {
-  background: linear-gradient(180deg,transparent 0%,var(--black) 100%);
+  background: linear-gradient(180deg,transparent 0%,var(--surface) 100%);
 }
 .statement-about>.statement-copy>.section-eyebrow {
-  color: var(--sage);
+  color: var(--green);
 }
 .home-section-head .section-eyebrow {
-  color: var(--sage);
+  color: var(--green);
 }
 .client-directory .directory-intro .section-eyebrow {
-  color: var(--sage);
+  color: var(--green);
 }
 .agency-note::before {
-  background: #20241f;
+  background: var(--surface-subtle);
 }
 .agency-note .section-eyebrow {
-  color: var(--muted-dark);
+  color: var(--muted);
 }
 .clevr-team {
-  --background: 23 25 22;
-  --foreground: 250 248 241;
-  --secondary: 32 36 31;
-  --muted-foreground: 183 187 179;
-  --border: 250 248 241;
+  --background: 0 0% 100%;
+  --foreground: 100 6% 9%;
+  --secondary: 100 16% 96%;
+  --muted-foreground: 66 5% 39%;
+  --border: 100 6% 9%;
 }
 .clevr-team .crew-grid {
   gap: 16px 24px;
@@ -1409,54 +1410,54 @@ img.real-logo {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .clevr-team .crew-card:nth-child(odd) {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .clevr-team .crew-card:nth-child(even) {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .clevr-team .crew-card:nth-child(4) {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .clevr-team .crew-card:nth-child(5) {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .clevr-team .crew-card:hover {
   padding: 28px;
   border: 0;
   border-radius: 12px;
-  background: #20241f;
+  background: var(--surface-subtle);
   box-shadow: none;
 }
 .news-list {
-  background: var(--black);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text-primary);
 }
 .about-team {
-  background: var(--black);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text-primary);
 }
 .news-list article p {
-  color: var(--muted-dark);
+  color: var(--muted);
 }
 .news-feature {
   border-color: var(--line-dark-bg);
@@ -1465,7 +1466,7 @@ img.real-logo {
   border-color: var(--line-dark-bg);
 }
 .about-story .section-eyebrow {
-  color: var(--sage);
+  color: var(--green);
 }
 .client-marquee-track {
   width: max-content;
@@ -1495,7 +1496,7 @@ img.real-logo {
 }
 .contact-page-copy .section-eyebrow {
   margin-bottom: 26px;
-  color: var(--sage);
+  color: var(--green);
 }
 .blog-card {
   gap: 24px;
@@ -1529,4 +1530,13 @@ img.real-logo {
     grid-template-columns: 1fr;
     gap: 10px;
   }
+}
+
+/* About ticker: layout and display typography live in TickerSection's Tailwind
+ * classes. Explicitly stroke the outlined copy using the shared foreground token;
+ * transparent text alone would make that half of every line invisible.
+ */
+.ticker-section .text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-primary);
 }

@@ -70,7 +70,7 @@ export default function BlogComments({ postSlug }) {
 
   return (
     <section aria-labelledby="comments-title" className="blog-comments max-w-[720px] mt-[100px] mb-[50px] pt-[45px] mx-[auto] [border-top:1px_solid_var(--line-dark)] mobile:mt-[70px]">
-      <div className="blog-comments-heading [&_h2]:text-[clamp(30px,4vw,48px)] [&_h2]:tracking-[-.05em] [&_h2]:my-[14px] [&_h2]:mx-[0] [&_h2_span]:text-muted-dark [&_h2_span]:text-[.65em] [&>p]:max-w-[600px] [&>p]:mb-[28px] [&>p]:text-muted-dark [&>p]:text-[13px] [&>p]:leading-[1.7]">
+      <div className="blog-comments-heading [&_h2]:text-[clamp(30px,4vw,48px)] [&_h2]:tracking-[-.05em] [&_h2]:my-[14px] [&_h2]:mx-[0] [&_h2_span]:text-muted [&_h2_span]:text-[.65em] [&>p]:max-w-[600px] [&>p]:mb-[28px] [&>p]:text-muted [&>p]:text-[13px] [&>p]:leading-[1.7]">
         <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">La conversation</span>
         <h2 id="comments-title">Commentaires <span>({comments.length})</span></h2>
         <p>
@@ -78,7 +78,7 @@ export default function BlogComments({ postSlug }) {
           ni visibles par d’autres personnes.
         </p>
       </div>
-      <form className="comment-form grid mb-[35px] gap-[20px] [&_label]:grid [&_label]:gap-[9px] [&_label>span]:text-[11px] [&_label>span]:font-semibold [&_label>span]:tracking-[.06em] [&_input]:w-full [&_input]:rounded-[8px] [&_input]:[background:transparent] [&_input]:text-black [&_input]:text-[14px] [&_input]:[resize:vertical] [&_input]:py-[14px] [&_input]:px-[15px] [&_input]:[border:1px_solid_#17191630] [&_textarea]:w-full [&_textarea]:rounded-[8px] [&_textarea]:[background:transparent] [&_textarea]:text-black [&_textarea]:text-[14px] [&_textarea]:[resize:vertical] [&_textarea]:py-[14px] [&_textarea]:px-[15px] [&_textarea]:[border:1px_solid_#17191630] [&_input:focus]:[outline:2px_solid_var(--green)] [&_input:focus]:[outline-offset:2px] [&_textarea:focus]:[outline:2px_solid_var(--green)] [&_textarea:focus]:[outline-offset:2px]" onSubmit={submitComment}>
+      <form className="comment-form grid mb-[35px] gap-[20px] [&_label]:grid [&_label]:gap-[9px] [&_label>span]:text-[11px] [&_label>span]:font-semibold [&_label>span]:tracking-[.06em] [&_input]:w-full [&_input]:rounded-[8px] [&_input]:[background:transparent] [&_input]:text-foreground [&_input]:text-[14px] [&_input]:[resize:vertical] [&_input]:py-[14px] [&_input]:px-[15px] [&_input]:[border:1px_solid_#17191630] [&_textarea]:w-full [&_textarea]:rounded-[8px] [&_textarea]:[background:transparent] [&_textarea]:text-black [&_textarea]:text-[14px] [&_textarea]:[resize:vertical] [&_textarea]:py-[14px] [&_textarea]:px-[15px] [&_textarea]:[border:1px_solid_#17191630] [&_input:focus]:[outline:2px_solid_var(--green)] [&_input:focus]:[outline-offset:2px] [&_textarea:focus]:[outline:2px_solid_var(--green)] [&_textarea:focus]:[outline-offset:2px]" onSubmit={submitComment}>
         <label>
           <span>Votre nom</span>
           <input autoComplete="name" maxLength={80} name="name" required />
@@ -91,11 +91,11 @@ export default function BlogComments({ postSlug }) {
           Ajouter un commentaire
           <span aria-hidden="true">↗</span>
         </button>
-        <p aria-live="polite" className="contact-form-notice min-h-[1.5em] text-muted-dark text-[11px] leading-[1.6]">{notice}</p>
+        <p aria-live="polite" className="contact-form-notice min-h-[1.5em] text-muted text-[11px] leading-[1.6]">{notice}</p>
       </form>
       <ol className="comment-list [list-style:none] p-[0]">
         {comments.map(comment => (
-          <li className="comment-item py-[20px] px-[0] [border-top:1px_solid_var(--line-dark)] [&>div]:flex [&>div]:justify-between [&>div]:mb-[10px] [&>div]:gap-[20px] narrow:[&>div]:items-start narrow:[&>div]:flex-col narrow:[&>div]:gap-[5px] [&_time]:text-muted-dark [&_time]:text-[11px] [&_p]:leading-[1.7] [&_p]:[overflow-wrap:anywhere]" key={comment.id}>
+          <li className="comment-item py-[20px] px-[0] [border-top:1px_solid_var(--line-dark)] [&>div]:flex [&>div]:justify-between [&>div]:mb-[10px] [&>div]:gap-[20px] narrow:[&>div]:items-start narrow:[&>div]:flex-col narrow:[&>div]:gap-[5px] [&_time]:text-muted [&_time]:text-[11px] [&_p]:leading-[1.7] [&_p]:[overflow-wrap:anywhere]" key={comment.id}>
             <div>
               <strong>{comment.name}</strong>
               <time dateTime={comment.createdAt}>
