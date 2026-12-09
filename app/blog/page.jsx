@@ -1,4 +1,9 @@
-import BlogIndex from '../../components/blog-index.jsx';
+import SiteHeader from '../../components/layout/site-header.jsx';
+import SiteFooter from '../../components/layout/site-footer.jsx';
+import BlogHero from '../../components/blog/blog-hero.jsx';
+import BlogPostLayout from '../../components/blog/blog-post-layout.jsx';
+import PageCta from '../../components/ui/page-cta.jsx';
+import { blogPosts } from '../../lib/blog.js';
 
 export const metadata = {
   title: 'Actualités | Stratégie, contenu et projets — Clevr',
@@ -6,5 +11,13 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  return <BlogIndex />;
+  return (
+    <main className="page-frame inner-page blog-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--paper)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--black)] [.page-frame&]:text-ink">
+      <SiteHeader />
+      <BlogHero />
+      <BlogPostLayout posts={blogPosts} />
+      <PageCta prompt="Une réflexion à partager ?" href="/contact" title="Ouvrons la conversation" action="Nous écrire" />
+      <SiteFooter variant="news" />
+    </main>
+  );
 }

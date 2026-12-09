@@ -1,5 +1,5 @@
-import '../style.css';
-import PageEffects from '../components/page-effects.jsx';
+import '../styles/globals.css';
+import PageTransition from '../components/layout/page-transition.jsx';
 import { Inter } from 'next/font/google';
 
 export const metadata = {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="is-loading">
-        <PageEffects />
+        <PageTransition />
         {children}
       </body>
     </html>

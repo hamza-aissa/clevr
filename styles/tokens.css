@@ -1,0 +1,16 @@
+:root {
+  --black: #171916;
+  --ink: #faf8f1;
+  --paper: #f1ecdd;
+  --green: #174c38;
+  --sage: #a8b5a0;
+  --muted: #68695f;
+  --line-dark: rgba(23,25,22,.18);
+  --line-light: rgba(250,248,241,.22);
+  --ease: cubic-bezier(.19,1,.22,1);
+  --page-ease: cubic-bezier(.4,.3,0,1);
+  --sans: var(--font-inter),-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --serif: "Apple Garamond Black Italic","Apple Garamond","EB Garamond",Georgia,serif;
+  --muted-dark: #b7bbb3;
+  --line-dark-bg: rgba(250,248,241,.2);
+}

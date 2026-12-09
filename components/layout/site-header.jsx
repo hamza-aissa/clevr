@@ -1,0 +1,57 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+const links = [
+  { href: '/work', label: 'Projets' },
+  { href: '/about', label: 'Agence' },
+  { href: '/blog', label: 'Actualités' },
+  { href: '/contact', label: 'Contact' }
+];
+
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+  const isBlogRoute = pathname === '/blog' || pathname.startsWith('/blog/');
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  return (
+    <header className="nav-shell fixed z-[70] top-[18px] left-0 right-0 pointer-events-none py-[0] px-[2vw] mobile:top-[12px] mobile:px-[3vw]">
+      <div className={isOpen ? "nav-bar is-open w-[min(980px,100%)] min-h-[62px] pr-[9px] pl-[21px] grid grid-cols-[1fr_auto_1fr] items-center rounded-[999px] [background:#080908ad] [box-shadow:0_16px_55px_#0003] pointer-events-auto text-ink py-[7px] my-[0] mx-[auto] gap-[34px] [border:1px_solid_#ffffff24] mobile:min-h-[58px] mobile:pr-[8px] mobile:pl-[18px] mobile:grid-cols-[1fr_auto] mobile:py-[8px] [.nav-shell.is-scrolled_&]:w-[min(880px,96%)] [.nav-shell.is-scrolled_&]:[background:#080908e8] [.nav-shell.is-scrolled_&]:[border-color:#ffffff33] mobile:[&_nav]:hidden mobile:[&.is-open]:rounded-[28px] mobile:[&.is-open]:grid-rows-[auto_auto] mobile:[&.is-open]:[background:#080908fa] mobile:[&.is-open_nav]:col-[1/-1] mobile:[&.is-open_nav]:flex mobile:[&.is-open_nav]:flex-col mobile:[&.is-open_nav]:pt-[16px] mobile:[&.is-open_nav]:pb-[8px] mobile:[&.is-open_nav]:text-[16px] mobile:[&.is-open_nav]:px-[5px] mobile:[&.is-open_nav]:gap-[0] mobile:[&.is-open_nav_a]:py-[15px] mobile:[&.is-open_nav_a]:px-[0] mobile:[&.is-open_nav_a]:[border-top:1px_solid_var(--line-light)]" : "nav-bar w-[min(980px,100%)] min-h-[62px] pr-[9px] pl-[21px] grid grid-cols-[1fr_auto_1fr] items-center rounded-[999px] [background:#080908ad] [box-shadow:0_16px_55px_#0003] pointer-events-auto text-ink py-[7px] my-[0] mx-[auto] gap-[34px] [border:1px_solid_#ffffff24] mobile:min-h-[58px] mobile:pr-[8px] mobile:pl-[18px] mobile:grid-cols-[1fr_auto] mobile:py-[8px] [.nav-shell.is-scrolled_&]:w-[min(880px,96%)] [.nav-shell.is-scrolled_&]:[background:#080908e8] [.nav-shell.is-scrolled_&]:[border-color:#ffffff33] mobile:[&_nav]:hidden mobile:[&.is-open]:rounded-[28px] mobile:[&.is-open]:grid-rows-[auto_auto] mobile:[&.is-open]:[background:#080908fa] mobile:[&.is-open_nav]:col-[1/-1] mobile:[&.is-open_nav]:flex mobile:[&.is-open_nav]:flex-col mobile:[&.is-open_nav]:pt-[16px] mobile:[&.is-open_nav]:pb-[8px] mobile:[&.is-open_nav]:text-[16px] mobile:[&.is-open_nav]:px-[5px] mobile:[&.is-open_nav]:gap-[0] mobile:[&.is-open_nav_a]:py-[15px] mobile:[&.is-open_nav_a]:px-[0] mobile:[&.is-open_nav_a]:[border-top:1px_solid_var(--line-light)]"}>
+        <Link aria-label="Clevr, accueil" className="wordmark tracking-[-.09em] [.page-footer_&]:text-ink mobile:[.page-footer_&]:col-[1/-1]" href="/">
+          CLEVR.
+        </Link>
+        <nav aria-label="Navigation principale" id="site-nav">
+          {links.map(({ href, label }) => (
+            <Link
+              aria-current={pathname === href || (href === '/blog' && isBlogRoute) ? 'page' : undefined}
+              href={href}
+              key={href}
+              onClick={() => setIsOpen(false)}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <Link className="nav-cta [justify-self:end] rounded-[999px] [background:var(--ink)] text-black text-[12px] font-semibold py-[14px] px-[19px] mobile:hidden [&:hover]:[background:#fff]" href="/contact">
+          Parlons-nous
+        </Link>
+        <button
+          aria-controls="site-nav"
+          aria-expanded={isOpen}
+          className="menu-toggle hidden mobile:flex mobile:[justify-self:end] mobile:items-center mobile:rounded-[999px] mobile:[background:var(--ink)] mobile:text-black mobile:text-[11px] mobile:py-[12px] mobile:px-[15px] mobile:gap-[10px] mobile:[border:0] mobile:[&_i]:w-[6px] mobile:[&_i]:h-[6px] mobile:[&_i]:rounded-[50%] mobile:[&_i]:[background:var(--green)]"
+          onClick={() => setIsOpen(open => !open)}
+          type="button"
+        >
+          <span>{isOpen ? 'Fermer' : 'Menu'}</span>
+          <i />
+        </button>
+      </div>
+    </header>
+  );
+}

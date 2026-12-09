@@ -1,0 +1,24 @@
+/* Global CSS entry point: Tailwind utilities, existing tokens/defaults, then motion. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens.css";
+@import "./base.css";
+@import "./animations.css";
+
+/* Exact existing breakpoints: include the boundary pixel, unlike max-width utilities. */
+@custom-variant mobile (@media (max-width: 800px));
+@custom-variant narrow (@media (max-width: 480px));
+
+/* Expose the existing brand colors and font stacks without changing their values. */
+@theme inline {
+  --color-black: var(--black);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-green: var(--green);
+  --color-sage: var(--sage);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+}

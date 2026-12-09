@@ -1,0 +1,1199 @@
+/*
+ * Custom motion and visual effects
+ * -------------------------------
+ * Imported after base.css so motion states and reduced-motion overrides retain
+ * their priority over the existing static component rules.
+ *
+ * Driver: components/layout/page-transition.jsx uses requestAnimationFrame and
+ * viewport measurements. CSS owns presentation and timing;
+ * JavaScript owns progress values, loading states, and video playback.
+ *
+ * Scroll variables (all progress values are clamped to 0..1):
+ *   --scroll-progress: page-wide progress on <html>.
+ *   --hero-progress: progress through the sticky hero scene.
+ *   --reveal: section entrance progress.
+ *   --panel-progress: entrance progress for each sticky service panel.
+ *   --line-opacity, --line-blur, --line-shift: quote-line presentation.
+ *   --final-scale, --author-opacity: final quote and attribution presentation.
+ *
+ * Repeated selectors are deliberate cascade steps. Later rules preserve the
+ * current approved appearance; do not reorder them without checking the cascade.
+ */
+
+/* Loader progress line: slides from its initial translateX(-100%) to its resting position. */
+@keyframes load-line {
+  to {
+    transform: none;
+  }
+}
+/* Partner ticker: advances one duplicated content group, producing a seamless horizontal loop. */
+@keyframes partner-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Team ticker: translates from the first duplicated group to the second. */
+@keyframes crew-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Client-logo marquee: moves half of the duplicated track width before repeating. */
+@keyframes client-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Loader wordmark: fades each letter in while removing its 10px horizontal offset. */
+@keyframes loader-letter-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* Loader capsule path: percentage coordinates are tied to the wordmark, including the pause at the lower-right period. */
+@keyframes loader-capsule-position {
+  0%, 4.444% {
+    left: 94.417%;
+    top: 75.862%;
+  }
+  15.556% {
+    left: 18.932%;
+    top: 50%;
+  }
+  21.111%, 25.556% {
+    left: 5.583%;
+    top: 50%;
+  }
+  34.444% {
+    left: 87.379%;
+    top: 50%;
+  }
+  43.333%, 100% {
+    left: 94.417%;
+    top: 75.862%;
+  }
+}
+/* Loader capsule stretch: widens during travel and returns to the original period width at rest. */
+@keyframes loader-capsule-width {
+  0%, 4.444% {
+    width: 7.039%;
+  }
+  11.111% {
+    width: 21.359%;
+  }
+  17.222%, 25.556% {
+    width: 7.039%;
+  }
+  30.556% {
+    width: 24.272%;
+  }
+  36.667%, 100% {
+    width: 7.039%;
+  }
+}
+
+/* Keep this interaction in the same cascade layer as its original base styles. */
+@layer base {
+  /* Smooth anchor scrolling; the reduced-motion override below switches it off. */
+  html {
+    scroll-behavior: smooth;
+  }
+  /* ── Navigation ── */
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  nav a {
+    transition: color .25s;
+  }
+}
+/* ── Page lifecycle ── */
+/* Lock page scrolling while the loader is visible; the reduced-motion rule below restores scrolling. */
+body.is-loading {
+  overflow: hidden;
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.pill-cta {
+  transition: transform .55s var(--ease),background .35s,color .35s;
+}
+/* ── Selected-work states ── */
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.project-cta {
+  transition: transform .55s var(--ease),background .35s,color .35s;
+}
+/* ── Blog interactions ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.article-cta {
+  transition: transform .55s var(--ease),background .35s,color .35s;
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.row-cta {
+  transition: transform .55s var(--ease),background .35s,color .35s;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.pill-cta i {
+  transition: transform .55s var(--ease);
+}
+/* ── Selected-work states ── */
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.project-cta i {
+  transition: transform .55s var(--ease);
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.pill-cta:hover {
+  transform: translateY(-3px);
+}
+/* ── Selected-work states ── */
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.project-cta:hover {
+  transform: translateY(-3px);
+}
+/* ── Blog interactions ── */
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.article-cta:hover {
+  transform: translateY(-3px);
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.row-cta:hover {
+  transform: translateY(-3px);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.pill-cta:hover i {
+  transform: translateX(2px);
+}
+/* ── Selected-work states ── */
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.project-cta:hover i {
+  transform: translateX(2px);
+}
+/* ── Page lifecycle ── */
+/* Page-change compatibility states: temporarily lock scrolling and animate the outgoing/incoming frame when these classes are present. */
+html.is-changing {
+  overflow: hidden;
+}
+/* Page-change compatibility states: temporarily lock scrolling and animate the outgoing/incoming frame when these classes are present. */
+html.is-changing body {
+  overflow: hidden;
+}
+/* Page-change compatibility states: temporarily lock scrolling and animate the outgoing/incoming frame when these classes are present. */
+html.is-changing .page-frame {
+  transition: transform 1.4s var(--page-ease),clip-path 1.4s var(--page-ease),opacity 1.4s var(--page-ease);
+}
+/* Outgoing page: recede upward and fade while the next frame arrives. */
+.page-frame.is-previous-page {
+  transform: translateY(-160px) scale(.95);
+  opacity: .42;
+}
+/* Incoming page: rise from below and remove the clipping mask when .is-arriving is applied. */
+.page-frame.is-next-page {
+  position: fixed;
+  height: 100svh;
+  overflow: hidden;
+  transform: translateY(50svh);
+  clip-path: inset(70% 0 0);
+}
+/* Incoming page: rise from below and remove the clipping mask when .is-arriving is applied. */
+.page-frame.is-next-page.is-arriving {
+  transform: none;
+  clip-path: inset(0);
+}
+/* ── Loading screen ── */
+/* Fade the full-screen loading overlay, then hide it after the fade completes. */
+.loader {
+  transition: opacity .65s ease,visibility 0s .65s;
+}
+/* The loader timeout applies .is-done: fade out the overlay and its wordmark. */
+.loader.is-done {
+  opacity: 0;
+}
+/* Lift and soften the loader content as it fades out. */
+.loader-center {
+  transform: translateY(8px);
+  transition: opacity .45s,transform .7s var(--ease),filter .7s;
+}
+/* The loader timeout applies .is-done: fade out the overlay and its wordmark. */
+.loader.is-done .loader-center {
+  opacity: 0;
+  transform: translateY(-8px) scale(.985);
+  filter: blur(5px);
+}
+/* Animate the loader progress line once during the loading interval. */
+.loader-state i {
+  transform: translateX(-100%);
+  animation: load-line 1.85s var(--page-ease) forwards;
+}
+/* ── Navigation ── */
+/* Keep navigation above the viewport until body.is-ready (or removal of .is-loading) releases it. */
+.nav-shell {
+  transform: translateY(-140%);
+  transition: transform 1s var(--ease);
+}
+/* Keep navigation above the viewport until body.is-ready (or removal of .is-loading) releases it. */
+body.is-ready .nav-shell {
+  transform: none;
+}
+/* Keep navigation above the viewport until body.is-ready (or removal of .is-loading) releases it. */
+body:not(.is-loading) .nav-shell {
+  transform: none;
+}
+/* Animate the navigation shell changes and preserve its blurred backdrop. */
+.nav-bar {
+  backdrop-filter: blur(24px) saturate(.85);
+  transition: width .7s var(--ease),background .5s,border-color .5s,transform .7s var(--ease);
+}
+/* PageTransition toggles .is-scrolled after 70px of scrolling; move the navigation upward slightly. */
+.nav-shell.is-scrolled .nav-bar {
+  transform: translateY(-3px);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.nav-cta {
+  transition: transform .45s var(--ease),background .3s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.nav-cta:hover {
+  transform: scale(1.035);
+}
+/* ── Hero entrance and scroll scene ── */
+/* Open the hero aperture when body.is-ready; reduced motion removes the clipping mask. */
+.hero-media {
+  clip-path: inset(43% 46% round 24px);
+  transition: clip-path 1.55s .1s var(--page-ease);
+}
+/* Open the hero aperture when body.is-ready; reduced motion removes the clipping mask. */
+body.is-ready .hero-media {
+  clip-path: inset(0);
+}
+/* --hero-progress (0..1) darkens and gently enlarges the hero video as the visitor scrolls. */
+.hero-media video {
+  filter: brightness(calc(.58 - var(--hero-progress,0)*.22)) saturate(.68);
+  transform: scale(calc(1.06 + var(--hero-progress,0)*.06));
+}
+/* --hero-progress (0..1) strengthens the video shade during scrolling. */
+.hero-shade {
+  opacity: calc(.72 + var(--hero-progress,0)*.28);
+}
+/* --hero-progress (0..1) fades the hero content and moves it upward. */
+.hero-content {
+  opacity: calc(1 - var(--hero-progress,0)*1.2);
+  transform: translateY(calc(var(--hero-progress,0)*-12vh));
+}
+/* Reveal headline text from below its clipping container after body.is-ready. */
+.title-mask>span {
+  transform: translateY(120%);
+  transition: transform 1.05s 1.05s var(--ease);
+}
+/* Reveal headline text from below its clipping container after body.is-ready. */
+body.is-ready .title-mask>span {
+  transform: none;
+}
+/* Stagger headline lines while retaining their original entrance delays. */
+body.is-ready .title-mask:nth-child(2)>span {
+  transition-delay: 1.16s;
+}
+/* Stagger headline lines while retaining their original entrance delays. */
+body.is-ready .title-mask:nth-child(3)>span {
+  transition-delay: 1.27s;
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.title-grow {
+  font-size: calc(1em + var(--hero-progress,0)*.16em);
+}
+/* ── Hero entrance and scroll scene ── */
+/* Fade and lift the supporting hero copy after the headline entrance. */
+.hero-content>p {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s 1.5s,transform 1s 1.5s var(--ease);
+}
+/* Fade and lift the supporting hero copy after the headline entrance. */
+body.is-ready .hero-content>p {
+  opacity: 1;
+  transform: none;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.scroll-cue {
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity .8s 1.65s;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+body.is-ready .scroll-cue {
+  opacity: .75;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.scroll-cue i {
+  transition: transform .5s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.scroll-cue:hover i {
+  transform: translateY(5px);
+}
+/* Reveal the motion toggle after the entrance sequence; JavaScript handles its pause/resume behavior. */
+.motion-toggle {
+  opacity: 0;
+  transition: opacity .8s 1.65s,color .3s;
+}
+/* Reveal the motion toggle after the entrance sequence; JavaScript handles its pause/resume behavior. */
+body.is-ready .motion-toggle {
+  opacity: 1;
+}
+/* ── Section reveals ── */
+/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+.reveal-section h2 {
+  opacity: calc(.08 + var(--reveal,0)*.92);
+  filter: blur(calc((1 - var(--reveal,0))*12px));
+  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
+}
+/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+.reveal-section>p {
+  opacity: calc(.08 + var(--reveal,0)*.92);
+  filter: blur(calc((1 - var(--reveal,0))*12px));
+  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
+}
+/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+.reveal-section>div {
+  opacity: calc(.08 + var(--reveal,0)*.92);
+  filter: blur(calc((1 - var(--reveal,0))*12px));
+  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
+}
+/* ── Partner ticker ── */
+/* Retain the ticker loop, direction, and any later duration overrides. */
+.partner-line {
+  animation: partner-run 30s linear infinite;
+}
+/* Retain the ticker loop, direction, and any later duration overrides. */
+.partner-line.reverse {
+  animation-direction: reverse;
+}
+/* ── Selected-work states ── */
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.work-stage-item {
+  opacity: 0;
+  clip-path: inset(16% 0);
+  transform: scale(1.08);
+  transition: opacity .8s var(--page-ease),clip-path 1s var(--page-ease),transform 1.4s var(--ease);
+}
+/* Active-work state: reveal the selected media or link when the effects controller applies .active. */
+.work-stage-item.active {
+  opacity: 1;
+  clip-path: inset(0);
+  transform: scale(1);
+}
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.work-stage-item img {
+  filter: saturate(.64) contrast(1.02);
+}
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.work-stage-count {
+  backdrop-filter: blur(15px);
+}
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.work-project {
+  opacity: .3;
+  transition: opacity .6s,transform .8s var(--ease);
+}
+/* Active-work state: reveal the selected media or link when the effects controller applies .active. */
+.work-project.active {
+  opacity: 1;
+  transform: translateX(-8px);
+}
+/* Shared selected-work transition state; retain the default state and its .active override. */
+.project-cta {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s,transform .7s var(--ease),background .35s,color .35s;
+}
+/* Active-work state: reveal the selected media or link when the effects controller applies .active. */
+.work-project.active .project-cta {
+  opacity: 1;
+  transform: none;
+}
+/* ── Stacked service panels ── */
+/* --panel-progress (0..1) opens the service artwork clipping mask; viewport rules preserve the existing mobile treatment. */
+.service-art {
+  clip-path: inset(calc((1 - var(--panel-progress,0))*15%) 0 round 22px);
+}
+/* --panel-progress (0..1) gently scales the service image as its panel enters the viewport. */
+.service-art img {
+  filter: saturate(.55) contrast(1.02);
+  transform: scale(calc(1.1 - var(--panel-progress,0)*.07));
+}
+/* ── Quote reveals ── */
+/* JavaScript supplies --line-opacity (0.13..1), --line-blur (px), and --line-shift (px) for each quote line. */
+.quote-line {
+  opacity: var(--line-opacity,.13);
+  filter: blur(var(--line-blur,8px));
+  transform: translateY(var(--line-shift,25px));
+}
+/* The last quote line also uses --final-scale (0.96..1). */
+.quote-final {
+  transform: translateY(var(--line-shift,25px)) scale(var(--final-scale,.96));
+}
+/* --author-opacity (0..1) reveals the attribution near the end of the quote sequence. */
+.quote-author {
+  opacity: var(--author-opacity,0);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.home-news-card img {
+  filter: saturate(.55);
+  transition: transform 1.2s var(--ease),filter .8s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.home-news-card:hover img {
+  transform: scale(1.04);
+  filter: saturate(.9);
+}
+/* ── Contact interactions ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.contact-title i {
+  transition: transform .6s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.contact-title:hover i {
+  transform: translateY(-6px);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.work-row-media img {
+  transition: filter .7s,transform 1.1s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.work-row:hover img {
+  filter: saturate(.9);
+  transform: scale(1.04);
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.mega-cta i {
+  transition: transform .5s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.mega-cta:hover i {
+  transform: translateY(-5px);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.about-image img {
+  filter: saturate(.55);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.team-card img {
+  filter: saturate(.55);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.news-visual img {
+  filter: saturate(.55);
+  transition: transform 1.1s var(--ease),filter .7s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.news-list article:hover img {
+  transform: scale(1.035);
+  filter: saturate(.85);
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.case-cover img {
+  filter: saturate(.62);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.case-media img {
+  filter: saturate(.62);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.case-media.crop-detail img {
+  transform: scale(1.35);
+}
+/* ── Link and button feedback ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.next-project i {
+  transition: transform .6s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.next-project:hover i {
+  transform: translateY(-6px);
+}
+/* Viewport-specific motion adjustments: (max-width:800px). */
+@media (max-width:800px) {
+  /* ── Hero entrance and scroll scene ── */
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  .scroll-cue {
+    transform: none;
+  }
+  /* ── Stacked service panels ── */
+  /* --panel-progress (0..1) opens the service artwork clipping mask; viewport rules preserve the existing mobile treatment. */
+  .service-art {
+    opacity: .48;
+  }
+}
+/* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
+@media (prefers-reduced-motion:reduce) {
+  /* Smooth anchor scrolling; the reduced-motion override below switches it off. */
+  html {
+    scroll-behavior: auto;
+  }
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* ── Loading screen ── */
+  /* Fade the full-screen loading overlay, then hide it after the fade completes. */
+  .loader {
+    display: none;
+  }
+  /* ── Page lifecycle ── */
+  /* Lock page scrolling while the loader is visible; the reduced-motion rule below restores scrolling. */
+  body.is-loading {
+    overflow: auto;
+  }
+  /* ── Navigation ── */
+  /* Keep navigation above the viewport until body.is-ready (or removal of .is-loading) releases it. */
+  .nav-shell {
+    transform: none !important;
+  }
+  /* ── Hero entrance and scroll scene ── */
+  /* Reveal headline text from below its clipping container after body.is-ready. */
+  .title-mask>span {
+    transform: none !important;
+  }
+  /* Open the hero aperture when body.is-ready; reduced motion removes the clipping mask. */
+  .hero-media {
+    clip-path: none !important;
+  }
+  /* --hero-progress (0..1) darkens and gently enlarges the hero video as the visitor scrolls. */
+  .hero-media video {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* ── Section reveals ── */
+  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+  .reveal-section h2 {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+  .reveal-section>p {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
+  .reveal-section>div {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* ── Quote reveals ── */
+  /* JavaScript supplies --line-opacity (0.13..1), --line-blur (px), and --line-shift (px) for each quote line. */
+  .quote-line {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* ── Stacked service panels ── */
+  /* --panel-progress (0..1) opens the service artwork clipping mask; viewport rules preserve the existing mobile treatment. */
+  .service-art * {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* ── Selected-work states ── */
+  /* Shared selected-work transition state; retain the default state and its .active override. */
+  .work-stage-item {
+    transform: none !important;
+    filter: none !important;
+  }
+  /* ── Page lifecycle ── */
+  /* Incoming page: rise from below and remove the clipping mask when .is-arriving is applied. */
+  .page-frame.is-next-page {
+    position: relative;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+/* ── Partner ticker ── */
+/* The manual motion toggle pauses this existing ticker animation. */
+.motion-paused .partner-line {
+  animation-play-state: paused;
+}
+/* ── Loading screen ── */
+/* Initial shared letter state and entrance animation. */
+.loader-letter {
+  opacity: 0;
+  transform: translateY(.35em) scale(.82);
+  filter: blur(8px);
+  animation: loader-letter-in .7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+/* Shared letter stagger; the final wordmark-specific delays later in this file take precedence. */
+.loader-letter:nth-child(2) {
+  animation-delay: .08s;
+}
+/* Shared letter stagger; the final wordmark-specific delays later in this file take precedence. */
+.loader-letter:nth-child(3) {
+  animation-delay: .16s;
+}
+/* Shared letter stagger; the final wordmark-specific delays later in this file take precedence. */
+.loader-letter:nth-child(4) {
+  animation-delay: .24s;
+}
+/* Shared letter stagger; the final wordmark-specific delays later in this file take precedence. */
+.loader-letter:nth-child(5) {
+  animation-delay: .32s;
+}
+/* ── Hero entrance and scroll scene ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.hero-lockup {
+  transform: none;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.hero-cta {
+  transition: transform .55s var(--ease),background .3s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.hero-cta:hover {
+  transform: translateY(-4px);
+}
+/* Viewport-specific motion adjustments: (max-width:800px). */
+@media (max-width:800px) {
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  .hero-lockup {
+    transform: none;
+  }
+}
+/* ── Partner ticker ── */
+/* Retain the ticker loop, direction, and any later duration overrides. */
+.partner-line {
+  animation-duration: 65s;
+}
+/* ── Stacked service panels ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.service-step small {
+  opacity: .65;
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.client-name-grid>a {
+  transition: color .25s,background .25s;
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.project-cover {
+  transition: background .5s;
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.cover-kicker {
+  opacity: .65;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.cover-index {
+  opacity: .55;
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.cover-word {
+  transition: transform .7s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.portfolio-tile:hover .cover-word {
+  transform: scale(1.035);
+}
+/* ── Contact interactions ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.contact-button {
+  transition: background .25s,transform .25s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.contact-button:hover {
+  transform: translateY(-3px);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.art-label {
+  opacity: .55;
+}
+/* Viewport-specific motion adjustments: (max-width:800px). */
+@media (max-width:800px) {
+  /* ── Stacked service panels ── */
+  /* --panel-progress (0..1) opens the service artwork clipping mask; viewport rules preserve the existing mobile treatment. */
+  .service-art-type {
+    opacity: .28;
+  }
+}
+/* ── Team cards ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.clevr-team::before {
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, black 30%, transparent 75%);
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s ease;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(even) {
+  transform: rotate(1.6deg) translateY(1.25rem);
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(odd) {
+  transform: rotate(-1.8deg);
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.025);
+}
+/* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+  .clevr-team .crew-card {
+    transform: none !important;
+    transition: none !important;
+  }
+  /* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+  .clevr-team .crew-card:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* Retain the shared team interaction and ticker motion treatment. */
+.crew-portrait-placeholder>span {
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+/* Retain the shared team interaction and ticker motion treatment. */
+.crew-portrait-placeholder small {
+  opacity: .55;
+}
+/* The manual motion toggle pauses this existing ticker animation. */
+.motion-paused .crew-marquee-inner {
+  animation-play-state: paused;
+}
+/* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
+@media (prefers-reduced-motion:reduce) {
+  /* Retain the shared team interaction and ticker motion treatment. */
+  .crew-portrait-placeholder>span {
+    transition: none;
+  }
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.real-project-cover>img {
+  transition: transform .7s var(--ease);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+img.real-logo {
+  filter: none !important;
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.real-case-cover img {
+  filter: none;
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.work-row-media img {
+  filter: none;
+}
+/* ── Partner ticker ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.brand-panel img.partner-logo {
+  filter: none;
+  transform: none;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.work-row:hover .brand-panel img.partner-logo {
+  filter: none;
+  transform: scale(1.025);
+}
+/* ── Page scroll indicator ── */
+/* --scroll-progress (0..1), written on <html>, scales the bottom progress indicator from the left. */
+.scroll-signal i {
+  transform: scaleX(var(--scroll-progress,0));
+}
+/* ── Hero entrance and scroll scene ── */
+/* --hero-progress (0..1) fades in the lower hero gradient. */
+.hero-sticky::after {
+  opacity: var(--hero-progress,0);
+}
+/* ── Shared image treatment ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.statement-frame img {
+  filter: saturate(.7);
+}
+/* ── Portfolio media ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.project-cover-image {
+  filter: saturate(.72);
+  transition: transform 1s var(--ease),filter .7s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.portfolio-tile:hover .project-cover-image {
+  transform: scale(1.04);
+  filter: saturate(.95);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.project-cover.has-media .cover-kicker {
+  opacity: .9;
+}
+/* ── Stacked service panels ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.service-step i {
+  opacity: .55;
+}
+/* ── Team cards ── */
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(odd) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(even) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:hover {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(odd) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(even) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(4) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:nth-child(5) {
+  transform: none;
+}
+/* Keep the original card motion declarations in order; the later transform:none rules preserve the current flat-card appearance. */
+.clevr-team .crew-card:hover {
+  transform: none;
+}
+/* ── Client-logo marquee ── */
+/* Loop the duplicated logo track; the mobile duration retains the original speed adjustment. */
+.client-marquee-track {
+  animation: client-marquee-scroll 68s linear infinite;
+}
+/* Preserve logo opacity and its hover fade. */
+.client-marquee-group img {
+  filter: none;
+  opacity: .9;
+  transition: opacity .25s;
+}
+/* Invert the light-logo variant so it stays legible against the dark marquee. */
+.client-marquee-group img.client-logo-light {
+  filter: brightness(0) invert(1);
+}
+/* Pause the logo loop while its container is hovered or contains keyboard focus. */
+.client-marquee-group a:hover img {
+  opacity: 1;
+}
+/* Pause the logo loop while its container is hovered or contains keyboard focus. */
+.client-marquee:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+/* Pause the logo loop while its container is hovered or contains keyboard focus. */
+.client-marquee:focus-within .client-marquee-track {
+  animation-play-state: paused;
+}
+/* Viewport-specific motion adjustments: (max-width:800px). */
+@media (max-width:800px) {
+  /* Loop the duplicated logo track; the mobile duration retains the original speed adjustment. */
+  .client-marquee-track {
+    animation-duration: 48s;
+  }
+}
+/* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
+@media (prefers-reduced-motion:reduce) {
+  /* Preserve logo opacity and its hover fade. */
+  .client-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  /* Preserve logo opacity and its hover fade. */
+  .client-marquee::-webkit-scrollbar {
+    display: none;
+  }
+  /* Loop the duplicated logo track; the mobile duration retains the original speed adjustment. */
+  .client-marquee-track {
+    width: max-content;
+    animation: none;
+  }
+  /* Preserve logo opacity and its hover fade. */
+  .client-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+  /* Preserve logo opacity and its hover fade. */
+  .client-marquee-group:first-child {
+    width: max-content;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+}
+/* ── Contact interactions ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.contact-method {
+  transition: background .3s;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.contact-submit {
+  transition: background .25s,transform .25s;
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.contact-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+/* Dim disabled controls while preserving their existing interaction state. */
+.contact-submit:disabled {
+  opacity: .5;
+}
+/* ── Blog interactions ── */
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.blog-view-option {
+  transition: background .2s,color .2s,border-color .2s;
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.blog-card-image img {
+  transition: transform .8s var(--ease);
+}
+/* Preserve the existing transition, opacity, or static filter used by this element. */
+.blog-article-cover img {
+  transition: transform .8s var(--ease);
+}
+/* Preserve the existing hover transform/filter response and its transition timing. */
+.blog-card-image:hover img {
+  transform: scale(1.035);
+}
+/* ── Loading screen ── */
+/* Vertically align the animated letters around their existing wordmark baseline. */
+.loader-word {
+  transform: translateY(-50%);
+}
+/* Final wordmark entrance overrides the earlier shared letter animation; retain this timing and source order. */
+.loader-word .loader-letter {
+  opacity: 0;
+  filter: none;
+  transform: translateX(10px);
+  animation: loader-letter-in 166.667ms
+    cubic-bezier(.28, 0, .72, 1) both;
+}
+/* Letter-specific delay preserves the existing right-to-left reveal timing. */
+.loader-word .loader-letter:nth-child(1) {
+  animation-delay: 1.1667s;
+}
+/* Letter-specific delay preserves the existing right-to-left reveal timing. */
+.loader-word .loader-letter:nth-child(2) {
+  animation-delay: 1.0833s;
+}
+/* Letter-specific delay preserves the existing right-to-left reveal timing. */
+.loader-word .loader-letter:nth-child(3) {
+  animation-delay: 1s;
+}
+/* Letter-specific delay preserves the existing right-to-left reveal timing. */
+.loader-word .loader-letter:nth-child(4) {
+  animation-delay: 0.9167s;
+}
+/* Letter-specific delay preserves the existing right-to-left reveal timing. */
+.loader-word .loader-letter:nth-child(5) {
+  animation-delay: 0.8333s;
+}
+/* Run the capsule path and width keyframes together; both keep their final state. */
+.loader-capsule {
+  transform: translate(-50%, -50%);
+  animation: loader-capsule-position 3s cubic-bezier(.28, 0, .72, 1) both,
+    loader-capsule-width 3s cubic-bezier(.28, 0, .72, 1) both;
+}
+/* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
+@media (prefers-reduced-motion: reduce) {
+  /* Preserve the existing transition, opacity, or static filter used by this element. */
+  .loader-mark {
+    animation: none !important;
+  }
+  /* Final wordmark entrance overrides the earlier shared letter animation; retain this timing and source order. */
+  .loader-word .loader-letter {
+    animation: none !important;
+  }
+  /* Run the capsule path and width keyframes together; both keep their final state. */
+  .loader-capsule {
+    animation: none !important;
+  }
+  /* Final wordmark entrance overrides the earlier shared letter animation; retain this timing and source order. */
+  .loader-word .loader-letter {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Agency values: circular blur-text scroller ──
+ * The reference is a wheel, rather than individual words sliding into a box.
+ * Each row sits 7.5deg from its neighbors around a shared offscreen pivot.
+ * Its 1350px radius / 190px type size becomes 7.105263em, so the arc scales
+ * with the responsive font size while retaining the reference's proportions.
+ *
+ * React supplies only item indexes, cycle duration, and count-dependent timing
+ * stops. All movement, blur, opacity, arrow feedback, and motion preferences
+ * are defined here. The default cadence is 0.5s moving + 0.25s holding per word.
+ */
+
+/* Register a numeric, inherited progress value so CSS can interpolate it and
+ * every row can derive its own distance from the active, horizontal center row.
+ */
+@property --blur-wheel-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Share the reference's horizontal nudge between the arrow and focused word,
+ * keeping their gap intact as the arrow points toward the arriving text.
+ */
+@property --blur-scroller-nudge {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.blur-text-scroller {
+  --blur-wheel-progress: 0;
+  animation: blur-wheel-progress var(--duration) var(--blur-wheel-easing) infinite,
+    blur-scroller-arrow-nudge var(--blur-step-duration) ease-in-out infinite;
+}
+
+/* Advance through one complete phrase sequence. The supplied linear() stops
+ * ease each move over two thirds of its interval and hold for the final third.
+ * Repeated rows make progress=count and progress=0 look identical at the loop.
+ */
+@keyframes blur-wheel-progress {
+  from {
+    --blur-wheel-progress: 0;
+  }
+  to {
+    --blur-wheel-progress: var(--blur-item-count);
+  }
+}
+
+.blur-word {
+  --blur-row-offset: calc(var(--blur-row-index) - var(--blur-wheel-progress));
+  /* max(x, -x) is the absolute distance, used symmetrically above/below center. */
+  --blur-row-distance: max(var(--blur-row-offset), calc(var(--blur-row-offset) * -1));
+
+  /* A common pivot produces the tilted neighboring rows and curved trajectory.
+   * The vertical translation centers the row before its wheel rotation.
+   * Full-screen sections can supply --blur-wheel-radius to spread the rows
+   * over their viewport height while keeping the text readable on narrow screens.
+   */
+  transform-origin: calc(var(--blur-wheel-radius, 7.105263em) * -1) 50%;
+  transform: translateY(-50%) rotate(calc(var(--blur-row-offset) * 7.5deg));
+
+  /* The active row is fully sharp and opaque. Each row away adds the equivalent
+   * of 10px blur at the reference's 190px type size, capped at 60px. Neighbors
+   * retain 50% opacity instead of disappearing, keeping the whole list visible.
+   */
+  filter: blur(calc(min(var(--blur-row-distance), 6) * .0526316em));
+  opacity: max(.5, calc(1 - var(--blur-row-distance) * .5));
+  will-change: transform, filter, opacity;
+}
+
+/* Only the rows passing through focus follow the pointer's horizontal nudge.
+ * Keeping this translation on an inner span preserves the outer wheel pivot.
+ */
+.blur-word-label {
+  --blur-row-focus: clamp(0, calc((1 - var(--blur-row-distance)) * 2), 1);
+  transform: translateX(calc(var(--blur-scroller-nudge) * var(--blur-row-focus)));
+}
+
+/* Keep the arrow on the center line and nudge it toward each arriving word.
+ * 0.263158em matches the reference's 50px nudge relative to its 190px type.
+ */
+.blur-scroller-arrow {
+  transform: translateY(-50%) translateX(var(--blur-scroller-nudge));
+}
+
+@keyframes blur-scroller-arrow-nudge {
+  0%, 6.667%, 73.333%, 100% {
+    --blur-scroller-nudge: 0em;
+  }
+  40% {
+    --blur-scroller-nudge: .263158em;
+  }
+}
+
+/* The site's manual motion toggle freezes both animations at their current
+ * positions, keeping the wheel and arrow synchronized when playback resumes.
+ */
+.motion-paused .blur-text-scroller,
+.motion-paused .blur-scroller-arrow {
+  animation-play-state: paused;
+}
+
+/* A single phrase needs no wheel. Display its center copy without duplicates. */
+.blur-text-scroller[data-static="true"],
+.blur-text-scroller[data-static="true"] .blur-scroller-arrow {
+  animation: none;
+}
+
+.blur-text-scroller[data-static="true"] .blur-word {
+  display: none;
+}
+
+.blur-text-scroller[data-static="true"] .blur-word[data-current="true"] {
+  display: flex;
+  filter: none;
+  opacity: 1;
+  transform: translateY(-50%);
+  will-change: auto;
+}
+
+/* Reduced motion resolves the wheel to one stationary, sharp word and arrow.
+ * The group's accessible label still contains every supplied phrase.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .blur-text-scroller,
+  .blur-scroller-arrow {
+    animation: none;
+  }
+
+  .blur-word {
+    display: none;
+    will-change: auto;
+  }
+
+  .blur-word[data-current="true"] {
+    display: flex;
+    filter: none;
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}

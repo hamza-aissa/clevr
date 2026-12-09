@@ -1,0 +1,18 @@
+import SiteHeader from '../../components/layout/site-header.jsx';
+import SiteFooter from '../../components/layout/site-footer.jsx';
+import ContactIntro from '../../components/contact/contact-intro.jsx';
+
+export const metadata = {
+  "title": "Contact — Clevr Agency",
+  "description": "Parlons de votre projet avec Clevr Agency, agence de stratégie et de production vidéo à Tunis."
+};
+
+export default function ContactPage() {
+  return (
+    <main className="page-frame inner-page contact-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--paper)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--black)] [.page-frame&]:text-ink" data-page="contact">
+      <SiteHeader />
+      <ContactIntro />
+      <SiteFooter variant="contact" />
+    </main>
+  );
+}
