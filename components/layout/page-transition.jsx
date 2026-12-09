@@ -25,13 +25,13 @@ export default function PageTransition() {
     const quote = document.querySelector('.quote');
     const quoteLines = [...document.querySelectorAll('.quote-line')];
     const quoteAuthor = document.querySelector('.quote-author');
-    const loader = document.querySelector('.loader');
     let paused = reducedMotion.matches || body.classList.contains('motion-paused');
     let frame = 0;
     let activeWork = 0;
 
-    body.classList.add('is-loading');
-    body.classList.remove('is-ready');
+    // Navigation and content are usable immediately, including on first load.
+    body.classList.remove('is-loading');
+    body.classList.add('is-ready');
     body.classList.toggle('motion-paused', paused);
 
     const setActiveWork = index => {
@@ -131,14 +131,6 @@ export default function PageTransition() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const finishLoader = () => {
-      // Release navigation/headline entrances and allow hero playback.
-      loader?.classList.add('is-done');
-      body.classList.remove('is-loading');
-      body.classList.add('is-ready');
-      syncVideo();
-    };
-
     const onClick = event => {
       const button = event.target.closest('.motion-toggle');
       if (!button) return;
@@ -173,12 +165,8 @@ export default function PageTransition() {
     setActiveWork(0);
     schedule();
 
-    // Preserve the existing loader interval; reduced motion skips the delay.
-    const loaderTimeout = window.setTimeout(finishLoader, loader && !reducedMotion.matches ? 1900 : 0);
-
     return () => {
       // Route changes must not leave listeners or scheduled frames behind.
-      window.clearTimeout(loaderTimeout);
       if (frame) cancelAnimationFrame(frame);
       document.removeEventListener('click', onClick);
       document.removeEventListener('pointerover', onWorkItem);

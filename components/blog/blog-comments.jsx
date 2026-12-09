@@ -89,7 +89,6 @@ export default function BlogComments({ postSlug }) {
         </label>
         <button className="contact-submit flex justify-between items-center w-full rounded-[999px] [background:var(--black)] text-ink text-[13px] font-semibold cursor-pointer py-[15px] px-[19px] gap-[20px] [border:0] [&:hover:not(:disabled)]:[background:var(--green)] [&:disabled]:cursor-not-allowed [&_span]:text-[17px]" disabled={!storageReady} type="submit">
           Ajouter un commentaire
-          <span aria-hidden="true">↗</span>
         </button>
         <p aria-live="polite" className="contact-form-notice min-h-[1.5em] text-muted text-[11px] leading-[1.6]">{notice}</p>
       </form>

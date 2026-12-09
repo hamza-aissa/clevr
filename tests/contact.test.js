@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { contactDeliveryEnabled, createContactHandler } from '../lib/contact.js';
+
+const env = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'Clevr <contact@example.com>', CONTACT_TO_EMAIL: 'inquiries@example.com' };
+const details = { name: 'Test client', email: 'client@example.com', message: 'Un projet de film pour notre entreprise.', businessWebsite: 'https://example.com' };
+function request(body = details, origin = 'https://clevr.example') {
+  return new Request('https://clevr.example/api/contact', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+}
+
+test('delivery requires every server-side setting', () => {
+  assert.equal(contactDeliveryEnabled({}), false);
+  assert.equal(contactDeliveryEnabled({ RESEND_API_KEY: 'test' }), false);
+  assert.equal(contactDeliveryEnabled(env), true);
+});
+
+test('valid inquiries go only to the configured recipient, with visitor reply-to', async () => {
+  let sent;
+  const handler = createContactHandler({ env, send: async (url, options) => {
+    assert.equal(url, 'https://api.resend.com/emails');
+    sent = JSON.parse(options.body);
+    return Response.json({ id: 'test-message-id' });
+  } });
+  const response = await handler(request({ ...details, to: 'attacker@example.com' }));
+  assert.equal(response.status, 200);
+  assert.deepEqual(sent.to, ['inquiries@example.com']);
+  assert.equal(sent.reply_to, details.email);
+  assert.ok(sent.text.includes(details.message));
+  assert.deepEqual(await response.json(), { ok: true });
+});
+
+test('invalid input, spam and oversized bodies never call the provider', async () => {
+  const handler = createContactHandler({ env, send: () => { throw new Error('must not send'); } });
+  for (const body of [null, [], {}, { ...details, name: ' ' }, { ...details, name: 'Client\r\nBcc: other' }, { ...details, email: 'invalid' }, { ...details, message: ' ' }, { ...details, message: 'a'.repeat(5001) }, { ...details, businessWebsite: 'javascript:alert(1)' }, { ...details, companyFax: 'bot' }]) {
+    assert.equal((await handler(request(body))).status, 400);
+  }
+  assert.equal((await handler(request({ ...details, message: 'é'.repeat(20000) }))).status, 413);
+  assert.equal((await handler(request(details, 'https://other.example'))).status, 403);
+});
+
+test('unconfigured, rejected and interrupted delivery cannot report success', async () => {
+  assert.equal((await createContactHandler({ env: {} })(request())).status, 503);
+  for (const send of [async () => Response.json({ error: 'private provider error' }, { status: 429 }), async () => Response.json({}), async () => { throw new Error('timeout'); }]) {
+    const response = await createContactHandler({ env, send })(request());
+    assert.equal(response.status, 502);
+    assert.ok(!(await response.text()).includes('private provider error'));
+  }
+});

@@ -1,4 +1,5 @@
 import '../styles/globals.css';
+import '../styles/home.css';
 import PageTransition from '../components/layout/page-transition.jsx';
 import { Inter } from 'next/font/google';
 
@@ -23,7 +24,8 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="is-loading">
+      <body>
+        <a className="skip-link" href="#main-content">Aller au contenu</a>
         <PageTransition />
         {children}
       </body>

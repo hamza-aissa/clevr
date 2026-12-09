@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "app/layout.jsx"
+        ],
+        "createdAt": "2026-12-09T20:06:25.586Z",
+        "reason": "Agent decision: Inter predates this enhancement in app/layout.jsx; preserve the established Clevr typography rather than introduce an unrelated font change."
+      }
+    ]
+  }
+}

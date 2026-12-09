@@ -1,0 +1,21 @@
+# Official Motion AI Kit: free documentation and example metadata.
+[mcp_servers.motion]
+url = "https://mcp.motion.dev"
+
+[mcp_servers.motion.tools.search-motion-docs]
+approval_mode = "approve"
+
+# Browser inspection for this project, using the installed Chromium browser.
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.86", "--headless", "--isolated", "--executable-path", "/Users/mac/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing", "--output-dir", "output/playwright"]
+startup_timeout_sec = 60
+
+[mcp_servers.playwright.tools.browser_tabs]
+approval_mode = "approve"
+
+[mcp_servers.playwright.tools.browser_navigate]
+approval_mode = "approve"
+
+[mcp_servers.playwright.tools.browser_resize]
+approval_mode = "approve"

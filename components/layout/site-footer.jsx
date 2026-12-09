@@ -28,7 +28,7 @@ const footerLinks = {
 export default function SiteFooter({ variant }) {
   if (variant === 'home') {
     return (
-      <footer className="home-footer flex justify-between items-center py-[28px] px-[0] gap-[30px] [border-top:1px_solid_var(--line-dark)] mobile:flex-wrap mobile:gap-[22px] [&>span]:text-[11px] [&>span]:text-muted [&>div]:text-[11px] [&>div]:text-muted [&>div]:flex [&>div]:gap-[25px] mobile:[&>div]:w-full mobile:[&>div]:justify-between [&_a:hover]:[text-decoration:underline] [&_a:hover]:[text-underline-offset:5px]">
+      <footer className="home-footer flex justify-between items-center py-[28px] px-[0] gap-[30px] mobile:flex-wrap mobile:gap-[22px] [&>span]:text-[11px] [&>span]:text-muted [&>div]:text-[11px] [&>div]:text-muted [&>div]:flex [&>div]:gap-[25px] mobile:[&>div]:w-full mobile:[&>div]:justify-between [&_a:hover]:[text-decoration:underline] [&_a:hover]:[text-underline-offset:5px]">
         <Link aria-label="Clevr, accueil" className="wordmark tracking-[-.09em] [.page-footer_&]:text-foreground mobile:[.page-footer_&]:col-[1/-1]" href="/">
           CLEVR.
         </Link>

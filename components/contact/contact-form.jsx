@@ -2,46 +2,53 @@
 
 import { useState } from 'react';
 
-export default function ContactForm() {
+export default function ContactForm({ deliveryEnabled = false }) {
+  const [status, setStatus] = useState('idle');
   const [notice, setNotice] = useState('');
+  const [draft, setDraft] = useState('');
+
+  async function submit(event) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    if (!deliveryEnabled) {
+      const body = `Nom : ${values.name}\nEmail : ${values.email}\nSite : ${values.businessWebsite || 'Non renseigné'}\n\n${values.message}`;
+      setDraft(`mailto:professionalchedly@gmail.com?subject=${encodeURIComponent('Un projet avec Clevr — ' + values.name)}&body=${encodeURIComponent(body)}`);
+      setNotice('Votre brouillon est prêt. Ouvrez votre messagerie pour le vérifier et l’envoyer. Aucun message n’a encore été envoyé.');
+      return;
+    }
+    setStatus('sending');
+    setNotice('Envoi de votre message…');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values), signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error('delivery-failed');
+      setStatus('success');
+      setNotice('Votre message a été transmis. Merci d’avoir partagé votre projet avec Clevr.');
+      form.reset();
+    } catch {
+      setStatus('error');
+      setNotice('L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à professionalchedly@gmail.com.');
+    }
+  }
 
   return (
-    <form
-      className="contact-form grid gap-[20px] [&_label]:grid [&_label]:gap-[9px] [&_label>span]:text-[11px] [&_label>span]:font-semibold [&_label>span]:tracking-[.06em] [&_label_small]:text-muted [&_label_small]:font-normal [&_label_small]:tracking-0 [&_input]:w-full [&_input]:rounded-[8px] [&_input]:[background:transparent] [&_input]:text-foreground [&_input]:text-[14px] [&_input]:[resize:vertical] [&_input]:py-[14px] [&_input]:px-[15px] [&_input]:[border:1px_solid_#17191630] [&_textarea]:w-full [&_textarea]:rounded-[8px] [&_textarea]:[background:transparent] [&_textarea]:text-black [&_textarea]:text-[14px] [&_textarea]:[resize:vertical] [&_textarea]:py-[14px] [&_textarea]:px-[15px] [&_textarea]:[border:1px_solid_#17191630] [&_input:focus]:[outline:2px_solid_var(--green)] [&_input:focus]:[outline-offset:2px] [&_textarea:focus]:[outline:2px_solid_var(--green)] [&_textarea:focus]:[outline-offset:2px]"
-      onSubmit={event => {
-        event.preventDefault();
-        setNotice('Le formulaire est prêt. L’envoi sera activé lorsque sa destination sera définie.');
-      }}
-    >
-      <label>
-        <span>Nom</span>
-        <input autoComplete="name" maxLength={120} name="name" required />
-      </label>
-      <label>
-        <span>Email</span>
-        <input autoComplete="email" maxLength={254} name="email" required type="email" />
-      </label>
-      <label>
-        <span>Site web de l’entreprise <small>(facultatif)</small></span>
-        <input
-          autoComplete="url"
-          maxLength={2048}
-          name="businessWebsite"
-          placeholder="https://"
-          type="url"
-        />
-      </label>
-      <label>
-        <span>Votre message</span>
-        <textarea maxLength={5000} name="message" required rows={6} />
-      </label>
-      <button className="contact-submit flex justify-between items-center w-full rounded-[999px] [background:var(--black)] text-ink text-[13px] font-semibold cursor-pointer py-[15px] px-[19px] gap-[20px] [border:0] [&:hover:not(:disabled)]:[background:var(--green)] [&:disabled]:cursor-not-allowed [&_span]:text-[17px]" type="submit">
-        Envoyer
-        <span aria-hidden="true">↗</span>
+    <form className="inquiry-form" onSubmit={submit} onChange={() => { setDraft(''); if (status !== 'sending') { setNotice(''); setStatus('idle'); } }}>
+      {!deliveryEnabled && <p className="inquiry-form-intro">Présentez votre projet ici, puis envoyez-le depuis votre messagerie. Vous pouvez aussi nous écrire directement à <a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>.</p>}
+      <label><span>Votre nom</span><input autoComplete="name" maxLength={120} name="name" required /></label>
+      <label><span>Votre email</span><input autoComplete="email" maxLength={254} name="email" required type="email" /></label>
+      <label><span>Le site de votre entreprise <small>(facultatif)</small></span><input autoComplete="url" maxLength={2048} name="businessWebsite" placeholder="https://" type="url" /></label>
+      <label><span>Votre projet</span><textarea maxLength={5000} name="message" required rows={5} placeholder="Votre activité, ce que vous souhaitez créer, vos premières idées…" /></label>
+      <div className="inquiry-honeypot" aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
+      <button className="home-button inquiry-submit" type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Envoi en cours…' : deliveryEnabled ? 'Envoyer mon message' : 'Préparer mon email'}
       </button>
-      <p aria-live="polite" className="contact-form-notice min-h-[1.5em] text-muted text-[11px] leading-[1.6]">
-        {notice || 'L’envoi n’est pas encore activé : ce formulaire ne transmet ni ne stocke vos informations.'}
-      </p>
+      <p role="status" aria-live="polite" className={`inquiry-notice ${status === 'error' ? 'is-error' : ''}`}>{notice || (deliveryEnabled ? 'Vos coordonnées servent uniquement à échanger sur votre demande.' : 'Vous gardez la main sur l’envoi depuis votre application email.')}</p>
+      {draft && <a className="home-text-link" href={draft}>Ouvrir mon application email</a>}
+      {status === 'error' && <a className="home-text-link" href="mailto:professionalchedly@gmail.com">Nous écrire par email</a>}
     </form>
   );
 }

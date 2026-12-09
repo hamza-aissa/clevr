@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <>
       <SiteHeader />
-      <main className="page-frame inner-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground" data-page="work">
+      <main id="main-content" className="page-frame inner-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground" data-page="work">
         <section className="page-hero min-h-[100svh] pt-[25vh] pb-[10vh] grid grid-cols-[1.25fr_.75fr] items-end [background:var(--surface)] text-foreground px-[7vw] gap-[8vw] mobile:min-h-[95svh] mobile:pt-[24vh] mobile:pb-[8vh] mobile:block mobile:px-[6vw] [&_h1]:text-[clamp(70px,10vw,160px)] [&_h1]:font-semibold [&_h1]:leading-[.84] [&_h1]:tracking-[-.075em] mobile:[&_h1]:text-[clamp(48px,12vw,66px)] [&_p]:max-w-[500px] [&_p]:pb-[18px] [&_p]:text-muted [&_p]:text-[18px] [&_p]:leading-[1.65] mobile:[&_p]:text-[15px] mobile:[&_p]:mt-[12vh] [&_em]:text-green">
           <h1>Notre travail.<br /><em>Ce qui reste.</em></h1>
           <p>Films, photographies, stratégies et outils métier. Chaque projet présente notre contribution, ses réalisations et son état d’avancement.</p>

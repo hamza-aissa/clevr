@@ -90,19 +90,7 @@ export default function BlurTextScroller({
       sequence.push([word.querySelector('.blur-word-label'), { transform: nudges }, transition]);
     });
 
-    // Keep the arrow's original cubic-bezier easing rather than approximate it.
-    sequence.push([
-      scope.current.querySelector('.blur-scroller-arrow'),
-      { transform: items.flatMap(() => arrowOffsets.map(offset => `translateY(-50%) translateX(${offset}em)`)) },
-      {
-        at: 0,
-        duration,
-        ease: [0.42, 0, 0.58, 1],
-        times: items.flatMap((_, step) => arrowTimes.map(time => (step + time) / items.length))
-      }
-    ]);
-
-    // One timeline keeps every row, label, and arrow synchronized through loops.
+    // One timeline keeps the rotating words synchronized.
     const playback = animate(sequence, { repeat: Infinity });
     let wasPaused;
     const syncPause = () => {
@@ -141,7 +129,7 @@ export default function BlurTextScroller({
       aria-label={items.join(', ')}
     >
       <div
-        className="relative grid h-full w-max max-w-full grid-cols-[1.85em_max-content_.75em]"
+        className="relative grid h-full w-max max-w-full grid-cols-[.75em_max-content_.75em]"
         aria-hidden="true"
       >
         {/* Intrinsic sizing preserves the widest phrase and centered alignment. */}
@@ -150,8 +138,7 @@ export default function BlurTextScroller({
             {item}
           </span>
         ))}
-        <span className="blur-scroller-arrow absolute left-[.75em] top-1/2 font-semibold">→</span>
-        <div className="absolute inset-y-0 left-[1.85em] right-[.75em]">
+        <div className="absolute inset-y-0 left-[.75em] right-[.75em]">
           {rows.map(({ position, text }) => (
             <span
               key={position}
