@@ -25,13 +25,14 @@ export default function PageTransition() {
     const quote = document.querySelector('.quote');
     const quoteLines = [...document.querySelectorAll('.quote-line')];
     const quoteAuthor = document.querySelector('.quote-author');
+    const loader = document.querySelector('.loader');
     let paused = reducedMotion.matches || body.classList.contains('motion-paused');
     let frame = 0;
     let activeWork = 0;
 
-    // Navigation and content are usable immediately, including on first load.
-    body.classList.remove('is-loading');
-    body.classList.add('is-ready');
+    const showEntrance = Boolean(loader) && !reducedMotion.matches;
+    body.classList.toggle('is-loading', showEntrance);
+    body.classList.toggle('is-ready', !showEntrance);
     body.classList.toggle('motion-paused', paused);
 
     const setActiveWork = index => {
@@ -131,6 +132,15 @@ export default function PageTransition() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    const finishLoader = () => {
+      loader?.classList.add('is-done');
+      loader?.setAttribute('aria-hidden', 'true');
+      body.classList.remove('is-loading');
+      body.classList.add('is-ready');
+      window.dispatchEvent(new Event('clevr:ready'));
+      syncVideo();
+    };
+
     const onClick = event => {
       const button = event.target.closest('.motion-toggle');
       if (!button) return;
@@ -164,9 +174,13 @@ export default function PageTransition() {
 
     setActiveWork(0);
     schedule();
+    // Restore the original logo/progress entrance; reduced motion skips it.
+    const loaderTimeout = window.setTimeout(finishLoader, showEntrance ? 1900 : 0);
 
     return () => {
       // Route changes must not leave listeners or scheduled frames behind.
+      window.clearTimeout(loaderTimeout);
+      body.classList.remove('is-loading');
       if (frame) cancelAnimationFrame(frame);
       document.removeEventListener('click', onClick);
       document.removeEventListener('pointerover', onWorkItem);

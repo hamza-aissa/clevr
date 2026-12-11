@@ -38,7 +38,7 @@ Project pages share section components and use structured content directly. No p
 
 ## Existing interactions
 
-The homepage prioritizes the offer, client references, three selected projects, services, three collaboration steps, the direct working relationship, and contact. Full team profiles remain on Agence; articles remain on Actualités. No splash delay or fullscreen service sequence blocks the homepage.
+The homepage prioritizes the offer, client references, three selected projects, services, three collaboration steps, the direct working relationship, and contact. Full team profiles remain on Agence; articles remain on Actualités. The original animated Clevr logo and progress entrance is restored on the homepage; reduced-motion visitors skip it. The service sequence is compact rather than fullscreen.
 
 The homepage preserves the fullscreen background video, its opacity treatment, and the gradient transition into the next section. Motion supplies a masked headline entrance and project hover/focus feedback; links use text without arrow icons, and sections have no decorative separator lines. Content is visible in server HTML. Reduced-motion preferences disable these movements and video autoplay. The hero video has a pause/play control and pauses offscreen or when the tab is hidden. Homepage content is in `content/home.js`; project names and delivery statuses come from the existing case-study modules. Homepage styles are isolated in `styles/home.css`.
 

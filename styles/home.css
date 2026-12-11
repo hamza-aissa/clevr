@@ -105,8 +105,8 @@
 .home-hero { position: relative; height: 115svh; min-height: 850px; }
 .home-hero-scene { position: sticky; top: 0; height: 100svh; min-height: 740px; isolation: isolate; overflow: hidden; }
 .home-hero-backdrop { position: absolute; inset: 0; z-index: -1; }
-.home-hero-backdrop video { width: 100%; height: 100%; object-fit: cover; object-position: center 43%; opacity: calc(.48 - var(--hero-progress, 0) * .2); filter: saturate(.7); }
-.home-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #ffffff55, #ffffff22 60%), linear-gradient(180deg, #ffffff40 0%, #ffffff80 65%, var(--surface) 100%); }
+.home-hero-backdrop video { width: 100%; height: 100%; object-fit: cover; object-position: center 43%; opacity: calc(.85 - var(--hero-progress, 0) * .2); filter: saturate(.85); }
+.home-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #ffffff66 0%, #ffffff99 60%, var(--surface) 100%); }
 .home-hero-content { height: 100%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-block: 130px 100px; text-align: center; }
 .home-hero h1 { width: 100%; font-family: Anton, var(--sans); font-weight: 400; font-size: clamp(70px, 9vw, 128px); text-transform: uppercase; line-height: 1.09; letter-spacing: -.025em; }
 .home-hero-content > p { max-width: 50ch; margin-top: 30px; font-size: 17px; line-height: 1.7; }
