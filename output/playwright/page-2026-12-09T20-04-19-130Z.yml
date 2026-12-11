@@ -1,0 +1,147 @@
+- generic [active] [ref=f10e1]:
+  - link "Aller au contenu" [ref=f10e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner:
+    - generic [ref=f10e3]:
+      - link "Clevr, accueil" [ref=f10e4] [cursor=pointer]:
+        - /url: /
+        - text: CLEVR.
+      - button "Menu" [ref=f10e5]
+  - main [ref=f10e8]:
+    - region "Votre valeur. Rendue visible." [ref=f10e9]:
+      - generic [ref=f10e10]:
+        - generic [ref=f10e14]:
+          - heading "Votre valeur. Rendue visible." [level=1] [ref=f10e15]:
+            - generic [ref=f10e16]: Votre valeur.
+            - generic [ref=f10e18]: Rendue visible.
+          - paragraph [ref=f10e20]: Stratégie, direction créative et contenus photo & vidéo pour les experts et les entreprises qui ont quelque chose à montrer.
+          - generic [ref=f10e21]:
+            - link "Parlons de votre projet" [ref=f10e22] [cursor=pointer]:
+              - /url: /contact
+            - link "Voir nos réalisations" [ref=f10e23] [cursor=pointer]:
+              - /url: "#work"
+        - link "Landalucci — Film Qamraya" [ref=f10e24] [cursor=pointer]:
+          - /url: /work/landalucci
+        - button "Lire la vidéo" [pressed] [ref=f10e25] [cursor=pointer]
+    - region "Quelques clients de Clevr" [ref=f10e26]:
+      - paragraph [ref=f10e27]: Des projets construits ensemble.
+      - generic [ref=f10e28]:
+        - link "Voir le projet Ishri" [ref=f10e29] [cursor=pointer]:
+          - /url: /work/ishri
+          - img "Ishri" [ref=f10e30]
+        - link "Voir le projet First Step Immobilière" [ref=f10e31] [cursor=pointer]:
+          - /url: /work/first-step-immobiliere
+          - img "First Step Immobilière" [ref=f10e32]
+        - link "Voir le projet Laffa" [ref=f10e33] [cursor=pointer]:
+          - /url: /work/laffa
+          - img "Laffa" [ref=f10e34]
+        - link "Voir le projet Apex Luxury Recruitment" [ref=f10e35] [cursor=pointer]:
+          - /url: /work/apex
+          - img "Apex Luxury Recruitment" [ref=f10e36]
+        - link "Voir le projet SG Creations" [ref=f10e37] [cursor=pointer]:
+          - /url: /work/sg-creations
+          - img "SG Creations" [ref=f10e38]
+    - region "Les idées prennent forme." [ref=f10e39]:
+      - generic [ref=f10e40]:
+        - heading "Les idées prennent forme." [level=2] [ref=f10e41]
+        - generic [ref=f10e42]:
+          - paragraph [ref=f10e43]: Trois univers. Des besoins précis.Du travail que vous pouvez voir.
+          - link "Toutes nos réalisations" [ref=f10e44] [cursor=pointer]:
+            - /url: /work
+      - generic [ref=f10e45]:
+        - 'link "Découvrir Ishri : Reels produits et publiés" [ref=f10e46] [cursor=pointer]':
+          - /url: /work/ishri
+          - img "Le fondateur d’Ishri dans un reel de présentation" [ref=f10e48]
+          - heading "Ishri" [level=3] [ref=f10e50]
+          - paragraph [ref=f10e51]: Reels produits et publiés
+          - paragraph [ref=f10e52]: Rendre une plateforme e-commerce concrète pour les vendeurs tunisiens.
+          - paragraph [ref=f10e53]: Positionnement, storytelling, scripts et production.
+        - 'link "Découvrir First Step Immobilière : Contenus réalisés" [ref=f10e54] [cursor=pointer]':
+          - /url: /work/first-step-immobiliere
+          - img "Présentation vidéo d’un bien immobilier à Gammarth" [ref=f10e56]
+          - heading "First Step Immobilière" [level=3] [ref=f10e58]
+          - paragraph [ref=f10e59]: Contenus réalisés
+          - paragraph [ref=f10e60]: Faire percevoir la qualité des biens avant la première visite.
+          - paragraph [ref=f10e61]: Stratégie éditoriale, scénarios, vidéo et photographie.
+        - 'link "Découvrir Landalucci : Film réalisé" [ref=f10e62] [cursor=pointer]':
+          - /url: /work/landalucci
+          - img "Une scène du film de marque Qamraya pour Landalucci" [ref=f10e64]
+          - heading "Landalucci" [level=3] [ref=f10e66]
+          - paragraph [ref=f10e67]: Film réalisé
+          - paragraph [ref=f10e68]: Donner un univers à Qamraya, au-delà de la présentation d’un pantalon.
+          - paragraph [ref=f10e69]: Stratégie, direction créative et production du film.
+    - region "De l’intention à la création." [ref=f10e70]:
+      - generic [ref=f10e71]:
+        - generic [ref=f10e72]:
+          - heading "De l’intention à la création." [level=2] [ref=f10e73]: De l’intentionà la création.
+          - paragraph [ref=f10e74]: "Un film, une campagne ou des contenus réguliers : nous relions la réflexion et la production."
+        - generic [ref=f10e75]:
+          - article [ref=f10e76]:
+            - heading "Trouver le bon angle." [level=3] [ref=f10e77]
+            - generic [ref=f10e78]:
+              - paragraph [ref=f10e79]: Clarifier votre positionnement, comprendre vos publics et écrire ce qui mérite d’être dit.
+              - paragraph [ref=f10e80]: Stratégie de contenu · Direction créative · Scripts
+          - article [ref=f10e81]:
+            - heading "Le mettre en images." [level=3] [ref=f10e82]
+            - generic [ref=f10e83]:
+              - paragraph [ref=f10e84]: Préparer, tourner, photographier et monter. Des contenus fidèles à votre activité et à votre univers.
+              - paragraph [ref=f10e85]: Films de marque · Reels · Photographie
+          - article [ref=f10e86]:
+            - heading "Le faire vivre." [level=3] [ref=f10e87]
+            - generic [ref=f10e88]:
+              - paragraph [ref=f10e89]: Adapter les formats, organiser les publications et faire évoluer les contenus à partir des retours.
+              - paragraph [ref=f10e90]: Déclinaisons · Publication · Analyse
+        - link "Trouvons le bon format pour votre projet" [ref=f10e91] [cursor=pointer]:
+          - /url: /contact
+    - region "Une direction claire. À chaque étape." [ref=f10e92]:
+      - generic [ref=f10e93]:
+        - heading "Une direction claire. À chaque étape." [level=2] [ref=f10e94]: Une direction claire.À chaque étape.
+        - paragraph [ref=f10e95]: Un cadre pour avancer ensemble, de la première conversation aux contenus livrés.
+      - list [ref=f10e96]:
+        - listitem [ref=f10e97]:
+          - generic [aria-hidden] [ref=f10e98]: "01"
+          - heading "Comprendre & préparer" [level=3] [ref=f10e99]
+          - paragraph [ref=f10e100]: Votre activité, vos publics, votre intention. Nous définissons les messages, les formats et le déroulé avant de produire.
+        - listitem [ref=f10e101]:
+          - generic [aria-hidden] [ref=f10e102]: "02"
+          - heading "Créer & produire" [level=3] [ref=f10e103]
+          - paragraph [ref=f10e104]: "Des scripts au montage, nous donnons forme à la direction choisie : tournage, photographie, son et finitions."
+        - listitem [ref=f10e105]:
+          - generic [aria-hidden] [ref=f10e106]: "03"
+          - heading "Publier & affiner" [level=3] [ref=f10e107]
+          - paragraph [ref=f10e108]: Les contenus sont adaptés aux canaux définis ensemble. Les retours et les performances nourrissent la suite.
+    - region "Une relation directe. Une implication de bout en bout." [ref=f10e109]:
+      - generic [ref=f10e110]:
+        - heading "Une relation directe. Une implication de bout en bout." [level=2] [ref=f10e111]: Une relation directe.Une implicationde bout en bout.
+        - generic [ref=f10e112]:
+          - paragraph [ref=f10e113]: Chedly relie la stratégie, le tournage et le montage. Un interlocuteur impliqué, des collaborateurs choisis selon votre projet.
+          - paragraph [ref=f10e114]: Nous partons de votre réalité pour créer des contenus qui lui ressemblent.
+          - link "Rencontrer Clevr" [ref=f10e115] [cursor=pointer]:
+            - /url: /about
+    - region "Et si on parlait de votre projet ?" [ref=f10e116]:
+      - generic [ref=f10e117]:
+        - generic [ref=f10e118]:
+          - heading "Et si on parlait de votre projet ?" [level=2] [ref=f10e119]: Et si on parlaitde votre projet ?
+          - generic [ref=f10e120]:
+            - paragraph [ref=f10e121]: Votre activité, votre idée, ce que vous aimeriez créer. Quelques mots suffisent pour commencer.
+            - link "Parlons de votre projet" [ref=f10e122] [cursor=pointer]:
+              - /url: /contact
+            - generic [ref=f10e123]:
+              - link "professionalchedly@gmail.com" [ref=f10e124] [cursor=pointer]:
+                - /url: mailto:professionalchedly@gmail.com
+              - link "+216 28 762 120" [ref=f10e125] [cursor=pointer]:
+                - /url: tel:+21628762120
+        - generic [ref=f10e126]:
+          - link "Clevr, accueil" [ref=f10e127] [cursor=pointer]:
+            - /url: /
+            - text: CLEVR.
+          - generic [ref=f10e128]: Tunis, Tunisie · © 2026
+          - generic [ref=f10e129]:
+            - link "+216 28 762 120" [ref=f10e130] [cursor=pointer]:
+              - /url: tel:+21628762120
+            - link "Instagram" [ref=f10e131] [cursor=pointer]:
+              - /url: https://www.instagram.com/clevr.agency/
+  - generic [ref=f10e134]:
+    - generic [ref=f10e135]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f10e138]
+  - alert [ref=f10e142]

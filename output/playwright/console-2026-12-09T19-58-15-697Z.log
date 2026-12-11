@@ -1,0 +1,68 @@
+[      41ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[      51ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  133335ms] [ERROR] ./components/home/hero.jsx:49:1
+Error: Expected ',', got '<eof>'
+  47 |   );
+  48 | }
+> 49 |
+     | ^
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/home/hero.jsx
+    ./app/page.jsx @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  133335ms] [ERROR] ./components/home/hero.jsx:5:1
+Error: Module not found: Can't resolve '../ui/arrow.jsx'
+  3 | import { useEffect, useRef, useState } from 'react';
+  4 | import { useAnimate, useReducedMotion, stagger } from 'motion/react';
+> 5 |
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 6 | export default function HomeHero() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |   const [scope, animate] = useAnimate();
+  8 |   const reduced = useReducedMotion();
+  9 |   const video = useRef(null);
+
+Import trace:
+  Server Component:
+    ./components/home/hero.jsx
+    ./app/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  133405ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  159540ms] [ERROR] ./components/home/hero.jsx:49:1
+Error: Expected ',', got '<eof>'
+  47 |   );
+  48 | }
+> 49 |
+     | ^
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./components/home/hero.jsx
+    ./app/page.jsx @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  159540ms] [ERROR] ./components/home/hero.jsx:5:1
+Error: Module not found: Can't resolve '../ui/arrow.jsx'
+  3 | import { useEffect, useRef, useState } from 'react';
+  4 | import { useAnimate, useReducedMotion, stagger } from 'motion/react';
+> 5 |
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 6 | export default function HomeHero() {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 |   const [scope, animate] = useAnimate();
+  8 |   const reduced = useReducedMotion();
+  9 |   const video = useRef(null);
+
+Import trace:
+  Server Component:
+    ./components/home/hero.jsx
+    ./app/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  159608ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  190057ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  190120ms] [LOG] [Fast Refresh] done in 65ms @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715

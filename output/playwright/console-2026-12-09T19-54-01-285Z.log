@@ -1,0 +1,90 @@
+[     138ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[     143ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://127.0.0.1:3000/:1
+[     196ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_react-dom_cjs_react-dom-client_development_1nq9a-7w2rk6e.js:16702
+[     221ms] Error: ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component]
+
+
+    at Object.getCompilationErrors (file:///Users/mac/Projects/clevr/node_modules/next/dist/server/dev/hot-reloader-turbopack.js:1684:37)
+    at DevBundlerService.getCompilationError (file:///Users/mac/Projects/clevr/node_modules/next/dist/server/lib/dev-bundler-service.js:84:55)
+    at DevServer.getCompilationError (file:///Users/mac/Projects/clevr/node_modules/next/dist/server/dev/next-dev-server.js:710:42)
+    at DevServer.findPageComponents (file:///Users/mac/Projects/clevr/node_modules/next/dist/server/dev/next-dev-server.js:680:43)
+    at async DevServer.renderErrorToResponseImpl (file:///Users/mac/Projects/clevr/node_modules/next/dist/server/base-server.js:2073:26)
+[     220ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:700
+[     222ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:1749
+[     222ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:1749
+[     278ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:1749
+[   16884ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:700
+[   16912ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:700
+[   16967ms] [LOG] [Fast Refresh] done in 184ms @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_13lipeil2mgqg._.js:700
+[   16995ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   17004ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715

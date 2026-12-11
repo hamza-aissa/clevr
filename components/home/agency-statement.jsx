@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 export default function AgencyStatement() {
   return (
     <section aria-labelledby="statement-title" className="statement statement-about min-h-[115svh] pt-[16vh] pb-[12vh] grid grid-rows-[1fr_auto] items-center [background:var(--surface)] text-black px-[7vw] mobile:min-h-[100svh] mobile:pt-[12vh] mobile:pb-[9vh] mobile:px-[6vw] [&_h2]:w-auto [&_h2]:text-[clamp(42px,5.25vw,82px)] [&_h2]:font-semibold [&_h2]:leading-[1.03] [&_h2]:tracking-[-.065em] [&_h2]:text-left [&_h2]:[text-wrap:balance] [&_h2]:m-[0] mobile:[&_h2]:text-[clamp(38px,8vw,52px)] [&_h2_em]:text-green [&>p]:[justify-self:end] [&>p]:max-w-[440px] [&>p]:mr-[7vw] [&>p]:text-[17px] [&>p]:leading-[1.6] mobile:[&>p]:max-w-[320px] mobile:[&>p]:text-[15px] mobile:[&>p]:m-[0] [.statement&]:relative [.statement&]:min-h-[100svh] [.statement&]:grid [.statement&]:grid-cols-[1.04fr_.96fr] [.statement&]:grid-rows-[1fr] [.statement&]:items-center [.statement&]:[background:var(--surface)] [.statement&]:text-foreground [.statement&]:py-[12vh] [.statement&]:px-[7vw] [.statement&]:gap-[7vw] mobile:[.statement&]:min-h-0 mobile:[.statement&]:pt-[94px] mobile:[.statement&]:pb-[64px] mobile:[.statement&]:grid-cols-[1fr] mobile:[.statement&]:px-[6vw] mobile:[.statement&]:gap-[40px]" id="statement">
@@ -26,7 +27,7 @@ export default function AgencyStatement() {
         </div>
       </div>
       <figure className="statement-frame relative min-w-0 h-[min(68vh,720px)] min-h-[390px] [background:var(--surface-accent)] overflow-hidden mobile:h-auto mobile:min-h-0 mobile:aspect-[4/3] [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_figcaption]:absolute [&_figcaption]:z-[1] [&_figcaption]:right-[22px] [&_figcaption]:bottom-[20px] [&_figcaption]:left-[22px] [&_figcaption]:flex [&_figcaption]:justify-between [&_figcaption]:text-ink [&_figcaption]:text-[10px] [&_figcaption]:tracking-[.08em] [&_figcaption]:uppercase [&_figcaption]:gap-[15px] narrow:[&_figcaption]:right-[12px] narrow:[&_figcaption]:bottom-[12px] narrow:[&_figcaption]:left-[12px] narrow:[&_figcaption]:text-[8px]">
-        <img alt="Image du film réalisé pour Landalucci" decoding="async" loading="lazy" src="/content/portfolio/landalucci/landalucci-final-poster.jpg" />
+        <img alt="Image du film réalisé pour Landalucci" decoding="async" loading="lazy" src={withBasePath("/content/portfolio/landalucci/landalucci-final-poster.jpg")} />
         <figcaption>Landalucci · Image de campagne</figcaption>
       </figure>
     </section>

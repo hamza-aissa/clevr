@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import Team from '../../components/layout/team.jsx';
@@ -27,7 +28,7 @@ export default function AboutPage() {
         <TickerSection />
         <AgencyPhilosophy />
         <AgencyValues />
-        <PageCta prompt="Construisons quelque chose de juste." href="/contact" title="Écrivez-nous" action="Commencer" />
+        <PageCta prompt="Construisons quelque chose de juste." href={withBasePath("/contact")} title="Écrivez-nous" action="Commencer" />
         <SiteFooter variant="about" />
       </main>
     </>

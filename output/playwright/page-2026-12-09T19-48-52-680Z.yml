@@ -1,0 +1,318 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]: C
+      - generic [ref=f1e7]: l
+      - generic [ref=f1e8]: e
+      - generic [ref=f1e9]: v
+      - generic [ref=f1e10]: r
+    - paragraph [ref=f1e12]: Nous créons ce qui vous fait avancer.
+    - generic "Chargement" [ref=f1e13]
+  - banner:
+    - generic [ref=f1e15]:
+      - link "Clevr, accueil" [ref=f1e16] [cursor=pointer]:
+        - /url: /
+        - text: CLEVR.
+      - navigation "Navigation principale" [ref=f1e17]:
+        - link "Projets" [ref=f1e18] [cursor=pointer]:
+          - /url: /work
+        - link "Agence" [ref=f1e19] [cursor=pointer]:
+          - /url: /about
+        - link "Actualités" [ref=f1e20] [cursor=pointer]:
+          - /url: /blog
+        - link "Contact" [ref=f1e21] [cursor=pointer]:
+          - /url: /contact
+      - link "Parlons-nous" [ref=f1e22] [cursor=pointer]:
+        - /url: /contact
+  - main [ref=f1e23]:
+    - region "Votre valeur. Rendue visible." [ref=f1e24]:
+      - generic [ref=f1e25]:
+        - generic [ref=f1e29]:
+          - generic [ref=f1e30]:
+            - heading "Votre valeur. Rendue visible." [level=1] [ref=f1e31]:
+              - generic [ref=f1e32]: VOTRE VALEUR.
+              - generic [ref=f1e34]: RENDUE VISIBLE.
+            - link "Voir nos projets Découvrir" [ref=f1e36] [cursor=pointer]:
+              - /url: "#work"
+              - generic [ref=f1e37]: Voir nos projets
+              - generic [ref=f1e38]: Découvrir
+          - paragraph [ref=f1e39]: Stratégie, structure, conversion.Votre expertise devient du contenu vidéo.
+        - button "Pause motion" [ref=f1e40] [cursor=pointer]
+    - region "Nous ne cherchons pas seulement l’attention. Nous construisons l’élan." [ref=f1e41]:
+      - generic [ref=f1e42]:
+        - generic [ref=f1e43]: Notre conviction
+        - heading [level=2] [ref=f1e44]:
+          - text: Nous ne cherchons pas seulement l’attention.Nous construisons
+          - emphasis [ref=f1e45]: l’élan.
+        - paragraph [ref=f1e46]: Stratégie, création et diffusion pensées ensemble.
+        - generic "Clevr en bref" [ref=f1e47]:
+          - generic [ref=f1e48]:
+            - strong [ref=f1e49]: "+20"
+            - text: clients accompagnés
+          - generic [ref=f1e50]:
+            - strong [ref=f1e51]: Tunis
+            - text: Tunisie
+          - generic [ref=f1e52]:
+            - strong [ref=f1e53]: De l’idée
+            - text: à la suite
+      - figure "Landalucci · Image de campagne" [ref=f1e54]:
+        - img "Image du film réalisé pour Landalucci" [ref=f1e55]
+    - region "Des histoires singulières." [ref=f1e57]:
+      - generic [ref=f1e58]:
+        - generic [ref=f1e59]:
+          - generic [ref=f1e60]: Collaborations sélectionnées
+          - heading "Des histoires singulières." [level=2] [ref=f1e61]: Des histoiressingulières.
+          - paragraph [ref=f1e62]: Quelques collaborations qui ont compté, chacune avec son intention.
+        - link "Tous les projets" [ref=f1e63] [cursor=pointer]:
+          - /url: /work
+      - generic [ref=f1e64]:
+        - link "Découvrir le projet Marwen Riahi" [ref=f1e65] [cursor=pointer]:
+          - /url: /work/marwen-riahi
+          - generic [aria-hidden] [ref=f1e66]:
+            - generic [ref=f1e67]: CLEVR — Éditorial · Montage
+            - generic [ref=f1e68]: MR
+          - generic [ref=f1e69]:
+            - heading "Marwen Riahi" [level=3] [ref=f1e70]
+            - generic [ref=f1e71]: Contenus publiés
+          - paragraph [ref=f1e72]: Donner une seconde vie aux prises de parole.
+        - link "Découvrir le projet Dexon" [ref=f1e73] [cursor=pointer]:
+          - /url: /work/remember-me
+          - generic [aria-hidden] [ref=f1e74]:
+            - generic [ref=f1e75]: CLEVR — Direction créative · Photo
+            - generic [ref=f1e76]:
+              - text: Dexon
+              - generic [ref=f1e77]: PRODUIT REMEMBER ME
+          - generic [ref=f1e78]:
+            - heading "Dexon" [level=3] [ref=f1e79]
+            - generic [ref=f1e80]: Shooting et teaser réalisés
+          - paragraph [ref=f1e81]: Un univers photo et vidéo pour Remember Me, un produit Dexon.
+        - link "Découvrir le projet Landalucci" [ref=f1e82] [cursor=pointer]:
+          - /url: /work/landalucci
+          - generic [aria-hidden] [ref=f1e83]:
+            - generic [ref=f1e84]: CLEVR — Positionnement · Production
+            - generic [ref=f1e85]: LANDALUCCI
+          - generic [ref=f1e86]:
+            - heading "Landalucci" [level=3] [ref=f1e87]
+            - generic [ref=f1e88]: Film réalisé
+          - paragraph [ref=f1e89]: Construire un univers de marque autour de Qamraya.
+        - link "Découvrir le projet Darkafé" [ref=f1e90] [cursor=pointer]:
+          - /url: /work/darkafe
+          - generic [aria-hidden] [ref=f1e91]:
+            - generic [ref=f1e92]: CLEVR — Stratégie · Scripts
+            - generic [ref=f1e93]:
+              - text: darkafé
+              - generic [ref=f1e94]: LA MAISON DU CAFÉ
+          - generic [ref=f1e95]:
+            - heading "Darkafé" [level=3] [ref=f1e96]
+            - generic [ref=f1e97]: Production et montage en cours
+          - paragraph [ref=f1e98]: L’univers du café, au plus près de ses usages.
+      - complementary "D’autres belles rencontres." [ref=f1e99]:
+        - generic [ref=f1e100]:
+          - generic [ref=f1e101]:
+            - text: Le reste du carnet
+            - heading "D’autres belles rencontres." [level=3] [ref=f1e102]
+          - paragraph [ref=f1e103]: Certaines collaborations ont commencé avant la création de Clevr et font partie de l’expérience qui a façonné l’agence.
+        - group "Logos des collaborations" [ref=f1e104]:
+          - generic [ref=f1e106]:
+            - link "Ishri" [ref=f1e107] [cursor=pointer]:
+              - /url: /work/ishri
+            - link "Laffa" [ref=f1e108] [cursor=pointer]:
+              - /url: /work/laffa
+            - link "First Step Immobilière" [ref=f1e109] [cursor=pointer]:
+              - /url: /work/first-step-immobiliere
+            - link "Apex Luxury Recruitment" [ref=f1e110] [cursor=pointer]:
+              - /url: /work/apex
+            - link "SG Creations" [ref=f1e111] [cursor=pointer]:
+              - /url: /work/sg-creations
+            - link "Archigora" [ref=f1e112] [cursor=pointer]:
+              - /url: /work/archigora
+            - link "Electroshop" [ref=f1e113] [cursor=pointer]:
+              - /url: /work/electroshop
+            - link "Le Cercle Ibiza" [ref=f1e114] [cursor=pointer]:
+              - /url: /work/le-cercle-ibiza
+            - link "Le Scandinave" [ref=f1e115] [cursor=pointer]:
+              - /url: /work/le-scandinave-contenu
+            - link "Ordre des Ingénieurs Tunisiens" [ref=f1e116] [cursor=pointer]:
+              - /url: /work/forum-orientation-oit
+    - region "À tes côtés. À chaque étape." [ref=f1e128]:
+      - generic [ref=f1e130]:
+        - generic [ref=f1e131]: Nos services
+        - heading [level=2] [ref=f1e132]:
+          - text: À tes côtés.
+          - emphasis [ref=f1e133]: À chaque étape.
+      - article [ref=f1e134]:
+        - generic [ref=f1e135]:
+          - generic [ref=f1e136]:
+            - heading "Stratégie" [level=3] [ref=f1e137]
+            - paragraph [ref=f1e138]: "Comprendre ton activité, tes besoins et tes objectifs. Nous construisons une stratégie complète : positionnement, publics, messages, formats et plan d’action. Une réponse précise à ton besoin, avant de passer à la création."
+            - link "Construisons ta direction Parlons-en" [ref=f1e139] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e140]: Construisons ta direction
+              - generic [ref=f1e141]: Parlons-en
+          - img "Équipe réunie autour d’un atelier stratégique" [ref=f1e143]
+      - article [ref=f1e144]:
+        - generic [ref=f1e145]:
+          - generic [ref=f1e146]:
+            - heading "Scripting" [level=3] [ref=f1e147]
+            - paragraph [ref=f1e148]: "Faire de chaque idée un message qui compte. Nous écrivons les accroches, les scripts et les scénarios : ce qui sera dit, montré et ressenti. Chaque contenu prend forme autour d’une intention claire."
+            - link "Écrivons ton message Parlons-en" [ref=f1e149] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e150]: Écrivons ton message
+              - generic [ref=f1e151]: Parlons-en
+          - generic [aria-hidden] [ref=f1e152]:
+            - generic [ref=f1e153]: CLEVR
+            - generic [ref=f1e154]:
+              - generic [ref=f1e155]: L’idée.
+              - generic [ref=f1e156]: Les mots.
+              - generic [ref=f1e157]: L’impact.
+      - article [ref=f1e158]:
+        - generic [ref=f1e159]:
+          - generic [ref=f1e160]:
+            - heading "Tournage" [level=3] [ref=f1e161]
+            - paragraph [ref=f1e162]: Donner vie aux scripts. Nous préparons les scènes et accompagnons tes prises de parole, puis soignons le cadre, la lumière et le son. Ton expertise devient une matière visuelle fidèle à ton univers.
+            - link "Passons à l’image Parlons-en" [ref=f1e163] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e164]: Passons à l’image
+              - generic [ref=f1e165]: Parlons-en
+          - img "Caméra professionnelle pendant une production" [ref=f1e167]
+      - article [ref=f1e168]:
+        - generic [ref=f1e169]:
+          - generic [ref=f1e170]:
+            - heading "Montage" [level=3] [ref=f1e171]
+            - paragraph [ref=f1e172]: Donner au contenu son rythme et sa force. Nous sélectionnons les prises, travaillons la narration, le son, les couleurs et les sous-titres. Chaque vidéo est adaptée au format et à la plateforme prévus.
+            - link "Donnons du rythme Parlons-en" [ref=f1e173] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e174]: Donnons du rythme
+              - generic [ref=f1e175]: Parlons-en
+          - img "Équipe créative travaillant ensemble" [ref=f1e177]
+      - article [ref=f1e178]:
+        - generic [ref=f1e179]:
+          - generic [ref=f1e180]:
+            - heading "Publication" [level=3] [ref=f1e181]
+            - paragraph [ref=f1e182]: Faire vivre les contenus au bon endroit. Nous organisons le calendrier, préparons les textes et les formats, puis publions sur les canaux définis ensemble. Une présence cohérente, dans la durée.
+            - link "Organisons ta présence Parlons-en" [ref=f1e183] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e184]: Organisons ta présence
+              - generic [ref=f1e185]: Parlons-en
+          - generic [aria-hidden] [ref=f1e186]:
+            - generic [ref=f1e187]: CLEVR
+            - generic [ref=f1e188]:
+              - generic [ref=f1e189]: Le bon contenu.
+              - generic [ref=f1e190]: Au bon endroit.
+              - generic [ref=f1e191]: Au bon moment.
+      - article [ref=f1e192]:
+        - generic [ref=f1e193]:
+          - generic [ref=f1e194]:
+            - heading "Analyse" [level=3] [ref=f1e195]
+            - paragraph [ref=f1e196]: Comprendre ce qui fonctionne. Nous suivons les performances et les réactions de ton audience en lien avec les objectifs de départ. Ces résultats nous aident à identifier les sujets, les formats et les messages à faire évoluer.
+            - link "Lisons les résultats Parlons-en" [ref=f1e197] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e198]: Lisons les résultats
+              - generic [ref=f1e199]: Parlons-en
+          - img "Session collaborative consacrée à la croissance" [ref=f1e201]
+      - article [ref=f1e202]:
+        - generic [ref=f1e203]:
+          - generic [ref=f1e204]:
+            - heading "Amélioration" [level=3] [ref=f1e205]
+            - paragraph [ref=f1e206]: "Faire mieux, contenu après contenu. Nous ajustons les accroches, les sujets, les formats et la diffusion à partir de l’analyse. L’accompagnement continue : chaque retour nourrit la prochaine création."
+            - link "Faisons évoluer la suite Parlons-en" [ref=f1e207] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f1e208]: Faisons évoluer la suite
+              - generic [ref=f1e209]: Parlons-en
+          - generic [aria-hidden] [ref=f1e210]:
+            - generic [ref=f1e211]: CLEVR
+            - generic [ref=f1e212]:
+              - generic [ref=f1e213]: Créer.
+              - generic [ref=f1e214]: Apprendre.
+              - generic [ref=f1e215]: Affiner.
+    - region "Une relation directe. Du premier échange au dernier détail." [ref=f1e216]:
+      - generic [ref=f1e217]:
+        - generic [ref=f1e218]: Clevr Agency · Tunis
+        - heading "Une relation directe. Du premier échange au dernier détail." [level=2] [ref=f1e219]: Une relation directe.Du premier échange au dernier détail.
+      - generic [ref=f1e220]:
+        - paragraph [ref=f1e221]: Chedly relie la stratégie, le tournage et le montage. Un interlocuteur impliqué, des collaborateurs choisis selon le projet.
+        - link "Rencontrer Clevr" [ref=f1e222] [cursor=pointer]:
+          - /url: /about
+    - region "Une équipe à taille humaine. Des idées qui voient grand." [ref=f1e223]:
+      - generic [ref=f1e224]:
+        - generic [ref=f1e225]:
+          - paragraph [ref=f1e226]: Les personnes derrière les projets
+          - heading "Une équipe à taille humaine. Des idées qui voient grand." [level=2] [ref=f1e227]:
+            - text: Une équipe à taille humaine.
+            - generic [ref=f1e228]: Des idées qui voient grand.
+          - paragraph [ref=f1e229]: Des regards complémentaires. Une même implication, de la première idée au dernier détail.
+        - generic [ref=f1e230]:
+          - article [ref=f1e231]:
+            - heading "Chedly Omrane" [level=3] [ref=f1e232]
+            - paragraph [ref=f1e233]: Fondateur · Direction
+            - paragraph [ref=f1e234]: Relie la stratégie, le tournage et le montage, en gardant un lien direct avec chaque client.
+          - article [ref=f1e235]:
+            - heading "Hamza Aissa" [level=3] [ref=f1e236]
+            - paragraph [ref=f1e237]: Développement
+            - paragraph [ref=f1e238]: Le développement au service des idées et des expériences digitales.
+          - article [ref=f1e239]:
+            - heading "Hichem Oulmou" [level=3] [ref=f1e240]
+            - paragraph [ref=f1e241]: Montage · Éditorial
+            - paragraph [ref=f1e242]: Le rythme et la narration qui donnent leur force aux images.
+          - article [ref=f1e243]:
+            - heading "Yassine Ghaoui" [level=3] [ref=f1e244]
+            - paragraph [ref=f1e245]: Réalisation · Vidéo
+            - paragraph [ref=f1e246]: Le regard derrière la caméra, du cadre à la lumière.
+          - article [ref=f1e247]:
+            - heading "Hamza Ben Chaabene" [level=3] [ref=f1e248]
+            - paragraph [ref=f1e249]: Direction artistique · Graphisme
+            - paragraph [ref=f1e250]: Les formes, les couleurs et les détails qui donnent vie aux marques.
+    - region "Actualités" [ref=f1e251]:
+      - generic [ref=f1e252]:
+        - heading "Actualités" [level=2] [ref=f1e253]
+        - link "Voir toutes les actualités Lire" [ref=f1e254] [cursor=pointer]:
+          - /url: /blog
+          - generic [ref=f1e255]: Voir toutes les actualités
+          - generic [ref=f1e256]: Lire
+      - generic [ref=f1e257]:
+        - link [ref=f1e258] [cursor=pointer]:
+          - /url: /blog/archigora-deux-publics
+          - figure [ref=f1e259]:
+            - img "Logo du projet Archigora" [ref=f1e260]
+          - 'heading "Archigora : une offre, deux publics." [level=3] [ref=f1e261]'
+          - paragraph [ref=f1e262]: Comment adapter le récit d’une offre à ceux qui la découvrent.
+        - link [ref=f1e263] [cursor=pointer]:
+          - /url: /blog/landalucci-en-images
+          - figure [ref=f1e264]:
+            - img "Image du film réalisé pour Landalucci" [ref=f1e265]
+          - 'heading "Landalucci : Qamraya en images." [level=3] [ref=f1e266]'
+          - paragraph [ref=f1e267]: Construire un univers de marque au-delà du produit.
+        - link [ref=f1e268] [cursor=pointer]:
+          - /url: /blog/prolonger-une-prise-de-parole
+          - figure [ref=f1e269]:
+            - img "Image de la série vidéo de Marwen Riahi" [ref=f1e270]
+          - heading "Prolonger une prise de parole." [level=3] [ref=f1e271]
+          - paragraph [ref=f1e272]: Décliner un même sujet sans perdre le sens du propos.
+    - region "Parlons de ton projet." [ref=f1e273]:
+      - generic [ref=f1e274]:
+        - generic [ref=f1e275]:
+          - generic [ref=f1e276]:
+            - generic [ref=f1e277]: La suite commence ici
+            - heading [level=2] [ref=f1e278]:
+              - text: Parlons de
+              - emphasis [ref=f1e279]: ton projet.
+          - generic [ref=f1e280]:
+            - paragraph [ref=f1e281]: Une expertise à faire connaître,une idée à mettre en images ?
+            - link "Écrivons la suite" [ref=f1e282] [cursor=pointer]:
+              - /url: /contact
+            - link "professionalchedly@gmail.com" [ref=f1e283] [cursor=pointer]:
+              - /url: mailto:professionalchedly@gmail.com
+        - generic [ref=f1e284]:
+          - link "Clevr, accueil" [ref=f1e285] [cursor=pointer]:
+            - /url: /
+            - text: CLEVR.
+          - generic [ref=f1e286]: Tunis, Tunisie · © 2026
+          - generic [ref=f1e287]:
+            - link "+216 28 762 120" [ref=f1e288] [cursor=pointer]:
+              - /url: tel:+21628762120
+            - link "Instagram" [ref=f1e289] [cursor=pointer]:
+              - /url: https://www.instagram.com/clevr.agency/
+  - generic [ref=f1e292]:
+    - generic [ref=f1e293]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f1e296]
+  - alert [ref=f1e300]

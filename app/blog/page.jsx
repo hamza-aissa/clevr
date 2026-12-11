@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import BlogHero from '../../components/blog/blog-hero.jsx';
@@ -16,7 +17,7 @@ export default function BlogPage() {
       <SiteHeader />
       <BlogHero />
       <BlogPostLayout posts={blogPosts} />
-      <PageCta prompt="Une réflexion à partager ?" href="/contact" title="Ouvrons la conversation" action="Nous écrire" />
+      <PageCta prompt="Une réflexion à partager ?" href={withBasePath("/contact")} title="Ouvrons la conversation" action="Nous écrire" />
       <SiteFooter variant="news" />
     </main>
   );

@@ -1,0 +1,28 @@
+[      45ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[      55ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[      64ms] [WARNING] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[     118ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[     172ms] [LOG] [Fast Refresh] done in 56ms @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   31530ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   31538ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   32537ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   32542ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   33432ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   33442ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   34547ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[   34556ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1208228ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1208259ms] [LOG] [Fast Refresh] done in 33ms @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1245923ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1245942ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1246009ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1246016ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1248936ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1248942ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1248952ms] [WARNING] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1294903ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1294911ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1294914ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1294969ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1294978ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1850006ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715

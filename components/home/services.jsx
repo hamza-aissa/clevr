@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 const services = [
   {
     "id": "etape-1",
@@ -139,12 +140,12 @@ function ServiceCard({ service }) {
         <div className="service-text relative z-[2] [&_h3]:text-[clamp(66px,10.5vw,168px)] [&_h3]:font-semibold [&_h3]:leading-[.82] [&_h3]:tracking-[-.075em] mobile:[&_h3]:text-[17vw] [&_p]:max-w-[520px] [&_p]:mt-[45px] [&_p]:mr-0 [&_p]:mb-[35px] [&_p]:ml-[7vw] [&_p]:text-[18px] [&_p]:leading-[1.55] [&_p]:text-[color:#3f423c] mobile:[&_p]:mt-[28px] mobile:[&_p]:ml-0 mobile:[&_p]:text-[15px] [.services_&_p]:text-muted">
           <h3>{service.title}</h3>
           <p>{service.description}</p>
-          <a className={service.cta.className} href="/contact">
+          <a className={service.cta.className} href={withBasePath("/contact")}>
             <span>{service.cta.label}</span><i>{service.cta.action}</i>
           </a>
         </div>
         {service.image ? (
-          <div className="service-art relative h-[72vh] max-h-[680px] rounded-[22px] overflow-hidden mobile:absolute mobile:h-[48vh] mobile:z-[-1] mobile:left-[38vw] mobile:right-[5vw] mobile:bottom-[5vh] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"><img alt={service.image.alt} src={service.image.src} /></div>
+          <div className="service-art relative h-[72vh] max-h-[680px] rounded-[22px] overflow-hidden mobile:absolute mobile:h-[48vh] mobile:z-[-1] mobile:left-[38vw] mobile:right-[5vw] mobile:bottom-[5vh] [&_img]:w-full [&_img]:h-full [&_img]:object-cover"><img alt={service.image.alt} src={withBasePath(service.image.src)} /></div>
         ) : (
           <div aria-hidden="true" className="service-art service-art-type relative h-[72vh] max-h-[680px] rounded-[22px] flex flex-col justify-center [background:var(--surface-accent)] p-[3.5vw] overflow-hidden [border:1px_solid_var(--line-dark)] mobile:absolute mobile:h-[48vh] mobile:z-[-1] mobile:left-[26vw] mobile:right-[5vw] mobile:bottom-[5vh] mobile:p-[24px] [&_img]:w-full [&_img]:h-full [&_img]:object-cover [.service-scripting_&]:[background:var(--surface-subtle)] [.service-scripting_&]:text-foreground">
             <span className="art-label absolute top-[30px] text-[11px] tracking-[.2em] mobile:top-[22px] mobile:[.service-art-type_&]:hidden">{service.art.label}</span>

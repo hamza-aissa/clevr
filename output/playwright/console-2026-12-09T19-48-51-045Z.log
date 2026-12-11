@@ -1,0 +1,37 @@
+[     957ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[    1000ms] [LOG] [HMR] connected @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[    1607ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3000/favicon.ico:1
+[  219714ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  219945ms] [LOG] [Fast Refresh] done in 225ms @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  305987ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  306041ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[  306170ms] [ERROR] ./styles/globals.css
+Error: Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mac/Projects/clevr/styles/globals.css:1:1: Can't resolve './home.css' in '/Users/mac/Projects/clevr/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:166:32)]
+    [at Object.Once (/Users/mac/Projects/clevr/node_modules/@tailwindcss/postcss/dist/index.js:10:7321)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:104:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:299:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts?config=[project]/postcss.config.mjs:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./styles/globals.css [Client Component Browser]
+    ./app/layout.jsx [Server Component] @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:982
+[  306271ms] [LOG] [Fast Refresh] rebuilding @ http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715

@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
@@ -23,7 +24,7 @@ export default function WorkPage() {
             <ProjectGroup group={group} key={group.title} />
           ))}
         </section>
-        <PageCta prompt="Votre projet peut être le prochain." href="/contact" title="Construisons la suite" action="Nous écrire" />
+        <PageCta prompt="Votre projet peut être le prochain." href={withBasePath("/contact")} title="Construisons la suite" action="Nous écrire" />
         <SiteFooter variant="work" />
       </main>
     </>

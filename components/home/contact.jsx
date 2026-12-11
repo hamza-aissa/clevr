@@ -1,3 +1,4 @@
+import { withBasePath } from '../../lib/paths.js';
 import SiteFooter from '../layout/site-footer.jsx';
 
 export default function HomeContact() {
@@ -19,7 +20,7 @@ export default function HomeContact() {
               <br />
               une idée à mettre en images ?
             </p>
-            <a className="contact-button inline-flex items-center justify-between rounded-[999px] text-[14px] font-medium [background:var(--surface)] text-green py-[17px] px-[23px] gap-[45px] [&:hover]:[background:white] [&>span]:text-[22px]" href="/contact">Écrivons la suite</a>
+            <a className="contact-button inline-flex items-center justify-between rounded-[999px] text-[14px] font-medium [background:var(--surface)] text-green py-[17px] px-[23px] gap-[45px] [&:hover]:[background:white] [&>span]:text-[22px]" href={withBasePath("/contact")}>Écrivons la suite</a>
             <a className="contact-email block w-[fit-content] mt-[20px] text-[12px] text-muted [overflow-wrap:anywhere]" href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>
           </div>
         </div>
