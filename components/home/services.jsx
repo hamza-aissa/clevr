@@ -8,6 +8,7 @@ export default function HomeServices() {
   const markers = useRef(new Map());
   const section = useRef(null);
   const navigation = useRef(null);
+  const navigationSlot = useRef(null);
   const [activePhase, setActivePhase] = useState(servicePhases[0].id);
   const progress = useMotionValue(0);
   useMotionValueEvent(progress, 'change', value => {
@@ -19,9 +20,15 @@ export default function HomeServices() {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => {
       const position = window.scrollY;
+      const navTop = parseFloat(getComputedStyle(section.current).getPropertyValue('--home-service-nav-top'));
+      const navHeight = navigation.current.getBoundingClientRect().height;
+      const navBottom = navTop + navHeight;
+      const pinned = navigationSlot.current.getBoundingClientRect().top <= navTop;
+      // Keep the bar above the slides.
+      navigation.current.toggleAttribute('data-pinned', pinned);
       const starts = servicePhases.map(phase => {
         const marker = markers.current.get(phase.firstService);
-        return marker ? marker.getBoundingClientRect().top + position : 0;
+        return marker ? marker.getBoundingClientRect().top + position - navBottom : 0;
       });
       const lastMarker = markers.current.get(services.at(-1).id);
       if (!lastMarker) return;
@@ -36,6 +43,10 @@ export default function HomeServices() {
       const local = Math.max(0, Math.min(1, (position - starts[phaseIndex]) / Math.max(1, phaseEnd - starts[phaseIndex])));
       const value = (phaseIndex + local) / servicePhases.length;
       progress.set(value);
+      navigation.current.toggleAttribute('data-complete', value >= 1);
+      const panels = [...section.current.querySelectorAll('.home-service-panel')];
+      const clipTops = panels.map(panel => pinned && value < 1 ? Math.max(0, navBottom - panel.getBoundingClientRect().top) : 0);
+      panels.forEach((panel, index) => panel.style.setProperty('--service-clip-top', `${clipTops[index]}px`));
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
@@ -70,7 +81,8 @@ export default function HomeServices() {
     event.preventDefault();
     window.history.replaceState(null, '', `#service-${serviceId}`);
     if (event.detail === 0) marker.nextElementSibling.querySelector('h3')?.focus({ preventScroll: true });
-    window.scrollTo({ top: marker.getBoundingClientRect().top + window.scrollY, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const navBottom = parseFloat(getComputedStyle(section.current).getPropertyValue('--home-service-nav-top')) + navigation.current.offsetHeight;
+    window.scrollTo({ top: marker.getBoundingClientRect().top + window.scrollY - navBottom, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 
   return (
@@ -83,6 +95,7 @@ export default function HomeServices() {
           <a className="home-text-link" href="/contact?service=accompagnement">Parlons de votre accompagnement</a>
         </div>
       </div>
+      <div ref={navigationSlot} className="home-service-navigation-slot">
       <nav ref={navigation} className="home-service-navigation" aria-label="Les trois phases de nos services">
         <div className="home-wrap">
           <div className="home-service-phase-links">
@@ -99,6 +112,7 @@ export default function HomeServices() {
           </div>
         </div>
       </nav>
+      </div>
       {services.map((service, index) => <ServicePanel key={service.id} service={service} index={index} markers={markers} />)}
     </section>
   );
@@ -127,7 +141,9 @@ function ServicePanel({ service, index, markers }) {
     if (!origin) return;
     // Re-enter the panel's own scroll position before revealing its focused link.
     // Raising its z-index alone would leave keyboard and visual reading order apart.
-    window.scrollTo({ top: origin.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+    const nav = origin.closest('.home-services').querySelector('nav');
+    const navBottom = parseFloat(getComputedStyle(nav).getPropertyValue('--home-service-nav-top')) + nav.offsetHeight;
+    window.scrollTo({ top: origin.getBoundingClientRect().top + window.scrollY - navBottom, behavior: 'instant' });
     const bounds = event.target.getBoundingClientRect();
     if (bounds.bottom > window.innerHeight - 24) {
       window.scrollBy({ top: bounds.bottom - window.innerHeight + 24, behavior: 'instant' });

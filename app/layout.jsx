@@ -1,6 +1,7 @@
 import '../styles/globals.css';
 import '../styles/home.css';
 import PageTransition from '../components/layout/page-transition.jsx';
+import MotionProvider from '../components/layout/motion-provider.jsx';
 import { Inter } from 'next/font/google';
 
 export const metadata = {
@@ -27,7 +28,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main-content">Aller au contenu</a>
         <PageTransition />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

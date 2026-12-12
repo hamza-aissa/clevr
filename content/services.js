@@ -73,6 +73,14 @@ export const serviceOptions = [
   ...services.map(({ id, title }) => ({ id, title })),
 ];
 
+export function getServiceHref(service) {
+  return `/services/${service.id}`;
+}
+
+export function getService(id) {
+  return services.find(service => service.id === id);
+}
+
 export function getServiceOption(id) {
   return serviceOptions.find(option => option.id === id);
 }

@@ -1,0 +1,5 @@
+.mark { position: relative; display: block; width: 100%; aspect-ratio: 412 / 116; container-type: inline-size; overflow: visible; }
+.word { position: absolute; inset-inline-start: 2.18%; inset-block-start: 50%; transform: translateY(-50%); display: flex; align-items: baseline; font-family: var(--sans); font-size: 30.7cqw; font-weight: 900; line-height: 1; letter-spacing: -.025em; white-space: nowrap; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.word > span { display: inline-block; }
+.dot { position: absolute; inset-inline-start: 94.417%; inset-block-start: 75.862%; width: 7.039%; height: 25%; transform: translate(-50%, -50%); border-radius: 50%; background: #274b39; }
+.outlined .word { color: transparent; -webkit-text-stroke: 1px var(--sage); }

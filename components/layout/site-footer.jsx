@@ -1,66 +1,65 @@
 import Link from 'next/link';
+import styles from './site-footer.module.css';
+import BrandLogo from '../ui/brand-logo.jsx';
 
-const footerLinks = {
-  about: [
-    ['/work', 'Projets'],
-    ['/blog', 'Actualités']
-  ],
-  contact: [
-    ['/work', 'Projets'],
-    ['/about', 'Agence'],
-    ['/blog', 'Actualités'],
-    ['/contact', 'Contact']
-  ],
-  news: [
-    ['/work', 'Projets'],
-    ['/about', 'Agence']
-  ],
-  work: [
-    ['/about', 'Agence'],
-    ['/blog', 'Actualités']
-  ],
-  project: [
-    ['/work', 'Tous les projets'],
-    ['/about', 'Agence']
-  ]
-};
+const navigation = [
+  ['/', 'Accueil'],
+  ['/work', 'Projets'],
+  ['/about', 'Agence'],
+  ['/blog', 'Actualités'],
+  ['/faq', 'FAQ'],
+];
 
-export default function SiteFooter({ variant }) {
-  if (variant === 'home') {
-    return (
-      <footer className="home-footer flex justify-between items-center py-[28px] px-[0] gap-[30px] mobile:flex-wrap mobile:gap-[22px] [&>span]:text-[11px] [&>span]:text-muted [&>div]:text-[11px] [&>div]:text-muted [&>div]:flex [&>div]:gap-[25px] mobile:[&>div]:w-full mobile:[&>div]:justify-between [&_a:hover]:[text-decoration:underline] [&_a:hover]:[text-underline-offset:5px]">
-        <Link aria-label="Clevr, accueil" className="wordmark tracking-[-.09em] [.page-footer_&]:text-foreground mobile:[.page-footer_&]:col-[1/-1]" href="/">
-          CLEVR.
-        </Link>
-        <span>Tunis, Tunisie · © 2026</span>
-        <div>
-          <a href="tel:+21628762120">+216 28 762 120</a>
-          <a href="https://www.instagram.com/clevr.agency/" rel="noreferrer" target="_blank">
-            Instagram
-          </a>
-        </div>
-      </footer>
-    );
-  }
+const services = [
+  ['/services/strategie', 'Stratégie'],
+  ['/services/tournage', 'Production'],
+  ['/services/montage', 'Montage'],
+];
 
+export default function SiteFooter() {
   return (
-    <footer className="page-footer grid grid-cols-[1fr_1fr_auto] items-end pt-[65px] pb-[28px] [background:var(--surface)] text-muted text-[12px] px-[6vw] gap-[30px] mobile:grid-cols-[1fr_auto] mobile:pt-[50px] mobile:pb-[24px] [&>div]:flex [&>div]:gap-[28px] [.contact-page_&]:col-[1/-1]">
-      <Link className="wordmark tracking-[-.09em] [.page-footer_&]:text-foreground mobile:[.page-footer_&]:col-[1/-1]" href="/">
-        CLEVR.
-      </Link>
-      <div>
-        {(footerLinks[variant] ?? footerLinks.project).map(([href, label]) => (
-          <Link href={href} key={href}>
-            {label}
-          </Link>
-        ))}
-        {variant !== 'project' && (
-          <a href="https://www.instagram.com/clevr.agency/" rel="noreferrer" target="_blank">
-            Instagram
-          </a>
-        )}
+    <footer className={styles.footer}>
+      <div className={styles.panel}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
+            <Link href="/" className={styles.logo} aria-label="Clevr, accueil"><BrandLogo /></Link>
+            <p>De la stratégie à la diffusion, nous transformons votre expertise en contenus qui donnent à voir votre travail.</p>
+            <a className={styles.social} href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".75" fill="currentColor" stroke="none" />
+              </svg>
+              Instagram<span className="sr-only"> (nouvel onglet)</span>
+            </a>
+          </div>
+          <div className={styles.columns}>
+            <div>
+              <h2>Explorer</h2>
+              <ul>{navigation.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+            </div>
+            <div>
+              <h2>Nos services</h2>
+              <ul>{services.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+              <Link href="/contact" className={styles.serviceContact}>Parlons de votre projet</Link>
+            </div>
+            <div className={styles.contact}>
+              <h2>Parlons-nous</h2>
+              <ul>
+                <li><a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a></li>
+                <li><a href="tel:+21628762120">+216 28 762 120</a></li>
+                <li><Link href="/contact">Nous écrire</Link></li>
+              </ul>
+              <p>Tunis, Tunisie</p>
+            </div>
+          </div>
+        </div>
+        <div className={styles.bottom}>
+          <p>© {new Date().getFullYear()} Clevr Agency</p>
+          <p>Tous droits réservés.</p>
+        </div>
+        <div className={styles.signature} aria-hidden="true"><BrandLogo outlined /></div>
       </div>
-      <span>Tunis · © 2026</span>
     </footer>
   );
 }

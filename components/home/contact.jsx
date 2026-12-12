@@ -2,6 +2,7 @@ import SiteFooter from '../layout/site-footer.jsx';
 
 export default function HomeContact() {
   return (
+    <>
     <section className="home-inquiry" aria-labelledby="contact-title" id="contact">
       <div className="home-wrap">
         <div className="home-inquiry-content">
@@ -15,8 +16,9 @@ export default function HomeContact() {
             </div>
           </div>
         </div>
-        <SiteFooter variant="home" />
       </div>
     </section>
+    <SiteFooter variant="home" />
+    </>
   );
 }

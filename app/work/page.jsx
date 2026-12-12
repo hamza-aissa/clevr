@@ -1,8 +1,8 @@
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
-import PageCta from '../../components/ui/page-cta.jsx';
-import ProjectGroup from '../../components/portfolio/project-group.jsx';
+import ProjectGrid from '../../components/portfolio/project-grid.jsx';
 import { projectGroups } from '../../lib/projects.js';
+import styles from '../../styles/work.module.css';
 
 export const metadata = {
   title: 'Projets de contenu vidéo et photo | Clevr Agency',
@@ -13,17 +13,26 @@ export default function WorkPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="page-frame inner-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground" data-page="work">
-        <section className="page-hero min-h-[100svh] pt-[25vh] pb-[10vh] grid grid-cols-[1.25fr_.75fr] items-end [background:var(--surface)] text-foreground px-[7vw] gap-[8vw] mobile:min-h-[95svh] mobile:pt-[24vh] mobile:pb-[8vh] mobile:block mobile:px-[6vw] [&_h1]:text-[clamp(70px,10vw,160px)] [&_h1]:font-semibold [&_h1]:leading-[.84] [&_h1]:tracking-[-.075em] mobile:[&_h1]:text-[clamp(48px,12vw,66px)] [&_p]:max-w-[500px] [&_p]:pb-[18px] [&_p]:text-muted [&_p]:text-[18px] [&_p]:leading-[1.65] mobile:[&_p]:text-[15px] mobile:[&_p]:mt-[12vh] [&_em]:text-green">
-          <h1>Notre travail.<br /><em>Ce qui reste.</em></h1>
-          <p>Films, photographies, stratégies et outils métier. Chaque projet présente notre contribution, ses réalisations et son état d’avancement.</p>
+      <main id="main-content" className={`page-frame ${styles.page}`} data-page="work">
+        <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="work-title">
+          <p>Nos dernières réalisations</p>
+          <h1 id="work-title" aria-label="Nos projets.">
+            <span className={styles.titleWord} aria-hidden="true"><span>Nos</span></span>{' '}
+            <span className={styles.titleWord} aria-hidden="true"><span>projets.</span></span>
+          </h1>
         </section>
-        <section className="work-index pt-[2vh] pb-[15vh] [background:var(--surface)] text-foreground px-[6vw] mobile:pt-0 mobile:pb-[10vh] mobile:px-[5vw]">
-          {projectGroups.map(group => (
-            <ProjectGroup group={group} key={group.title} />
-          ))}
+        <section className={`${styles.wrap} ${styles.index}`} aria-labelledby="work-title">
+          <ProjectGrid slugs={projectGroups.flatMap(group => group.slugs)} />
         </section>
-        <PageCta prompt="Votre projet peut être le prochain." href="/contact" title="Construisons la suite" action="Nous écrire" />
+        <section className={styles.contact} aria-labelledby="work-contact-title">
+          <div className={`${styles.wrap} ${styles.contactInner}`}>
+            <h2 id="work-contact-title">Construisons la suite.</h2>
+            <div>
+              <p>Votre projet peut être le prochain.</p>
+              <a className="home-button" href="/contact">Nous écrire</a>
+            </div>
+          </div>
+        </section>
         <SiteFooter variant="work" />
       </main>
     </>
