@@ -1,0 +1,118 @@
+[
+  {
+    "width": 1440,
+    "scrollY": 3091,
+    "nav": {
+      "top": 94,
+      "bottom": 189,
+      "height": 95
+    },
+    "panel": {
+      "top": 0,
+      "bottom": 1000,
+      "height": 1000
+    },
+    "inner": {
+      "top": 300,
+      "bottom": 857,
+      "height": 557
+    },
+    "h3": {
+      "top": 370.5625,
+      "bottom": 440.953125,
+      "height": 70.390625
+    },
+    "art": {
+      "top": 300,
+      "bottom": 780,
+      "height": 480
+    }
+  },
+  {
+    "width": 390,
+    "scrollY": 3800,
+    "nav": {
+      "top": 82,
+      "bottom": 135.75,
+      "height": 53.75
+    },
+    "panel": {
+      "top": -0.46875,
+      "bottom": 931.28125,
+      "height": 931.75
+    },
+    "inner": {
+      "top": 164.53125,
+      "bottom": 891.28125,
+      "height": 726.75
+    },
+    "h3": {
+      "top": 164.53125,
+      "bottom": 199.71875,
+      "height": 35.1875
+    },
+    "art": {
+      "top": 574.28125,
+      "bottom": 814.28125,
+      "height": 240
+    }
+  },
+  {
+    "width": 768,
+    "scrollY": 2676,
+    "nav": {
+      "top": 82,
+      "bottom": 136.796875,
+      "height": 54.796875
+    },
+    "panel": {
+      "top": 0.1875,
+      "bottom": 923.15625,
+      "height": 922.96875
+    },
+    "inner": {
+      "top": 165.1875,
+      "bottom": 883.15625,
+      "height": 717.96875
+    },
+    "h3": {
+      "top": 165.1875,
+      "bottom": 217.984375,
+      "height": 52.796875
+    },
+    "art": {
+      "top": 566.15625,
+      "bottom": 806.15625,
+      "height": 240
+    }
+  },
+  {
+    "width": 320,
+    "scrollY": 3462,
+    "nav": {
+      "top": 82,
+      "bottom": 134.1875,
+      "height": 52.1875
+    },
+    "panel": {
+      "top": -0.328125,
+      "bottom": 982.921875,
+      "height": 983.25
+    },
+    "inner": {
+      "top": 164.671875,
+      "bottom": 942.921875,
+      "height": 778.25
+    },
+    "h3": {
+      "top": 164.671875,
+      "bottom": 199.859375,
+      "height": 35.1875
+    },
+    "art": {
+      "top": 603.421875,
+      "bottom": 843.421875,
+      "height": 240
+    }
+  }
+]

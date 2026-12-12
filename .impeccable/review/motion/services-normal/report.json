@@ -1,0 +1,359 @@
+{
+  "method": "Playwright timed viewport screenshots; Impeccable helper failed page-rest detection",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "frames": [
+    {
+      "time": 118339.30000001192,
+      "scroll": 3091,
+      "progress": 4.6875e-05,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 999.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 1999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 2999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 3999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 4999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 5999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 118499.20000001788,
+      "scroll": 3113,
+      "progress": 0.00154687,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 977.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 1977.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 2977.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 3977.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 4977.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 5977.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 118632.5,
+      "scroll": 3871,
+      "progress": 0.0983802,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 219.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 1219.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 2219.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 3219.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 4219.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 5219.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 118729.59999999404,
+      "scroll": 4486,
+      "progress": 0.218714,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 604.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 1604.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 2604.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 3604.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 4604.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 118834.5,
+      "scroll": 4835,
+      "progress": 0.285047,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 255.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 1255.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 2255.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 3255.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 4255.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 118965.90000000596,
+      "scroll": 5009,
+      "progress": 0.31738,
+      "phase": "PréparerStratégie & scénarios",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 81.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 1081.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 2081.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 3081.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 4081.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    },
+    {
+      "time": 119627.20000001788,
+      "scroll": 5091,
+      "progress": 0.33338,
+      "phase": "ProduireTournage & montage",
+      "panels": [
+        {
+          "title": "Stratégie",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Scripts & scénarios",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Tournage",
+          "top": 0,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Montage",
+          "top": 999.71875,
+          "clip": "inset(0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Publication",
+          "top": 1999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Analyse",
+          "top": 2999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        },
+        {
+          "title": "Amélioration",
+          "top": 3999.71875,
+          "clip": "inset(10% 0% round 16px)",
+          "position": "sticky"
+        }
+      ]
+    }
+  ]
+}

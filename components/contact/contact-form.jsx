@@ -1,8 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { getServiceOption, serviceOptions } from '../../content/services.js';
 
 export default function ContactForm({ deliveryEnabled = false }) {
+  const searchParams = useSearchParams();
+  const requestedService = getServiceOption(searchParams.get('service'))?.id || '';
+  const [selectedService, setSelectedService] = useState(requestedService);
+  useEffect(() => { setSelectedService(requestedService); }, [requestedService]);
   const [status, setStatus] = useState('idle');
   const [notice, setNotice] = useState('');
   const [draft, setDraft] = useState('');
@@ -13,7 +19,8 @@ export default function ContactForm({ deliveryEnabled = false }) {
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
     if (!deliveryEnabled) {
-      const body = `Nom : ${values.name}\nEmail : ${values.email}\nSite : ${values.businessWebsite || 'Non renseigné'}\n\n${values.message}`;
+      const serviceTitle = getServiceOption(values.service)?.title || 'À définir ensemble';
+      const body = `Nom : ${values.name}\nEmail : ${values.email}\nBesoin : ${serviceTitle}\nSite : ${values.businessWebsite || 'Non renseigné'}\n\n${values.message}`;
       setDraft(`mailto:professionalchedly@gmail.com?subject=${encodeURIComponent('Un projet avec Clevr — ' + values.name)}&body=${encodeURIComponent(body)}`);
       setNotice('Votre brouillon est prêt. Ouvrez votre messagerie pour le vérifier et l’envoyer. Aucun message n’a encore été envoyé.');
       return;
@@ -29,6 +36,7 @@ export default function ContactForm({ deliveryEnabled = false }) {
       setStatus('success');
       setNotice('Votre message a été transmis. Merci d’avoir partagé votre projet avec Clevr.');
       form.reset();
+      setSelectedService('');
     } catch {
       setStatus('error');
       setNotice('L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à professionalchedly@gmail.com.');
@@ -41,6 +49,12 @@ export default function ContactForm({ deliveryEnabled = false }) {
       <label><span>Votre nom</span><input autoComplete="name" maxLength={120} name="name" required /></label>
       <label><span>Votre email</span><input autoComplete="email" maxLength={254} name="email" required type="email" /></label>
       <label><span>Le site de votre entreprise <small>(facultatif)</small></span><input autoComplete="url" maxLength={2048} name="businessWebsite" placeholder="https://" type="url" /></label>
+      <label><span>Votre besoin <small>(facultatif)</small></span>
+        <select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)}>
+          <option value="">À définir ensemble</option>
+          {serviceOptions.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
+        </select>
+      </label>
       <label><span>Votre projet</span><textarea maxLength={5000} name="message" required rows={5} placeholder="Votre activité, ce que vous souhaitez créer, vos premières idées…" /></label>
       <div className="inquiry-honeypot" aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
       <button className="home-button inquiry-submit" type="submit" disabled={status === 'sending'}>

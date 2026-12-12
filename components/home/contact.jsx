@@ -7,7 +7,7 @@ export default function HomeContact() {
         <div className="home-inquiry-content">
           <h2 id="contact-title">Et si on parlait<br />de votre projet ?</h2>
           <div>
-            <p>Votre activité, votre idée, ce que vous aimeriez créer. Quelques mots suffisent pour commencer.</p>
+            <p>Votre activité, votre idée, ce que vous aimeriez créer. Le premier échange nous permet de comprendre votre besoin et les formats à envisager.</p>
             <a className="home-button" href="/contact">Parlons de votre projet</a>
             <div className="home-inquiry-alternatives">
               <a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>

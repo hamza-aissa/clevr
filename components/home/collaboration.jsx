@@ -1,18 +1,17 @@
-import { collaborationSteps } from '../../content/home.js';
+import { collaborationDetails } from '../../content/home.js';
 
 export default function Collaboration() {
   return (
     <section className="home-collaboration home-section home-wrap" aria-labelledby="collaboration-title">
       <div className="home-section-heading">
-        <h2 id="collaboration-title">Une direction claire.<br />À chaque étape.</h2>
-        <p>Un cadre pour avancer ensemble, de la première conversation aux contenus livrés.</p>
+        <h2 id="collaboration-title">Un projet ensemble.<br />Un cadre clair.</h2>
+        <p>Le premier échange sert à comprendre votre besoin et à définir ce que nous pouvons construire ensemble.</p>
       </div>
-      <ol className="home-process-list">
-        {collaborationSteps.map((step, index) => <li key={step.title}>
-          <span className="home-process-number" aria-hidden="true">0{index + 1}</span>
-          <h3>{step.title}</h3><p>{step.description}</p>
+      <ul className="home-process-list">
+        {collaborationDetails.map(detail => <li key={detail.title}>
+          <h3>{detail.title}</h3><p>{detail.description}</p>
         </li>)}
-      </ol>
+      </ul>
     </section>
   );
 }

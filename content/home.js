@@ -23,16 +23,14 @@ export const featuredProjects = [
   },
 ];
 
-export const clientReferences = ['ishri', 'first-step-immobiliere', 'laffa', 'apex', 'sg-creations'];
-
-export const serviceGroups = [
-  { title: 'Trouver le bon angle.', description: 'Clarifier votre positionnement, comprendre vos publics et écrire ce qui mérite d’être dit.', items: 'Stratégie de contenu · Direction créative · Scripts' },
-  { title: 'Le mettre en images.', description: 'Préparer, tourner, photographier et monter. Des contenus fidèles à votre activité et à votre univers.', items: 'Films de marque · Reels · Photographie' },
-  { title: 'Le faire vivre.', description: 'Adapter les formats, organiser les publications et faire évoluer les contenus à partir des retours.', items: 'Déclinaisons · Publication · Analyse' },
+export const clientReferences = [
+  'ishri', 'laffa', 'first-step-immobiliere', 'apex', 'sg-creations',
+  'archigora', 'electroshop', 'le-cercle-ibiza', 'le-scandinave-contenu', 'forum-orientation-oit',
+  'landalucci', 'darkafe', 'dexon',
 ];
 
-export const collaborationSteps = [
-  { title: 'Comprendre & préparer', description: 'Votre activité, vos publics, votre intention. Nous définissons les messages, les formats et le déroulé avant de produire.' },
-  { title: 'Créer & produire', description: 'Des scripts au montage, nous donnons forme à la direction choisie : tournage, photographie, son et finitions.' },
-  { title: 'Publier & affiner', description: 'Les contenus sont adaptés aux canaux définis ensemble. Les retours et les performances nourrissent la suite.' },
+export const collaborationDetails = [
+  { title: 'Votre besoin comme point de départ.', description: 'Votre activité, vos objectifs et ce que vous souhaitez créer nous permettent de définir le périmètre : un service précis ou un accompagnement complet.' },
+  { title: 'Un échange direct avec Chedly.', description: 'Il relie la stratégie, le tournage et le montage, avec des collaborateurs choisis selon les besoins de votre projet.' },
+  { title: 'Des contenus pensés pour leur usage.', description: 'Films, reels ou photographie : nous choisissons les formats et les canaux avec vous, en fonction de ce que vous avez à montrer.' },
 ];

@@ -15,8 +15,8 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main-content" className="page-frame" data-page="home">
         <HomeHero />
-        <ClientReferences />
         <SelectedProjects />
+        <ClientReferences />
         <HomeServices />
         <Collaboration />
         <AgencyNote />

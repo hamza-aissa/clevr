@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import ContactForm from './contact-form.jsx';
 import { contactDeliveryEnabled } from '../../lib/contact.js';
 
@@ -38,7 +39,9 @@ export default function ContactIntro() {
       </div>
       <div className="contact-form-panel rounded-[18px] [background:#fff] text-black p-[clamp(24px,4vw,48px)] [border:1px_solid_var(--line-dark)] mobile:p-[24px] narrow:p-[20px] [&_h2]:mb-[28px] [&_h2]:text-[clamp(25px,3vw,38px)] [&_h2]:font-medium [&_h2]:tracking-[-.04em]">
         <h2>Quelques mots suffisent.</h2>
-        <ContactForm deliveryEnabled={contactDeliveryEnabled()} />
+        <Suspense fallback={<p className="inquiry-notice" role="status">Chargement du formulaire…</p>}>
+          <ContactForm deliveryEnabled={contactDeliveryEnabled()} />
+        </Suspense>
       </div>
     </section>
   );

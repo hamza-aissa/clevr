@@ -46,3 +46,19 @@ test('unconfigured, rejected and interrupted delivery cannot report success', as
     assert.ok(!(await response.text()).includes('private provider error'));
   }
 });
+
+test('service inquiries preserve the selected need and reject unknown service values', async () => {
+  const sent = [];
+  const handler = createContactHandler({ env, send: async (url, options) => {
+    sent.push(JSON.parse(options.body));
+    return Response.json({ id: 'service-inquiry' });
+  } });
+  for (const [service, label] of [['strategie', 'Stratégie'], ['accompagnement', 'Accompagnement complet'], ['', 'À définir ensemble']]) {
+    assert.equal((await handler(request({ ...details, service }))).status, 200);
+    assert.ok(sent.at(-1).text.includes(`Besoin : ${label}\n`));
+  }
+  for (const service of ['unknown', 'strategie\nBcc: other', {}, null]) {
+    assert.equal((await handler(request({ ...details, service }))).status, 400);
+  }
+  assert.equal(sent.length, 3);
+});

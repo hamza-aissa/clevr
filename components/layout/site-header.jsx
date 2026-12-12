@@ -39,6 +39,17 @@ export default function SiteHeader() {
         <Link aria-label="Clevr, accueil" className="wordmark tracking-[-.09em] [.page-footer_&]:text-foreground mobile:[.page-footer_&]:col-[1/-1]" href="/">
           CLEVR.
         </Link>
+        <button
+          ref={menuButton}
+          aria-controls="site-nav"
+          aria-expanded={isOpen}
+          className="menu-toggle hidden mobile:flex mobile:[justify-self:end] mobile:items-center mobile:rounded-[999px] mobile:[background:var(--surface)] mobile:text-black mobile:text-[11px] mobile:py-[12px] mobile:px-[15px] mobile:gap-[10px] mobile:[border:0] mobile:[&_i]:w-[6px] mobile:[&_i]:h-[6px] mobile:[&_i]:rounded-[50%] mobile:[&_i]:[background:var(--green)]"
+          onClick={() => setIsOpen(open => !open)}
+          type="button"
+        >
+          <span>{isOpen ? 'Fermer' : 'Menu'}</span>
+          <i />
+        </button>
         <nav aria-label="Navigation principale" id="site-nav">
           {links.map(({ href, label }) => (
             <Link
@@ -54,17 +65,7 @@ export default function SiteHeader() {
         <Link className="nav-cta [justify-self:end] rounded-[999px] [background:var(--black)] text-ink text-[12px] font-semibold py-[14px] px-[19px] mobile:hidden [&:hover]:[background:var(--green)]" href="/contact">
           Parlons-nous
         </Link>
-        <button
-          ref={menuButton}
-          aria-controls="site-nav"
-          aria-expanded={isOpen}
-          className="menu-toggle hidden mobile:flex mobile:[justify-self:end] mobile:items-center mobile:rounded-[999px] mobile:[background:var(--surface)] mobile:text-black mobile:text-[11px] mobile:py-[12px] mobile:px-[15px] mobile:gap-[10px] mobile:[border:0] mobile:[&_i]:w-[6px] mobile:[&_i]:h-[6px] mobile:[&_i]:rounded-[50%] mobile:[&_i]:[background:var(--green)]"
-          onClick={() => setIsOpen(open => !open)}
-          type="button"
-        >
-          <span>{isOpen ? 'Fermer' : 'Menu'}</span>
-          <i />
-        </button>
+
       </div>
     </header>
   );

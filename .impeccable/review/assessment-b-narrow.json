@@ -1,0 +1,59 @@
+[
+  {
+    "antipattern": "italic-serif-display",
+    "name": "Italic serif display headline",
+    "description": "Oversized italic serif (Fraunces, Recoleta, Playfair, Newsreader-italic) as the primary hero headline reads as taste in isolation but has become the universal AI-startup landing page hero. Set roman, or move to a non-serif display face. Editorial / magazine register may legitimately want this — judge by context.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:3000",
+    "line": 0,
+    "snippet": "italic serif h2 (apple garamond black italic) at 48px \"À tes côtés.À chaque étape.\"",
+    "selector": "#services-title"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://127.0.0.1:3000",
+    "line": 0,
+    "snippet": "\"création.\" alone on the last of 7 lines (24% of the measure)",
+    "advisory": true,
+    "selector": "#etape-7 > div.home-service-inner.home-wrap > div.home-service-copy > p"
+  },
+  {
+    "antipattern": "straggler",
+    "name": "Straggler",
+    "description": "The last line of this paragraph holds one word, which leaves a hole under the block. Set text-wrap: pretty on body copy (Chrome, Safari) to pull a word down beside it. Where a browser ignores it, edit the last sentence or bind the last two words with a no-break space. Keep it if the break is intended.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "http://127.0.0.1:3000",
+    "line": 0,
+    "snippet": "\"livrés.\" alone on the last of 3 lines (15% of the measure)",
+    "advisory": true,
+    "selector": "div.home-section-heading > p"
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:3000",
+    "line": 0,
+    "snippet": "Primary font: inter (97% of text)",
+    "selector": "body"
+  },
+  {
+    "antipattern": "marquee",
+    "name": "Auto-scrolling marquee",
+    "description": "Continuously auto-scrolling content demands attention it has not earned and hides half its content at any moment. Reserve motion for content that changes; let readers move at their own pace.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "http://127.0.0.1:3000",
+    "line": 0,
+    "snippet": ".home-logo-track — infinite horizontal loop animation \"client-marquee-scroll\"",
+    "selector": "body"
+  }
+]

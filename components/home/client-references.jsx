@@ -1,18 +1,24 @@
+import LogoMarquee from './logo-marquee.jsx';
 import { clientReferences } from '../../content/home.js';
 import { getProject } from '../../lib/projects.js';
 
 export default function ClientReferences() {
   return (
-    <section className="home-references home-wrap" aria-label="Quelques clients de Clevr">
-      <p>Des projets construits ensemble.</p>
-      <div className="home-logo-list">
-        {clientReferences.map(slug => {
-          const project = getProject(slug);
-          return <a key={slug} href={`/work/${slug}`} aria-label={`Voir le projet ${project.name}`}>
-            <img src={`/content/logos/transparent/${slug}.png`} alt={project.name} width="140" height="56" loading="lazy" decoding="async" />
-          </a>;
-        })}
-      </div>
+    <section className="home-references" aria-label="Quelques clients de Clevr">
+      <LogoMarquee>
+        {[false, true].map(duplicate => (
+          <div className="home-logo-list" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+            {clientReferences.map(slug => {
+              const project = getProject(slug);
+              const name = project?.name || 'Dexon';
+              const logo = <img src={`/content/logos/${slug}.png`} alt={duplicate ? '' : name} width="360" height="156" loading="lazy" decoding="async" />;
+              return duplicate || !project ? <span key={slug}>{logo}</span> : (
+                <a key={slug} href={`/work/${slug}`} aria-label={`Voir le projet ${name}`}>{logo}</a>
+              );
+            })}
+          </div>
+        ))}
+      </LogoMarquee>
     </section>
   );
 }

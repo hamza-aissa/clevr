@@ -1,0 +1,207 @@
+[
+  {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "overflow": false,
+    "proofTop": 96,
+    "logosToWork": 152,
+    "workToServices": 160,
+    "collaborationToAgency": 160,
+    "agencyToContact": 160,
+    "workHeadingToImages": 48,
+    "collaborationHeadingToList": 48,
+    "introductions": [
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      }
+    ],
+    "arrival": {
+      "gap": 33.34375,
+      "artGap": 33.34375
+    },
+    "lastServiceToCollaboration": 160
+  },
+  {
+    "viewport": [
+      1024,
+      900
+    ],
+    "overflow": false,
+    "proofTop": 80,
+    "logosToWork": 144,
+    "workToServices": 144,
+    "collaborationToAgency": 144,
+    "agencyToContact": 144,
+    "workHeadingToImages": 48,
+    "collaborationHeadingToList": 48,
+    "introductions": [
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      },
+      {
+        "columns": 2,
+        "gap": 0
+      }
+    ],
+    "arrival": {
+      "gap": 33.40625,
+      "artGap": 33.40625
+    },
+    "lastServiceToCollaboration": 144
+  },
+  {
+    "viewport": [
+      768,
+      900
+    ],
+    "overflow": false,
+    "proofTop": 64,
+    "logosToWork": 88,
+    "workToServices": 96,
+    "collaborationToAgency": 96,
+    "agencyToContact": 96,
+    "workHeadingToImages": 32,
+    "collaborationHeadingToList": 32,
+    "introductions": [
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      }
+    ],
+    "arrival": {
+      "gap": 28.75,
+      "artGap": 429.71875
+    },
+    "lastServiceToCollaboration": 96
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "overflow": false,
+    "proofTop": 64,
+    "logosToWork": 88,
+    "workToServices": 96,
+    "collaborationToAgency": 96,
+    "agencyToContact": 96,
+    "workHeadingToImages": 32,
+    "collaborationHeadingToList": 32,
+    "introductions": [
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      }
+    ],
+    "arrival": {
+      "gap": 28.53125,
+      "artGap": 438.28125
+    },
+    "lastServiceToCollaboration": 96
+  },
+  {
+    "viewport": [
+      320,
+      667
+    ],
+    "overflow": false,
+    "proofTop": 64,
+    "logosToWork": 88,
+    "workToServices": 96,
+    "collaborationToAgency": 96,
+    "agencyToContact": 96,
+    "workHeadingToImages": 32,
+    "collaborationHeadingToList": 32,
+    "introductions": [
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      },
+      {
+        "columns": 1,
+        "gap": 24
+      }
+    ],
+    "arrival": {
+      "gap": 28.671875,
+      "artGap": 467.421875
+    },
+    "lastServiceToCollaboration": 96
+  }
+]
