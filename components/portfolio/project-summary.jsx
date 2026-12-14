@@ -1,27 +1,27 @@
 import Link from 'next/link';
 import styles from '../../styles/project-detail.module.css';
+import ProjectHero from './project-hero.jsx';
+import CaseOpening from './case-opening.jsx';
 
-const tagLabels = ['Statut', 'Période', 'Intervention'];
-
-export default function ProjectSummary({ project }) {
+export default function ProjectSummary({ project, story }) {
   return (
     <header className={styles.summary}>
       <Link className={styles.back} href="/work">Retour aux projets</Link>
-      <div className={styles.intro}>
+      <CaseOpening>
         <div>
-          <h1>{project.name}</h1>
-          <p className={styles.headline}>{project.headline}</p>
+          <div className={styles.titleGroup} data-case-title>
+            <span className={styles.clientMark} style={{ background: project.brand.background }} aria-hidden="true">
+              {project.brand.logo ? <img src={project.brand.logo.src} alt="" width="64" height="64" decoding="async" /> :
+                <span>{project.brand.placeholder.monogram}</span>}
+            </span>
+            <h1>{project.name}</h1>
+          </div>
+          <p className={styles.headline} data-case-copy>{project.headline}</p>
+          <p className={styles.heroDescription} data-case-copy>{story.intro}</p>
+          <Link className={styles.heroInquiry} href={story.inquiryHref} data-case-copy>Parlons de votre projet</Link>
         </div>
-        <div className={styles.overview}>
-          <p>{project.summary}</p>
-          <Link className="home-button" href="/contact">Parlons de votre projet</Link>
-        </div>
-      </div>
-      <dl className={styles.metadata}>
-        {project.tags.map((tag, index) => (
-          <div key={tag}><dt>{tagLabels[index] ?? 'Le projet'}</dt><dd>{tag}</dd></div>
-        ))}
-      </dl>
+        <ProjectHero project={project} item={story.hero} />
+      </CaseOpening>
     </header>
   );
 }

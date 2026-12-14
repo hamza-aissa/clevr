@@ -39,6 +39,8 @@
   }
   p {
     margin: 0;
+    font-size: var(--copy-size);
+    line-height: var(--copy-leading);
   }
   blockquote {
     margin: 0;
@@ -328,8 +330,8 @@ nav a[aria-current=page] {
 .studio-teaser>div p {
   max-width: 460px;
   margin-bottom: 42px;
-  font-size: 18px;
-  line-height: 1.65;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 .contact {
   min-height: 100svh;
@@ -406,8 +408,8 @@ nav a[aria-current=page] {
 }
 .team-intro p {
   max-width: 470px;
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 .team-card {
   display: grid;
@@ -487,8 +489,8 @@ nav a[aria-current=page] {
   max-width: 480px;
   margin: 30px 0;
   color: var(--muted);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 .case-media {
   overflow: hidden;
@@ -577,7 +579,7 @@ nav a[aria-current=page] {
     font-size: 13.8vw;
   }
   .studio-teaser>div p {
-    font-size: 15px;
+    font-size: var(--copy-size);
   }
   .contact {
     min-height: 92svh;
@@ -655,8 +657,8 @@ nav a[aria-current=page] {
   display: none;
 }
 .work-project p {
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 .section-eyebrow {
   font-size: 11px;
@@ -844,8 +846,8 @@ nav a[aria-current=page] {
   z-index: -1;
 }
 .trust-summary p {
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 .trust-summary strong {
   display: block;
@@ -1036,7 +1038,7 @@ nav a[aria-current=page] {
 }
 .trust-panel .trust-summary p>span {
   color: var(--muted);
-  font-size: 17px;
+  font-size: var(--copy-size);
   margin-top: 8px;
 }
 .trust-panel .trust-mark>span {
@@ -1157,7 +1159,7 @@ nav a[aria-current=page] {
     font-size: 36px;
   }
   .crew-intro {
-    font-size: 18px;
+    font-size: var(--copy-size);
   }
   .crew-portrait-placeholder>span {
     font-size: 64px;
@@ -1284,7 +1286,7 @@ img.real-logo {
   line-height: 1.02;
 }
 .crew-intro {
-  font-size: 15px;
+  font-size: var(--copy-size);
 }
 .clevr-team .crew-grid {
   grid-template-columns: repeat(3,minmax(0,1fr));

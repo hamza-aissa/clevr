@@ -70,7 +70,7 @@ export default function BlogComments({ postSlug }) {
 
   return (
     <section aria-labelledby="comments-title" className="blog-comments max-w-[720px] mt-[100px] mb-[50px] pt-[45px] mx-[auto] [border-top:1px_solid_var(--line-dark)] mobile:mt-[70px]">
-      <div className="blog-comments-heading [&_h2]:text-[clamp(30px,4vw,48px)] [&_h2]:tracking-[-.05em] [&_h2]:my-[14px] [&_h2]:mx-[0] [&_h2_span]:text-muted [&_h2_span]:text-[.65em] [&>p]:max-w-[600px] [&>p]:mb-[28px] [&>p]:text-muted [&>p]:text-[13px] [&>p]:leading-[1.7]">
+      <div className="blog-comments-heading [&_h2]:text-[clamp(30px,4vw,48px)] [&_h2]:tracking-[-.05em] [&_h2]:my-[14px] [&_h2]:mx-[0] [&_h2_span]:text-muted [&_h2_span]:text-[.65em] [&>p]:max-w-[600px] [&>p]:mb-[28px] [&>p]:text-muted [&>p]:text-[length:var(--copy-size)] [&>p]:leading-[1.7]">
         <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">La conversation</span>
         <h2 id="comments-title">Commentaires <span>({comments.length})</span></h2>
         <p>

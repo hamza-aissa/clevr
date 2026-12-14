@@ -34,45 +34,50 @@ export default {
       "items": [
         {
           "type": "image",
-          "src": "/content/portfolio/nexus/img-0342.webp",
-          "caption": "Nexus — interface de saisie et choix des services",
-          "alt": "Nexus — interface de saisie et choix des services",
-          "loading": "lazy",
-          "decoding": "async"
-        },
-        {
-          "type": "image",
-          "src": "/content/portfolio/nexus/img-0343.webp",
-          "caption": "Nexus — interface de saisie et choix des services",
-          "alt": "Nexus — interface de saisie et choix des services",
-          "loading": "lazy",
-          "decoding": "async"
-        },
-        {
-          "type": "image",
           "src": "/content/portfolio/nexus/img-0344.webp",
-          "caption": "Nexus — interface de saisie et choix des services",
-          "alt": "Nexus — interface de saisie et choix des services",
+          "caption": "Choisir les services du salon",
+          "alt": "Nexus : sélection des services Haircut, Beard, Prothèse et Brushing dans une fenêtre dédiée.",
           "loading": "lazy",
           "decoding": "async"
         },
         {
           "type": "image",
           "src": "/content/portfolio/nexus/img-0345.webp",
-          "caption": "Nexus — interface de saisie et choix des services",
-          "alt": "Nexus — interface de saisie et choix des services",
-          "loading": "lazy",
-          "decoding": "async"
-        },
-        {
-          "type": "image",
-          "src": "/content/portfolio/nexus/img-0346.webp",
-          "caption": "Nexus — interface de saisie et choix des services",
-          "alt": "Nexus — interface de saisie et choix des services",
+          "caption": "Enregistrer une dépense",
+          "alt": "Nexus : formulaire de dépense avec montant, catégorie et date.",
           "loading": "lazy",
           "decoding": "async"
         }
-      ]
+      ],
+      "more": {
+        "label": "Voir les 3 autres écrans",
+        "items": [
+          {
+            "type": "image",
+            "src": "/content/portfolio/nexus/img-0342.webp",
+            "caption": "Saisir le montant d’un revenu",
+            "alt": "Nexus : saisie d’un montant en dinars avec le clavier numérique.",
+            "loading": "lazy",
+            "decoding": "async"
+          },
+          {
+            "type": "image",
+            "src": "/content/portfolio/nexus/img-0343.webp",
+            "caption": "Renseigner un revenu et sa date",
+            "alt": "Nexus : formulaire de revenu avec service requis, paiement et date.",
+            "loading": "lazy",
+            "decoding": "async"
+          },
+          {
+            "type": "image",
+            "src": "/content/portfolio/nexus/img-0346.webp",
+            "caption": "Associer un crédit à un client",
+            "alt": "Nexus : onglet Kridi avec service, client et date.",
+            "loading": "lazy",
+            "decoding": "async"
+          }
+        ]
+      }
     },
     {
       "type": "result",

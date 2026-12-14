@@ -17,7 +17,7 @@ export default function PageTransition() {
     const navShell = document.querySelector('.nav-shell');
     const hero = document.querySelector('.hero');
     const heroVideo = document.querySelector('#hero-video');
-    const reveals = [...document.querySelectorAll('.reveal-section')];
+    const reveals = [...document.querySelectorAll('.reveal-section, [data-scroll-reveal]')];
     const serviceCards = [...document.querySelectorAll('.service-card')];
     const workItems = [...document.querySelectorAll('[data-work-item]')];
     const workMedia = [...document.querySelectorAll('[data-work-media]')];

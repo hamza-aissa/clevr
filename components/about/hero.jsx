@@ -30,7 +30,7 @@ export default function AboutHero() {
       </h1>
       {/* Mount-only entrance: the introduction follows the headline, then rests. */}
       <motion.p
-        className="about-hero-intro max-w-[24rem] pb-[.35em] text-[18px] leading-[1.65] text-muted mobile:text-[15px]"
+        className="about-hero-intro max-w-[24rem] pb-[.35em] text-[length:var(--copy-size)] leading-[1.75] text-muted"
         initial={{ opacity: 0, transform: 'translateY(18px)' }}
         animate={{ opacity: 1, transform: 'translateY(0)' }}
         transition={shouldReduceMotion

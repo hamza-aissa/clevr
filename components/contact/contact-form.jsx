@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getServiceOption, serviceOptions } from '../../content/services.js';
 
-export default function ContactForm({ deliveryEnabled = false }) {
+export default function ContactForm({ deliveryEnabled = false, projectContext = null }) {
   const searchParams = useSearchParams();
   const requestedService = getServiceOption(searchParams.get('service'))?.id || '';
   const [selectedService, setSelectedService] = useState(requestedService);
@@ -12,12 +12,19 @@ export default function ContactForm({ deliveryEnabled = false }) {
   const [status, setStatus] = useState('idle');
   const [notice, setNotice] = useState('');
   const [draft, setDraft] = useState('');
+  const contextualIntro = projectContext ? `Je vous contacte après avoir découvert le projet ${projectContext.name}.\n\nMon projet : ` : '';
 
   async function submit(event) {
     event.preventDefault();
     if (status === 'sending') return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
+    if (projectContext && values.message.trim() === contextualIntro.trim()) {
+      const field = form.elements.namedItem('message');
+      field.setCustomValidity('Ajoutez quelques mots sur votre projet.');
+      field.reportValidity();
+      return;
+    }
     if (!deliveryEnabled) {
       const serviceTitle = getServiceOption(values.service)?.title || 'À définir ensemble';
       const body = `Nom : ${values.name}\nEmail : ${values.email}\nBesoin : ${serviceTitle}\nSite : ${values.businessWebsite || 'Non renseigné'}\n\n${values.message}`;
@@ -55,7 +62,9 @@ export default function ContactForm({ deliveryEnabled = false }) {
           {serviceOptions.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
         </select>
       </label>
-      <label><span>Votre projet</span><textarea maxLength={5000} name="message" required rows={5} placeholder="Votre activité, ce que vous souhaitez créer, vos premières idées…" /></label>
+      <label><span>Votre projet</span><textarea key={projectContext?.slug ?? 'general'} maxLength={5000} name="message" required rows={5}
+        defaultValue={contextualIntro} onInput={event => event.currentTarget.setCustomValidity('')}
+        placeholder="Votre activité, ce que vous souhaitez créer, vos premières idées…" /></label>
       <div className="inquiry-honeypot" aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
       <button className="home-button inquiry-submit" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Envoi en cours…' : deliveryEnabled ? 'Envoyer mon message' : 'Préparer mon email'}

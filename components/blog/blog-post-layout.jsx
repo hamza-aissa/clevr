@@ -78,7 +78,7 @@ export default function BlogPostLayout({ posts }) {
             <Link aria-label={`Lire : ${post.title}`} className="blog-card-image block aspect-[1.5] rounded-[14px] [background:#dfe3dd] overflow-hidden mobile:aspect-[1.3] [&_img]:w-full [&_img]:h-full [&_img]:object-cover [.blog-results--list_&]:aspect-[1.5] narrow:[.blog-results--list_&]:aspect-[1.6] [.blog-results--concise_&]:hidden" href={`/blog/${post.slug}`}>
               <img alt={post.imageAlt} loading="lazy" src={post.image} />
             </Link>
-            <div className="blog-card-content grid [justify-items:start] gap-[17px] [&>p]:max-w-[520px] [&>p]:text-muted [&>p]:text-[14px] [&>p]:leading-[1.7] [.blog-results--list_&>p]:max-w-none [.blog-results--concise_&]:contents [.blog-results--concise_&>p]:max-w-none [.blog-results--concise_&>p]:text-[12px] mobile:[.blog-results--concise_&>p]:col-[2] narrow:[.blog-results--concise_&>p]:col-[auto]">
+            <div className="blog-card-content grid [justify-items:start] gap-[17px] [&>p]:max-w-[520px] [&>p]:text-muted [&>p]:text-[length:var(--copy-size)] [&>p]:leading-[1.7] [.blog-results--list_&>p]:max-w-none [.blog-results--concise_&]:contents [.blog-results--concise_&>p]:max-w-none [.blog-results--concise_&>p]:text-[length:var(--copy-size)] mobile:[.blog-results--concise_&>p]:col-[2] narrow:[.blog-results--concise_&>p]:col-[auto]">
               <span className="blog-category text-green text-[10px] font-bold tracking-[.12em] uppercase">{post.category}</span>
               <h2>
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>

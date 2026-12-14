@@ -18,7 +18,7 @@
 .top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 64px; }
 .brand { display: flex; flex-direction: column; align-items: start; gap: 24px; }
 .logo { display: block; width: 132px; color: var(--sage); }
-.brand > p { max-width: 35ch; font-size: 16px; line-height: 1.65; color: var(--muted-dark); text-wrap: pretty; }
+.brand > p { max-width: 35ch; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted-dark); text-wrap: pretty; }
 .social { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--sage); }
 .columns { display: grid; grid-template-columns: .8fr 1fr 1.35fr; gap: 32px; }
 .columns h2 { margin-block-end: 16px; font-size: 16px; font-weight: 500; line-height: 1.5; }
@@ -27,7 +27,7 @@
 .columns a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; font-size: 15px; line-height: 1.6; color: var(--muted-dark); }
 .columns .serviceContact { margin-block-start: 8px; color: var(--sage); }
 .contact a { overflow-wrap: anywhere; }
-.contact > p { margin-block-start: 16px; font-size: 15px; line-height: 1.6; color: var(--muted-dark); }
+.contact > p { margin-block-start: 16px; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted-dark); }
 .footer a:hover { color: var(--sage); text-decoration: underline; text-underline-offset: 5px; }
 .footer a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; border-radius: 4px; }
 .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-block-start: 48px; padding-block-start: 24px; border-block-start: 1px solid #ffffff2e; }

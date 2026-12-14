@@ -15,15 +15,15 @@
 .scope, .project, .contactInner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 5vw, 72px); align-items: start; }
 .scope { padding-block-end: var(--service-space); }
 .page h2 { font-size: clamp(32px, 3.6vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
-.description { max-width: 48ch; margin-block: 24px; font-size: 17px; line-height: 1.7; color: var(--muted); text-wrap: pretty; }
+.description { max-width: 48ch; margin-block: 24px; font-size: var(--copy-size); line-height: 1.7; color: var(--muted); text-wrap: pretty; }
 .deliverables { padding: 32px; background: var(--surface-subtle); border-radius: 14px; }
 .deliverables h3 { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
 .deliverables ul { list-style: none; margin-block: 24px; padding: 0; }
 .deliverables li { display: flex; gap: 12px; align-items: start; padding-block: 16px; border-block-start: 1px solid var(--line-dark); font-size: 16px; line-height: 1.6; }
 .deliverables li svg { flex-shrink: 0; margin-block-start: 3px; color: var(--green); }
-.deliverables > p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+.deliverables > p { font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted); }
 .project { padding-block: 48px; border-block: 1px solid var(--line-dark); }
-.project p { margin-block-start: 24px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.project p { margin-block-start: 24px; color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); }
 .projectLink { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 200px; padding: 32px; border-radius: 14px; background: var(--surface-accent); transition: background .2s; }
 .projectLink:hover { background: #d7e7db; }
 .projectLink > span:first-child { font-size: 32px; font-weight: 500; letter-spacing: -.035em; }
@@ -36,10 +36,10 @@
 .relatedCard { padding: 32px; border: 1px solid var(--line-dark); border-radius: 14px; transition: background .2s; }
 .relatedCard:hover { background: var(--surface-subtle); }
 .relatedCard h3 { font-size: 26px; line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
-.relatedCard p { margin-block: 12px 24px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.relatedCard p { margin-block: 12px 24px; color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); }
 .relatedCard > span { color: var(--green); font-size: 15px; }
 .contact { padding-block: var(--service-space); background: var(--surface-accent); }
-.contact p { margin-block-end: 24px; max-width: 40ch; font-size: 17px; line-height: 1.65; color: var(--muted); }
+.contact p { margin-block-end: 24px; max-width: 40ch; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted); }
 @keyframes service-enter { from { opacity: .3; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 900px) {
@@ -56,7 +56,7 @@
   .deliverables, .projectLink, .relatedCard { padding: 24px; }
   .heroVisual { height: 320px; }
   .intro h1 { font-size: clamp(36px, 10vw, 48px); }
-  .description, .contact p { font-size: 16px; }
+  .description, .contact p { font-size: var(--copy-size); }
 }
 @media (prefers-reduced-motion: reduce) {
   .deliverables { opacity: 1 !important; transform: none !important; }

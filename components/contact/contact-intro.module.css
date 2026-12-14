@@ -1,0 +1,22 @@
+.intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 32px 64px; width: min(1136px,calc(100% - 64px)); margin-inline: auto; padding-block: 144px 80px; }
+.copy h1 { font-family: var(--sans); font-size: clamp(40px,4.8vw,64px); font-weight: 500; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+.copy > p { max-width: 40ch; margin-block-start: 24px; color: var(--muted); font-size: var(--copy-size); line-height: 1.7; text-wrap: pretty; }
+.formPanel { grid-column: 2; grid-row: 1 / span 2; padding: 32px; border: 1px solid var(--line-dark); border-radius: 16px; }
+.formPanel h2 { margin-block-end: 24px; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -.03em; }
+.context { margin-block-end: 24px; color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); }
+.context a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.methods { display: flex; flex-direction: column; align-items: start; gap: 4px; grid-column: 1; padding-block-start: 24px; border-block-start: 1px solid var(--line-dark); }
+.methods a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.6; color: var(--green); overflow-wrap: anywhere; }
+.methods a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0,1fr); gap: 32px; padding-block: 128px 48px; }
+  .formPanel, .methods { grid-column: auto; grid-row: auto; }
+  .copy > p { max-width: 60ch; }
+}
+@media (max-width: 600px) {
+  .intro { width: calc(100% - 48px); }
+  .copy h1 { font-size: 40px; }
+  .copy > p { font-size: var(--copy-size); }
+  .formPanel { padding: 24px; }
+  .formPanel h2 { font-size: 25px; }
+}
