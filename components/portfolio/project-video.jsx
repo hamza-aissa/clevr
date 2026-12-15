@@ -1,8 +1,8 @@
 'use client';
 
-export default function ProjectVideo({ item, className }) {
+export default function ProjectVideo({ item, className, controls = true }) {
   return (
-    <video className={className} aria-label={item.label ?? item.caption} controls controlsList="nodownload"
+    <video className={className} aria-label={item.label ?? item.caption} controls={controls} controlsList="nodownload"
       playsInline poster={item.poster} preload="none"
       style={item.aspectRatio ? { aspectRatio: item.aspectRatio } : undefined}
       onPlay={event => {

@@ -8,8 +8,6 @@ export default function ProjectTakeaway({ takeaway }) {
         <h2 id="project-takeaway-title">{takeaway.title}</h2>
         <div>
           <p>{takeaway.delivered}</p>
-          <p className={styles.takeawayStatus}>{takeaway.status}</p>
-          {takeaway.note && <p className={styles.scopeNote}>{takeaway.note}</p>}
         </div>
       </section>
     </CaseMotion>

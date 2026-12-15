@@ -23,7 +23,7 @@ export default {
   "paragraphs": [
     "Apex est un centre de préparation aux entretiens et aux carrières Cabin Crew. Le travail retrouvé porte sur le diagnostic de l’activité et la définition d’une stratégie de communication : préciser le positionnement du centre et présenter un accompagnement autour de la confiance, de la posture et des attentes des recruteurs.",
     "La stratégie proposait un univers visuel premium, une place pour les prises de parole de l’équipe et des contenus éducatifs. Des concepts ont été définis pour organiser les sujets à traiter.",
-    "La vidéo présentée ici complète ce travail de conception. Elle est conservée comme réalisation vidéo, sans attribuer à cette référence une campagne complète ou des résultats chiffrés."
+    "La vidéo présentée ici complète ce travail de conception et donne une forme visuelle aux orientations préparées."
   ],
   "sections": [
     {

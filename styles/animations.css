@@ -9,9 +9,8 @@
  * JavaScript owns progress values, loading states, and video playback.
  *
  * Scroll variables (all progress values are clamped to 0..1):
- *   --scroll-progress: page-wide progress on <html>.
  *   --hero-progress: progress through the sticky hero scene.
- *   --reveal: section entrance progress.
+ *   --edge-filter, --edge-opacity: text treatment at the viewport edges.
  *   --panel-progress: entrance progress for each sticky service panel.
  *   --line-opacity, --line-blur, --line-shift: quote-line presentation.
  *   --final-scale, --author-opacity: final quote and attribution presentation.
@@ -348,23 +347,15 @@ body.is-ready .motion-toggle {
   opacity: 1;
 }
 /* ── Section reveals ── */
-/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-.reveal-section h2 {
-  opacity: calc(.08 + var(--reveal,0)*.92);
-  filter: blur(calc((1 - var(--reveal,0))*12px));
-  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
+.reveal-section [data-reveal-item], [data-scroll-reveal] [data-reveal-item] {
+  opacity: var(--edge-opacity, 1);
+  filter: var(--edge-filter, none);
+  translate: var(--edge-translate, none);
 }
-/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-.reveal-section>p {
-  opacity: calc(.08 + var(--reveal,0)*.92);
-  filter: blur(calc((1 - var(--reveal,0))*12px));
-  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
-}
-/* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-.reveal-section>div {
-  opacity: calc(.08 + var(--reveal,0)*.92);
-  filter: blur(calc((1 - var(--reveal,0))*12px));
-  transform: translateY(calc((1 - var(--reveal,0))*55px)) scale(calc(.97 + var(--reveal,0)*.03));
+[data-reveal-item]:focus-within, body.motion-paused [data-reveal-item] {
+  opacity: 1;
+  filter: none;
+  translate: none;
 }
 /* ── Partner ticker ── */
 /* Retain the ticker loop, direction, and any later duration overrides. */
@@ -587,20 +578,10 @@ body.is-ready .motion-toggle {
     filter: none !important;
   }
   /* ── Section reveals ── */
-  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-  .reveal-section h2 {
-    transform: none !important;
+  [data-reveal-item] {
+    opacity: 1 !important;
     filter: none !important;
-  }
-  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-  .reveal-section>p {
-    transform: none !important;
-    filter: none !important;
-  }
-  /* --reveal (0..1) controls section opacity, blur, vertical offset, and scale. */
-  .reveal-section>div {
-    transform: none !important;
-    filter: none !important;
+    translate: none !important;
   }
   /* ── Quote reveals ── */
   /* JavaScript supplies --line-opacity (0.13..1), --line-blur (px), and --line-shift (px) for each quote line. */
@@ -824,11 +805,6 @@ img.real-logo {
 .work-row:hover .brand-panel img.partner-logo {
   filter: none;
   transform: scale(1.025);
-}
-/* ── Page scroll indicator ── */
-/* --scroll-progress (0..1), written on <html>, scales the bottom progress indicator from the left. */
-.scroll-signal i {
-  transform: scaleX(var(--scroll-progress,0));
 }
 /* ── Hero entrance and scroll scene ── */
 /* --hero-progress (0..1) fades in the lower hero gradient. */

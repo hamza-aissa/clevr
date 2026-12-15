@@ -89,7 +89,6 @@ export default function MediaDialog({ item, children, triggerClass, label }) {
         {item.type === 'video' ? (
           <ProjectVideo className={styles.dialogVideo} item={item} />
         ) : <img className={styles.dialogImage} src={item.src} alt={item.alt ?? title} width={item.width} height={item.height} decoding="async" />}
-        {item.type !== 'video' && item.download && <a className={styles.dialogDownload} download href={item.download.href}>{item.download.label}</a>}
         </>}
       </dialog>
     </>

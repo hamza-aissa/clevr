@@ -17,7 +17,6 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <div aria-hidden="true" className="scroll-signal fixed z-[90] top-[auto] right-0 bottom-0 left-0 h-[2px] [background:#a8b5a055] pointer-events-none [&_i]:block [&_i]:w-full [&_i]:h-full [&_i]:[background:var(--surface-accent)] [&_i]:[transform-origin:left_center]"><i /></div>
       <SiteHeader />
       <main id="main-content" className="page-frame inner-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground" data-page="about">
         <AboutHero />

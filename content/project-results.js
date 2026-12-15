@@ -49,6 +49,7 @@ const profileByProject = {
 
 export const projectResults = Object.fromEntries(
   Object.entries(profileByProject).map(([slug, profile]) => [slug, {
+    profile,
     isPlaceholder: true,
     period: null,
     source: null,

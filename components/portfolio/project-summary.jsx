@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import styles from '../../styles/project-detail.module.css';
-import ProjectHero from './project-hero.jsx';
 import CaseOpening from './case-opening.jsx';
+import ProjectResults from './project-results.jsx';
+import ProjectHero from './project-hero.jsx';
 
 export default function ProjectSummary({ project, story }) {
   return (
@@ -20,8 +21,11 @@ export default function ProjectSummary({ project, story }) {
           <p className={styles.heroDescription} data-case-copy>{story.intro}</p>
           <Link className={styles.heroInquiry} href={story.inquiryHref} data-case-copy>Parlons de votre projet</Link>
         </div>
-        <ProjectHero project={project} item={story.hero} />
+        <ProjectHero project={project} item={project.slug === 'landalucci' && story.hero
+          ? { ...story.hero, poster: story.visual.frames[0] ?? story.hero.poster }
+          : story.hero} />
       </CaseOpening>
+      <ProjectResults project={project} results={story.results} />
     </header>
   );
 }

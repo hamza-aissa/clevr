@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { getViewportClarity } from '../../lib/viewport-clarity.js';
 
 const clamp = value => Math.max(0, Math.min(1, value));
 
@@ -13,11 +14,16 @@ export default function PageTransition() {
     // the corresponding transforms, transitions, filters, and keyframes.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const body = document.body;
-    const root = document.documentElement;
     const navShell = document.querySelector('.nav-shell');
     const hero = document.querySelector('.hero');
     const heroVideo = document.querySelector('#hero-video');
     const reveals = [...document.querySelectorAll('.reveal-section, [data-scroll-reveal]')];
+    const revealItems = [...new Set(reveals.flatMap(section => [...section.querySelectorAll('h2, h3, p, dt, dd, figcaption')]))];
+    const clarityValues = new Float64Array(revealItems.length);
+    const shiftValues = new Float64Array(revealItems.length);
+    const previousShift = new Float64Array(revealItems.length);
+    const previousClarity = new Float64Array(revealItems.length).fill(-1);
+    for (const item of revealItems) item.setAttribute('data-reveal-item', '');
     const serviceCards = [...document.querySelectorAll('.service-card')];
     const workItems = [...document.querySelectorAll('[data-work-item]')];
     const workMedia = [...document.querySelectorAll('[data-work-media]')];
@@ -67,9 +73,6 @@ export default function PageTransition() {
       const staticMotion = paused || reducedMotion.matches;
 
       navShell?.classList.toggle('is-scrolled', window.scrollY > 70);
-      // Page-wide 0..1 value used by the bottom scroll indicator.
-      const scrollRange = Math.max(1, root.scrollHeight - height);
-      root.style.setProperty('--scroll-progress', clamp(window.scrollY / scrollRange));
 
       if (hero) {
         // Normalize progress over the sticky hero's scrollable distance.
@@ -78,13 +81,25 @@ export default function PageTransition() {
         hero.style.setProperty('--hero-progress', progress);
       }
 
-      reveals.forEach(section => {
-        // Reveal sections as they enter the viewport; paused motion resolves
-        // them immediately to their fully visible state.
-        const rect = section.getBoundingClientRect();
-        const reveal = staticMotion ? 1 : clamp((height * 0.85 - rect.top) / (height * 0.62));
-        section.style.setProperty('--reveal', reveal);
-      });
+      for (let index = 0; index < revealItems.length; index++) {
+        const rect = revealItems[index].getBoundingClientRect();
+        const top = rect.top - previousShift[index];
+        const bottom = rect.bottom - previousShift[index];
+        const clarity = staticMotion ? 1 : Math.round(getViewportClarity(top, bottom, height) * 1000) / 1000;
+        clarityValues[index] = clarity;
+        shiftValues[index] = (1 - clarity) * 28 * (top + bottom < height ? -1 : 1);
+      }
+      for (let index = 0; index < revealItems.length; index++) {
+        const clarity = clarityValues[index];
+        const shift = shiftValues[index];
+        if (previousClarity[index] === clarity && previousShift[index] === shift) continue;
+        previousClarity[index] = clarity;
+        previousShift[index] = shift;
+        const item = revealItems[index];
+        item.style.setProperty('--edge-filter', clarity === 1 ? 'none' : `blur(${(1 - clarity) * 12}px)`);
+        item.style.setProperty('--edge-opacity', String(.4 + clarity * .6));
+        item.style.setProperty('--edge-translate', shift === 0 ? 'none' : `0 ${shift}px`);
+      }
 
       serviceCards.forEach(card => {
         // Each panel receives its own 0..1 artwork aperture/scale progress.
@@ -169,6 +184,7 @@ export default function PageTransition() {
     document.addEventListener('focusin', onWorkItem);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('clevr:reveal', schedule);
     document.addEventListener('visibilitychange', schedule);
     reducedMotion.addEventListener('change', onMotionChange);
 
@@ -182,11 +198,18 @@ export default function PageTransition() {
       window.clearTimeout(loaderTimeout);
       body.classList.remove('is-loading');
       if (frame) cancelAnimationFrame(frame);
+      for (const item of revealItems) {
+        item.removeAttribute('data-reveal-item');
+        item.style.removeProperty('--edge-filter');
+        item.style.removeProperty('--edge-opacity');
+        item.style.removeProperty('--edge-translate');
+      }
       document.removeEventListener('click', onClick);
       document.removeEventListener('pointerover', onWorkItem);
       document.removeEventListener('focusin', onWorkItem);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('clevr:reveal', schedule);
       document.removeEventListener('visibilitychange', schedule);
       reducedMotion.removeEventListener('change', onMotionChange);
     };

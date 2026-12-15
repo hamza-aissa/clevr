@@ -1,4 +1,6 @@
 export const projectMediaDimensions = {
+  "/content/portfolio/landalucci/case-study/qamraya-scene.jpg": { "width": 960, "height": 1707 },
+  "/content/portfolio/landalucci/case-study/qamraya-moment.jpg": { "width": 720, "height": 1280 },
   "/content/portfolio/apex/final-apex-expo-poster.jpg": {
     "width": 720,
     "height": 1280
