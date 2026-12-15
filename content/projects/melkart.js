@@ -14,13 +14,10 @@ export default {
   ],
   "summary": "Clevr et Melkart Junior Entreprise, association étudiante à ENICarthage, ont signé un partenariat consacré au marketing et à la communication. L’engagement prévoit deux formations destinées aux membres de l’association, dans une logique de transmission pratique.",
   "brand": {
-    "background": "#f1ecdd",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/melkart.svg",
-      "alt": "Nom du projet Melkart Junior Entreprise"
-    },
-    "mark": {
-      "src": "/content/logos/melkart-mark.svg"
+      "src": "/content/logos/melkart-clair.svg",
+      "alt": "Logo de Melkart Junior Entreprise"
     }
   },
   "paragraphs": [
@@ -45,13 +42,10 @@ export default {
     "description": "Une transmission pratique du marketing.",
     "status": "Accord signé · Formations en préparation",
     "brand": {
-      "background": "#f1ecdd",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/melkart.svg",
-        "alt": "Nom du projet Melkart Junior Entreprise"
-      },
-      "mark": {
-        "src": "/content/logos/melkart-mark.svg"
+        "src": "/content/logos/melkart-clair.svg",
+        "alt": "Logo de Melkart Junior Entreprise"
       }
     },
     "cover": "/content/covers/melkart.svg"

@@ -14,13 +14,10 @@ export default {
   ],
   "summary": "L’accompagnement de Marwen Riahi part d’une matière déjà existante : ses interventions et prises de parole. Clevr travaille leur adaptation aux réseaux sociaux à travers la sélection des extraits, le montage de clips courts et l’organisation éditoriale des publications.",
   "brand": {
-    "background": "#174c38",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
       "src": "/content/logos/marwen-riahi-clair.svg",
-      "alt": "Nom du projet Marwen Riahi"
-    },
-    "mark": {
-      "src": "/content/logos/marwen-riahi-mark-clair.svg"
+      "alt": "Logo de Marwen Riahi"
     }
   },
   "paragraphs": [
@@ -87,13 +84,10 @@ export default {
     "description": "Donner une seconde vie aux prises de parole.",
     "status": "Contenus publiés",
     "brand": {
-      "background": "#174c38",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
         "src": "/content/logos/marwen-riahi-clair.svg",
-        "alt": "Nom du projet Marwen Riahi"
-      },
-      "mark": {
-        "src": "/content/logos/marwen-riahi-mark-clair.svg"
+        "alt": "Logo de Marwen Riahi"
       }
     },
     "cover": "/content/covers/marwen-riahi.svg"

@@ -27,7 +27,6 @@ const profileByProject = {
   apex: 'acquisition',
   archigora: 'acquisition',
   archinest: 'acquisition',
-  'clevr-nexus-prototype': 'operations',
   darkafe: 'content',
   electroshop: 'acquisition',
   'first-step-immobiliere': 'acquisition',
@@ -37,13 +36,11 @@ const profileByProject = {
   laffa: 'content',
   landalucci: 'content',
   'le-cercle-ibiza': 'acquisition',
-  'le-scandinave-contenu': 'content',
-  'le-scandinave-systeme-v1': 'operations',
+  'le-scandinave': 'operations',
   'marwen-riahi': 'content',
   melkart: 'training',
   porto: 'content',
   'remember-me': 'content',
-  scandinave: 'content',
   'sg-creations': 'content',
 };
 

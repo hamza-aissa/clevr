@@ -32,8 +32,8 @@ test('visual treatments distinguish strategy, application screens and completed 
   assert.ok(getProjectVisual(getProject('electroshop')).slides.every(slide => !slide.media));
   assert.equal(getProjectVisual(getProject('archigora')).kind, 'audience');
   assert.deepEqual(getProjectVisual(getProject('archinest')), getProjectVisual(getProject('archigora')));
-  assert.equal(getProjectVisual(getProject('clevr-nexus-prototype')).kind, 'screens');
-  assert.ok(getProjectVisual(getProject('clevr-nexus-prototype')).slides.every(slide => slide.media.type === 'image'));
+  assert.equal(getProjectVisual(getProject('le-scandinave')).kind, 'screens');
+  assert.ok(getProjectVisual(getProject('le-scandinave')).slides.every(slide => slide.media.type === 'image'));
   assert.equal(getProjectVisual(getProject('laffa')).slides.length, 3);
   assert.ok(getProjectVisual(getProject('laffa')).slides.every(slide => slide.media.type === 'video'));
 });

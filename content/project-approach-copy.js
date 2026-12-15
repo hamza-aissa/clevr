@@ -6,10 +6,6 @@ const marketplace = {
   closing: 'Une stratégie à deux publics, traduite en quatre scripts de vidéos.',
   note: 'Archigora était auparavant nommé Archinest. Les vidéos finales et leurs résultats restent à documenter.',
 };
-const salon = {
-  closing: 'Une contribution éditoriale et vidéo ancrée dans la vie du salon.',
-  note: 'Le travail de Chedly s’inscrit dans une contribution partagée avec d’autres créateurs. La croissance globale du compte n’est pas attribuée à Clevr.',
-};
 
 export const projectApproachCopy = {
   apex: {
@@ -18,14 +14,6 @@ export const projectApproachCopy = {
   },
   archigora: marketplace,
   archinest: marketplace,
-  'clevr-nexus-prototype': {
-    bodies: [
-      'Les parcours partent des tâches du salon : choisir un service, enregistrer une dépense, saisir un revenu ou associer un crédit à un client. Les ajustements de navigation suivent ces usages concrets.',
-      'Le développement intègre la paie et les migrations de données entre les versions. L’application continue d’évoluer avec les besoins du Scandinave.',
-    ],
-    closing: 'Des parcours de saisie et de gestion réunis dans une application métier en développement.',
-    note: 'Nexus est développé pour Le Scandinave. Il ne s’agit pas d’un SaaS commercialisé ; aucun gain de temps chiffré n’est revendiqué.',
-  },
   darkafe: {
     bodies: [
       'Plusieurs accroches explorent différentes façons d’introduire le premier reel. Une voix off permet aussi d’expliquer l’offre tout en laissant les images montrer l’univers du café.',
@@ -71,10 +59,9 @@ export const projectApproachCopy = {
   'le-cercle-ibiza': {
     closing: 'Un positionnement, une direction visuelle et des plans de contenu pour structurer la communication.',
   },
-  'le-scandinave-contenu': salon,
-  scandinave: salon,
-  'le-scandinave-systeme-v1': {
-    closing: 'Un système de saisie, de consolidation et de restitution qui a servi de base à Nexus.',
+  'le-scandinave': {
+    closing: 'Un site, une présence sociale et un outil de gestion, construits pour un même salon.',
+    note: 'La présence sociale est une contribution partagée avec d’autres créateurs : la croissance du compte n’est pas attribuée à Clevr. Nexus est développé pour le salon et n’est pas commercialisé.',
   },
   'marwen-riahi': {
     closing: 'Des extraits montés et des carrousels pour ouvrir plusieurs portes vers les mêmes sujets.',

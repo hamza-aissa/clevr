@@ -33,7 +33,7 @@ test('every project has a selected narrative, a takeaway and a relevant contact 
 });
 
 test('Nexus retains every screen with distinct descriptions after curation', () => {
-  const section = getProject('clevr-nexus-prototype').sections.find(section => section.type === 'deliverables');
+  const section = getProject('le-scandinave').sections.find(section => section.heading === 'L’application Nexus.');
   const screens = [...section.items, ...section.more.items];
   assert.equal(section.items.length, 2);
   assert.equal(screens.length, 5);
@@ -69,7 +69,7 @@ test('draft results stay explicitly provisional and match each project’s work'
     assert.equal(results.metrics.length, 3, project.slug);
     for (const metric of results.metrics) assert.ok(metric.value && metric.label && metric.detail);
   }
-  assert.match(getCaseStudy(getProject('clevr-nexus-prototype')).results.metrics[0].label, /semaine/);
+  assert.match(getCaseStudy(getProject('le-scandinave')).results.metrics[0].label, /semaine/);
   assert.match(getCaseStudy(getProject('melkart')).results.metrics[0].label, /formés/);
   assert.match(getCaseStudy(getProject('landalucci')).results.metrics[0].label, /Vues/);
 });

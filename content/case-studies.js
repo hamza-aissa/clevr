@@ -27,16 +27,18 @@ export const caseStudies = {
     },
     cta: { title: 'Votre marque a un univers à raconter.', body: 'Parlons de votre produit, de son public et de ce que votre prochain film doit faire ressentir.', label: 'Parlons de votre film de marque' },
   },
-  'clevr-nexus-prototype': {
-    intro: 'Traduire les processus du Scandinave dans une application web utilisable sur mobile, de la saisie des transactions à la paie.',
-    challenge: { title: 'Passer du tableur aux usages du salon.', paragraphs: ['Nexus prolonge le système de gestion initial du Scandinave. Le travail consiste à reconstruire les parcours métier dans une interface mobile, en tenant compte des besoins exprimés par le gérant.', 'Les services, les dépenses, les transactions et la paie relèvent d’un même fonctionnement quotidien. La reconstruction doit donc préserver la continuité des données tout en repensant la façon de les saisir et de naviguer entre les tâches.'] },
+  'le-scandinave': {
+    intro: 'Premier client de Chedly, ce barbershop a d’abord eu besoin d’être visible, puis de mieux gérer son activité. Chaque étape a préparé la suivante.',
+    challenge: { title: 'Grandir avec le salon.', paragraphs: ['Le Scandinave est un barbershop dirigé par Oussema. Au départ, il fallait lui donner une existence en ligne : un site, puis des publications régulières sur les réseaux sociaux.', 'Un autre besoin est apparu au quotidien. Les recettes et les dépenses étaient notées dans un cahier, difficile à consulter et à partager. La mission s’est donc étendue de l’image du salon à sa gestion.'] },
     decisions: [
-      { title: 'Partir des tâches quotidiennes.', body: 'Les formulaires de transactions et le choix des services structurent les parcours de saisie. Les corrections de navigation et les ajustements d’interface suivent les besoins du salon. Les écrans présentés montrent des tâches précises : choisir un service, enregistrer une dépense, saisir un revenu ou associer un crédit à un client.' },
-      { title: 'Faire évoluer le système et ses données.', body: 'Le suivi documente des migrations entre la première et la deuxième version. La section paie et le transfert des données figurent parmi les étapes réalisées, dans une application qui continue d’évoluer.' },
+      { title: 'Créer le site du salon.', body: 'Le premier travail a donné au Scandinave son propre site web. C’est le point de départ de la collaboration.' },
+      { title: 'Installer une présence sociale.', body: 'Chedly a encouragé Oussema à publier, puis a géré les réseaux sociaux du salon et participé à la création de contenu.' },
+      { title: 'Remplacer le cahier par un système.', body: 'Google Sheets accueille les services et les dépenses, Apps Script réunit les données et Looker Studio les présente dans un tableau de bord.' },
+      { title: 'Transformer le système en application.', body: 'Nexus reprend cette organisation dans une application pensée pour le mobile : revenus, dépenses, crédits clients et paie. Elle évolue avec les besoins du salon.' },
     ],
-    evidenceIntro: 'Les écrans suivants montrent deux parcours de saisie : le choix des services et l’enregistrement d’une dépense. Les autres vues permettent d’explorer la saisie des revenus et des crédits clients.',
-    takeaway: { title: 'Des parcours métier en évolution.', delivered: 'Des interfaces de saisie ont été réalisées. Le suivi documente également le travail sur la paie, les migrations de données et les corrections de navigation.', status: 'Application métier en développement', note: 'Nexus est développé pour Le Scandinave. Il n’est pas présenté comme un SaaS commercialisé ; aucun gain de temps chiffré n’est revendiqué.' },
-    cta: { title: 'Vos outils doivent suivre votre métier.', body: 'Présentez-nous vos tâches, votre organisation et ce qui complique aujourd’hui votre quotidien.', label: 'Parlons de votre outil métier' },
+    evidenceIntro: 'Un contenu social du salon et les écrans de saisie de Nexus.',
+    takeaway: { title: 'Une relation qui évolue avec le métier.', delivered: 'Un site, une présence sociale, un système de gestion fonctionnel et une application métier en développement.', status: 'Premier client · Nexus en développement', note: 'Nexus est développé pour Le Scandinave. Il n’est pas présenté comme un SaaS commercialisé ; aucun gain de temps chiffré n’est revendiqué.' },
+    cta: { title: 'Votre commerce mérite mieux qu’un cahier.', body: 'Site, réseaux sociaux ou outil de gestion : commençons par ce dont votre activité a besoin aujourd’hui.', label: 'Parlons de votre commerce' },
   },
   archigora: {
     intro: 'Rendre une marketplace compréhensible pour deux publics : les étudiants en architecture et les agences qui leur confient des missions.',

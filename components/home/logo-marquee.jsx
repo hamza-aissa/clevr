@@ -27,9 +27,9 @@ export default function LogoMarquee({ children }) {
       <div ref={marquee} className="home-logo-marquee" data-paused={paused || !inView} tabIndex={0}
         aria-label="Logos des clients. Au clavier, la liste est fixe et peut défiler horizontalement."
         onFocusCapture={event => {
-          if (event.target.closest('a')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+          if (event.target.closest('a') && event.target.matches(':focus-visible')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
         }}>
-        <div className="home-logo-track">{children}</div>
+        {children}
       </div>
     </>
   );

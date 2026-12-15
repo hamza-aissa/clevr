@@ -14,13 +14,10 @@ export default {
   ],
   "summary": "Avant de lancer Clevr, Chedly a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
   "brand": {
-    "background": "#174c38",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/idium-clair.svg",
-      "alt": "Nom du projet Idium Tomorrow"
-    },
-    "mark": {
-      "src": "/content/logos/idium-mark-clair.svg"
+      "src": "/content/logos/idium.svg",
+      "alt": "Logo de Idium Tomorrow"
     }
   },
   "paragraphs": [
@@ -51,21 +48,18 @@ export default {
     }
   ],
   "next": {
-    "href": "/work/le-scandinave-contenu",
-    "name": "Le Scandinave"
+    "href": "/work/forum-orientation-oit",
+    "name": "Ordre des Ingénieurs Tunisiens"
   },
   "listing": {
     "name": "Idium Tomorrow",
     "description": "Des contenus courts pour un centre de langues.",
     "status": "Réalisation du fondateur",
     "brand": {
-      "background": "#174c38",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/idium-clair.svg",
-        "alt": "Nom du projet Idium Tomorrow"
-      },
-      "mark": {
-        "src": "/content/logos/idium-mark-clair.svg"
+        "src": "/content/logos/idium.svg",
+        "alt": "Logo de Idium Tomorrow"
       }
     },
     "cover": "/content/covers/idium.svg"

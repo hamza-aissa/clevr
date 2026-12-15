@@ -14,13 +14,10 @@ export default {
   ],
   "summary": "Une série photographique réalisée pour SG Creations met en valeur les vêtements portés et leurs détails.",
   "brand": {
-    "background": "#174c38",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
       "src": "/content/logos/sg-creations-clair.svg",
       "alt": "Logo de SG Creations"
-    },
-    "mark": {
-      "src": "/content/logos/sg-creations-mark-clair.svg"
     }
   },
   "paragraphs": [
@@ -69,13 +66,10 @@ export default {
     "description": "Des pièces et des détails, en images.",
     "status": "Photographies réalisées",
     "brand": {
-      "background": "#174c38",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
         "src": "/content/logos/sg-creations-clair.svg",
         "alt": "Logo de SG Creations"
-      },
-      "mark": {
-        "src": "/content/logos/sg-creations-mark-clair.svg"
       }
     },
     "cover": "/content/covers/sg-creations.svg"

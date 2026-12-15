@@ -14,13 +14,10 @@ export default {
   ],
   "summary": "Landalucci est une marque tunisienne fondée par des jeunes pour leur génération, avec l’ambition de construire une marque dans la durée. Le pantalon Qamraya, au centre du projet, est une pièce légère pour l’été, dans un registre habillé d’inspiration old money.",
   "brand": {
-    "background": "#a8b5a0",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
       "src": "/content/logos/landalucci.svg",
       "alt": "Logo de Landalucci"
-    },
-    "mark": {
-      "src": "/content/logos/landalucci-mark.svg"
     }
   },
   "paragraphs": [
@@ -67,13 +64,10 @@ export default {
     "description": "Construire un univers de marque autour de Qamraya.",
     "status": "Film réalisé",
     "brand": {
-      "background": "#a8b5a0",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
         "src": "/content/logos/landalucci.svg",
         "alt": "Logo de Landalucci"
-      },
-      "mark": {
-        "src": "/content/logos/landalucci-mark.svg"
       }
     },
     "cover": "/content/covers/landalucci.svg"

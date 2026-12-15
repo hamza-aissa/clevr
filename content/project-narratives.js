@@ -8,18 +8,6 @@ const narrative = (title, context, decisions, delivered, cta, evidenceIntro) => 
   evidenceIntro,
 });
 
-const scandinaveContent = narrative(
-  'Faire exister le salon au-delà de sa vitrine.',
-  ['Le Scandinave est un barbershop dirigé par Oussema. Pour un commerce de proximité, les réseaux sociaux offrent une autre façon de faire découvrir son activité. Chedly a proposé de contribuer au contenu du salon, dans une collaboration partagée avec d’autres créateurs.', 'L’enjeu de cette référence est concret : donner une forme éditoriale et visuelle à la présence du salon. Cette expérience précède Clevr et a nourri la compréhension des besoins de communication des commerces locaux.'],
-  [
-    ['Associer réflexion et création.', 'La contribution réunit un apport éditorial et de la création de contenu. Penser les sujets et leur mise en images dans un même travail permet de relier ce que le commerce souhaite raconter à ce que les visiteurs peuvent découvrir à l’écran.'],
-    ['S’inscrire dans un travail collectif.', 'Le contenu présenté fait partie d’une présence sociale alimentée par plusieurs créateurs. Le périmètre retenu ici porte sur la contribution de Chedly, sans attribuer l’ensemble du compte ou de son évolution à cette intervention.'],
-  ],
-  'Une contribution éditoriale et vidéo à la présence sociale du salon. Cette référence illustre le lien entre compréhension d’un commerce local et création de contenus pour ses réseaux.',
-  ['Votre commerce a une histoire à montrer.', 'Parlons de votre établissement, de vos clients et des sujets qui méritent leur place dans votre communication.', 'Parlons de vos contenus'],
-  'Un contenu social réalisé pour le salon, présenté comme une contribution au sein d’un travail collectif.',
-);
-
 export const projectNarratives = {
   apex: narrative(
     'Rendre visible la valeur d’une préparation.',
@@ -117,18 +105,6 @@ export const projectNarratives = {
     'Des documents de positionnement, une direction visuelle et des plans de contenu. L’ensemble forme une base de communication pour présenter une offre de service fondée sur la confiance.',
     ['Votre image doit porter votre niveau de service.', 'Clarifions votre positionnement, vos publics et les messages qui leur permettront de comprendre votre différence.', 'Parlons de votre stratégie de marque'],
     'La couverture du dossier de mai 2026 présente la direction créative préparée pour la marque, sans constituer une photographie de production à Ibiza.',
-  ),
-  'le-scandinave-contenu': scandinaveContent,
-  scandinave: scandinaveContent,
-  'le-scandinave-systeme-v1': narrative(
-    'Passer du cahier à une organisation commune.',
-    ['La gestion du Scandinave reposait sur un cahier. Le système conçu par Chedly organise une autre façon de saisir les services et les dépenses, puis de consulter les informations du salon.', 'Le besoin relie deux usages : enregistrer l’activité au quotidien et réunir les données pour la gestion. Le travail associe Google Sheets, Google Apps Script et Looker Studio.'],
-    [
-      ['Structurer la saisie au plus près de l’activité.', 'Des fichiers individuels accueillent les services et les dépenses. La structuration des données donne un cadre commun à ces saisies, pour que les informations puissent ensuite être regroupées dans un fichier maître.'],
-      ['Relier consolidation et lecture de l’activité.', 'Google Apps Script intervient dans l’automatisation de la consolidation ; Looker Studio permet la restitution sous forme de tableau de bord. Cette première version fonctionnelle constitue la base de la reconstruction ultérieure en application web, Nexus.'],
-    ],
-    'Un système fonctionnel associant saisie, consolidation et tableau de bord. Réalisé par le fondateur pour le salon, il a servi de point de départ au développement de Nexus.',
-    ['Vos informations sont encore dispersées ?', 'Décrivons votre saisie quotidienne et les décisions que vous devez prendre. Nous chercherons l’organisation et les outils adaptés à votre activité.', 'Parlons de votre gestion quotidienne'],
   ),
   'marwen-riahi': narrative(
     'Prolonger une prise de parole sans perdre son sens.',

@@ -2,15 +2,6 @@
 // it is not a reproduction of client scripts or a claim of measured results.
 const slide = (label, title, body, match, words) => ({ label, title, body, match, words });
 
-const scandinave = {
-  kind: 'film', color: '#17342e', tint: '#e7eeea', word: 'Le salon, en images.',
-  title: 'Un commerce. Une présence à construire.',
-  slides: [
-    slide('Le lieu', 'Rendre le salon visible.', 'Un contenu social pour faire découvrir un établissement de proximité.', 'le-scandinave.mp4'),
-    slide('La contribution', 'Un travail partagé.', 'L’apport éditorial et vidéo de Chedly s’inscrit dans une création collective.', 'le-scandinave.mp4'),
-  ],
-};
-
 export const projectVisuals = {
   landalucci: {
     kind: 'film', color: '#5b493a', tint: '#e9e2d7', word: 'Qamraya, en liberté.',
@@ -68,8 +59,8 @@ export const projectVisuals = {
       slide('Le détail', 'Se rapprocher de la matière.', 'Le cadrage sur la manche et le geste invite à regarder les particularités de la pièce.', 'dsc00523.webp'),
     ],
   },
-  'clevr-nexus-prototype': {
-    kind: 'screens', color: '#174c38', tint: '#dcece4', word: 'Le métier, à portée de main.',
+  'le-scandinave': {
+    kind: 'screens', color: '#174c38', tint: '#dcece4', word: 'Du salon à l’application.',
     title: 'Une interface se comprend par ce qu’elle permet de faire.',
     slides: [
       slide('Les services', 'Choisir ce qui a été réalisé.', 'La sélection des services du salon se fait dans une vue dédiée, au sein du parcours de revenu.', 'img-0344.webp'),
@@ -103,15 +94,6 @@ export const projectVisuals = {
       slide('Au showroom', 'Découvrir l’offre sur place.', 'L’axe showroom prépare des contenus de découverte de l’offre et de l’univers Darkafé.', null, ['Découvrir', 'Au showroom', 'L’offre et son univers']),
       slide('À la maison', 'Relier le café à ses usages.', 'L’axe domestique explore les situations de café à la maison, en complément de la découverte sur place.', null, ['Se projeter', 'À la maison', 'Le café au quotidien']),
       slide('L’écriture', 'Trouver l’entrée dans le sujet.', 'Variantes d’accroche et voix off préparent plusieurs manières d’expliquer l’offre dans les reels en production.', null, ['Accroche', 'Images & voix off', 'Reel en production']),
-    ],
-  },
-  'le-scandinave-systeme-v1': {
-    kind: 'system', color: '#173f35', tint: '#e2ede7', word: 'Saisir. Réunir. Comprendre.',
-    title: 'Du geste quotidien à la lecture de l’activité.',
-    slides: [
-      slide('La saisie', 'Organiser l’information à la source.', 'Des fichiers individuels accueillent les services et les dépenses du salon.', null, ['Services & dépenses', 'Fichiers individuels', 'Google Sheets']),
-      slide('La consolidation', 'Réunir les informations.', 'Google Apps Script automatise leur consolidation dans un fichier maître.', null, ['Fichiers individuels', 'Consolidation automatique', 'Fichier maître']),
-      slide('La lecture', 'Consulter l’activité du salon.', 'Looker Studio restitue les données dans un tableau de bord. Ce système constitue la base de Nexus.', null, ['Fichier maître', 'Tableau de bord', 'Looker Studio']),
     ],
   },
   melkart: {
@@ -172,8 +154,6 @@ export const projectVisuals = {
       slide('La photographie', 'Une autre référence événementielle.', 'Cette sélection photographique relève d’autres réalisations pour l’OIT et reste distincte de la captation du forum.', 'dsc00736.webp'),
     ],
   },
-  'le-scandinave-contenu': scandinave,
-  scandinave,
 };
 projectVisuals.archinest = projectVisuals.archigora;
 
