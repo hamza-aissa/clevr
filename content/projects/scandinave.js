@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Le Scandinave, barbershop dirigé par Oussema, fait partie des expériences qui ont nourri la genèse de Clevr. Chedly a proposé de travailler le contenu du salon pour les réseaux sociaux et a contribué à sa présence digitale.",
   "brand": {
-    "background": "#17342e",
+    "background": "#174c38",
     "logo": {
-      "src": "/content/logos/le-scandinave-contenu.png",
+      "src": "/content/logos/le-scandinave-contenu-clair.svg",
       "alt": "Logo de Le Scandinave"
+    },
+    "mark": {
+      "src": "/content/logos/le-scandinave-contenu-mark-clair.svg"
     }
   },
   "paragraphs": [

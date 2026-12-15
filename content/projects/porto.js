@@ -14,12 +14,13 @@ export default {
   ],
   "summary": "Pour Porto, café souhaitant développer sa présence sur les réseaux sociaux, le travail a pris la forme d’une première expérimentation : la réalisation d’un reel pilote et la création de comptes sociaux.",
   "brand": {
-    "background": "#eef0e9",
-    "placeholder": {
-      "label": "Visuel provisoire pour Porto — logo à remplacer",
-      "monogram": "P.",
-      "name": "Porto",
-      "note": "LOGO PROVISOIRE"
+    "background": "#f1ecdd",
+    "logo": {
+      "src": "/content/logos/porto.svg",
+      "alt": "Logo de Porto Coffee"
+    },
+    "mark": {
+      "src": "/content/logos/porto-mark.svg"
     }
   },
   "paragraphs": [
@@ -58,13 +59,15 @@ export default {
     "description": "Les premiers pas d’une présence sociale.",
     "status": "Reel pilote réalisé",
     "brand": {
-      "background": "#eef0e9",
-      "placeholder": {
-        "label": "Visuel provisoire pour Porto — logo à remplacer",
-        "monogram": "P.",
-        "name": "Porto",
-        "note": "LOGO PROVISOIRE"
+      "background": "#f1ecdd",
+      "logo": {
+        "src": "/content/logos/porto.svg",
+        "alt": "Logo de Porto Coffee"
+      },
+      "mark": {
+        "src": "/content/logos/porto-mark.svg"
       }
-    }
+    },
+    "cover": "/content/covers/porto.svg"
   }
 };

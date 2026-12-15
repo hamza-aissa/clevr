@@ -14,12 +14,13 @@ export default {
   ],
   "summary": "Avant de lancer Clevr, Chedly a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
   "brand": {
-    "background": "#eef0e9",
-    "placeholder": {
-      "label": "Visuel provisoire pour Idium Tomorrow — logo à remplacer",
-      "monogram": "IT",
-      "name": "Idium Tomorrow",
-      "note": "LOGO PROVISOIRE"
+    "background": "#174c38",
+    "logo": {
+      "src": "/content/logos/idium-clair.svg",
+      "alt": "Nom du projet Idium Tomorrow"
+    },
+    "mark": {
+      "src": "/content/logos/idium-mark-clair.svg"
     }
   },
   "paragraphs": [
@@ -58,13 +59,15 @@ export default {
     "description": "Des contenus courts pour un centre de langues.",
     "status": "Réalisation du fondateur",
     "brand": {
-      "background": "#eef0e9",
-      "placeholder": {
-        "label": "Visuel provisoire pour Idium Tomorrow — logo à remplacer",
-        "monogram": "IT",
-        "name": "Idium Tomorrow",
-        "note": "LOGO PROVISOIRE"
+      "background": "#174c38",
+      "logo": {
+        "src": "/content/logos/idium-clair.svg",
+        "alt": "Nom du projet Idium Tomorrow"
+      },
+      "mark": {
+        "src": "/content/logos/idium-mark-clair.svg"
       }
-    }
+    },
+    "cover": "/content/covers/idium.svg"
   }
 };

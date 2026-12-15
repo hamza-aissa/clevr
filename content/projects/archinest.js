@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Archigora met en relation des étudiants en architecture préqualifiés avec des agences, pour des micro-missions rémunérées. Le défi de communication consiste à expliquer ce fonctionnement sans le rendre abstrait, en tenant compte de deux publics différents.",
   "brand": {
-    "background": "#11213d",
+    "background": "#a8b5a0",
     "logo": {
-      "src": "/content/logos/archigora.png",
+      "src": "/content/logos/archigora.svg",
       "alt": "Logo de Archigora"
+    },
+    "mark": {
+      "src": "/content/logos/archigora-mark.svg"
     }
   },
   "paragraphs": [

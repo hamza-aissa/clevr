@@ -5,7 +5,7 @@ export const blogPosts = [
     category: 'Stratégie éditoriale',
     excerpt:
       'Comment rendre une marketplace compréhensible pour les étudiants comme pour les agences.',
-    image: '/content/portfolio/archigora/logo-archigora.webp',
+    image: '/content/covers/archigora.svg',
     imageAlt: 'Identité visuelle du projet Archigora',
     sections: [
       {

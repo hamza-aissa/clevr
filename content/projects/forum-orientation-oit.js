@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, Chedly a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
   "brand": {
-    "background": "#ffffff",
+    "background": "#a8b5a0",
     "logo": {
-      "src": "/content/logos/forum-orientation-oit.png",
+      "src": "/content/logos/forum-orientation-oit.svg",
       "alt": "Logo de Ordre des Ingénieurs Tunisiens"
+    },
+    "mark": {
+      "src": "/content/logos/forum-orientation-oit-mark.svg"
     }
   },
   "paragraphs": [
@@ -104,11 +107,15 @@ export default {
     "description": "Filmer les échanges d’un forum d’orientation.",
     "status": "Réalisation de Chedly",
     "brand": {
-      "background": "#ffffff",
+      "background": "#a8b5a0",
       "logo": {
-        "src": "/content/logos/forum-orientation-oit.png",
+        "src": "/content/logos/forum-orientation-oit.svg",
         "alt": "Logo de Ordre des Ingénieurs Tunisiens"
+      },
+      "mark": {
+        "src": "/content/logos/forum-orientation-oit-mark.svg"
       }
-    }
+    },
+    "cover": "/content/covers/forum-orientation-oit.svg"
   }
 };

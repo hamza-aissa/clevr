@@ -14,12 +14,13 @@ export default {
   ],
   "summary": "Nexus prolonge le système de gestion initial du Scandinave par une reconstruction en application web, pensée pour une utilisation sur mobile. Le travail consiste à traduire les processus du salon dans une interface métier, avec des formulaires de transactions et un volet consacré à la paie.",
   "brand": {
-    "background": "#eef0e9",
-    "placeholder": {
-      "label": "Visuel provisoire pour Nexus — logo à remplacer",
-      "monogram": "N",
-      "name": "Nexus",
-      "note": "LOGO PROVISOIRE"
+    "background": "#f1ecdd",
+    "logo": {
+      "src": "/content/logos/clevr-nexus-prototype.svg",
+      "alt": "Nom du projet Nexus"
+    },
+    "mark": {
+      "src": "/content/logos/clevr-nexus-prototype-mark.svg"
     }
   },
   "paragraphs": [
@@ -96,13 +97,15 @@ export default {
     "description": "Du tableur à une application métier mobile.",
     "status": "Application métier en développement",
     "brand": {
-      "background": "#eef0e9",
-      "placeholder": {
-        "label": "Visuel provisoire pour Nexus — logo à remplacer",
-        "monogram": "N",
-        "name": "Nexus",
-        "note": "LOGO PROVISOIRE"
+      "background": "#f1ecdd",
+      "logo": {
+        "src": "/content/logos/clevr-nexus-prototype.svg",
+        "alt": "Nom du projet Nexus"
+      },
+      "mark": {
+        "src": "/content/logos/clevr-nexus-prototype-mark.svg"
       }
-    }
+    },
+    "cover": "/content/covers/clevr-nexus-prototype.svg"
   }
 };

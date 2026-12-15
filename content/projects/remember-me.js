@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Pour Dexon, Clevr a travaillé un univers visuel associant streetwear et inspiration old money autour du produit Remember Me. Les vêtements, notamment les t-shirts oversize noirs et blancs, constituent le point de départ de la direction créative.",
   "brand": {
-    "background": "#000000",
+    "background": "#174c38",
     "logo": {
-      "src": "/content/logos/dexon.png",
+      "src": "/content/logos/dexon-clair.svg",
       "alt": "Logo de Dexon"
+    },
+    "mark": {
+      "src": "/content/logos/dexon-mark-clair.svg"
     }
   },
   "paragraphs": [
@@ -126,11 +129,15 @@ export default {
     "description": "Un univers photo et vidéo pour Remember Me, un produit Dexon.",
     "status": "Shooting et teaser réalisés",
     "brand": {
-      "background": "#000000",
+      "background": "#174c38",
       "logo": {
-        "src": "/content/logos/dexon.png",
+        "src": "/content/logos/dexon-clair.svg",
         "alt": "Logo de Dexon"
+      },
+      "mark": {
+        "src": "/content/logos/dexon-mark-clair.svg"
       }
-    }
+    },
+    "cover": "/content/covers/remember-me.svg"
   }
 };

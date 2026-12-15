@@ -11,7 +11,7 @@ export default function ClientReferences() {
             {clientReferences.map(slug => {
               const project = getProject(slug);
               const name = project?.name || 'Dexon';
-              const logo = <img src={`/content/logos/${slug}.png`} alt={duplicate ? '' : name} width="360" height="156" loading="lazy" decoding="async" />;
+              const logo = <img src={`/content/logos/bandeau/${slug}.svg`} alt={duplicate ? '' : name} width="360" height="156" loading="lazy" decoding="async" />;
               return duplicate || !project ? <span key={slug}>{logo}</span> : (
                 <a key={slug} href={`/work/${slug}`} aria-label={`Voir le projet ${name}`}>{logo}</a>
               );

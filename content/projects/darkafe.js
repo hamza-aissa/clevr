@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Pour Darkafé, le travail créatif consiste à expliquer l’offre et à rendre l’univers du café concret par la vidéo. Clevr intervient sur la conception des contenus, l’écriture et la production de reels, en reliant les produits à leurs usages.",
   "brand": {
-    "background": "#ffffff",
+    "background": "#e4efe7",
     "logo": {
-      "src": "/content/logos/darkafe.png",
+      "src": "/content/logos/darkafe.svg",
       "alt": "Logo de Darkafé"
+    },
+    "mark": {
+      "src": "/content/logos/darkafe-mark.svg"
     }
   },
   "paragraphs": [
@@ -34,11 +37,15 @@ export default {
     "description": "L’univers du café, au plus près de ses usages.",
     "status": "Production et montage en cours",
     "brand": {
-      "background": "#ffffff",
+      "background": "#e4efe7",
       "logo": {
-        "src": "/content/logos/darkafe.png",
+        "src": "/content/logos/darkafe.svg",
         "alt": "Logo de Darkafé"
+      },
+      "mark": {
+        "src": "/content/logos/darkafe-mark.svg"
       }
-    }
+    },
+    "cover": "/content/covers/darkafe.svg"
   }
 };

@@ -14,10 +14,13 @@ export default {
   ],
   "summary": "Pour remplacer le cahier de gestion du Scandinave, Chedly a conçu un système associant Google Sheets, Google Apps Script et Looker Studio. Des fichiers individuels permettent d’enregistrer les services et les dépenses, puis de regrouper les informations dans un fichier maître.",
   "brand": {
-    "background": "#17342e",
+    "background": "#e4efe7",
     "logo": {
-      "src": "/content/logos/le-scandinave-contenu.png",
+      "src": "/content/logos/le-scandinave-contenu.svg",
       "alt": "Logo de Le Scandinave — Gestion V1"
+    },
+    "mark": {
+      "src": "/content/logos/le-scandinave-contenu-mark.svg"
     }
   },
   "paragraphs": [
@@ -34,11 +37,15 @@ export default {
     "description": "Du cahier de gestion au tableau de bord.",
     "status": "Système réalisé par le fondateur",
     "brand": {
-      "background": "#17342e",
+      "background": "#e4efe7",
       "logo": {
-        "src": "/content/logos/le-scandinave-contenu.png",
+        "src": "/content/logos/le-scandinave-contenu.svg",
         "alt": "Logo de Le Scandinave — Gestion V1"
+      },
+      "mark": {
+        "src": "/content/logos/le-scandinave-contenu-mark.svg"
       }
-    }
+    },
+    "cover": "/content/covers/le-scandinave-systeme-v1.svg"
   }
 };
