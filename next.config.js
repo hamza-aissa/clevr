@@ -6,6 +6,7 @@ const scandinaveSlugs = ['scandinave', 'le-scandinave-contenu', 'le-scandinave-s
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  output: "standalone",
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },

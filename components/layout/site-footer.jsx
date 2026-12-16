@@ -46,7 +46,7 @@ export default function SiteFooter() {
             <div className={styles.contact}>
               <h2>Parlons-nous</h2>
               <ul>
-                <li><a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a></li>
+                <li><a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a></li>
                 <li><a href="tel:+21628762120">+216 28 762 120</a></li>
                 <li><Link href="/contact">Nous écrire</Link></li>
               </ul>

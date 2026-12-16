@@ -1,0 +1,14 @@
+.git
+.agents
+.codex
+.impeccable
+.next
+node_modules
+cms
+out
+output
+.env*
+**/.DS_Store
+**/.playwright-cli
+style.css.bak
+content/Content from laptop

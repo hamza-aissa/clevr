@@ -1,0 +1,10 @@
+:root {
+  --theme-success-500: #174c38;
+  --theme-success-600: #123d2d;
+}
+.clevr-overview { margin: 0 0 2rem; }
+.clevr-overview h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem; }
+.clevr-metrics { display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+.clevr-metric { padding:16px; border:1px solid var(--theme-elevation-150); border-radius:8px; }
+.clevr-metric strong { display:block; font-size:2rem; color:var(--theme-text); line-height:1.3; }
+.clevr-metric span { font-size:.875rem; color:var(--theme-elevation-650); }

@@ -12,7 +12,7 @@ export default function ProjectCover({ visual, project, compact = false }) {
   if (visual.kind === 'screens') return (
     <div className={`${styles.cover} ${styles.screenCover} ${compactClass}`}>
       <div className={styles.screenCoverCopy}><span>Nexus / Le Scandinave</span><strong>Le quotidien<br />du salon.<br />Dans la main.</strong><a href="#project-visual-story">Explorer les parcours</a></div>
-      <div className={styles.phoneStack}>{visual.slides.slice(0, 3).map((slide, index) => <div className={styles.coverPhone} key={slide.label}>
+      <div className={styles.phoneStack}>{visual.slides.filter(slide => slide.media).slice(0, 3).map((slide, index) => <div className={styles.coverPhone} key={slide.label}>
         <img src={slide.media.src} alt={slide.media.alt} width="830" height="1800" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
       </div>)}</div>
     </div>

@@ -1,9 +1,10 @@
-import { blogPosts } from '../lib/blog.js';
-import { projects } from '../lib/projects.js';
+import { getPublishedBlogPosts, getPublishedProjects } from '../lib/cms.js';
 import { services } from '../content/services.js';
 import { absoluteSiteUrl, getSiteOrigin } from '../lib/site-url.js';
 
-export default function sitemap() {
+export const dynamic = "force-dynamic";
+export default async function sitemap() {
+  const [blogPosts, projects] = await Promise.all([getPublishedBlogPosts(), getPublishedProjects()]);
   const origin = getSiteOrigin();
   if (!origin) return [];
   const pages = ['/', '/about', '/work', '/contact', '/faq', '/blog', ...services.map(service => `/services/${service.id}`), ...projects.map(project => `/work/${project.slug}`)];

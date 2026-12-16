@@ -5,13 +5,14 @@ import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import BlogHero from './blog-hero.jsx';
 import BlogAuthor from './blog-author.jsx';
-import { blogCategories, formatBlogDate, getTopicId } from '../../lib/blog.js';
+import { formatBlogDate, getTopicId } from '../../lib/blog.js';
 import styles from '../../styles/blog.module.css';
 
 export default function BlogPostLayout({ posts }) {
   const [filter, setFilter] = useState({ category: 'all', tag: '' });
   const reduced = useReducedMotion();
   const id = useId();
+  const categories = [...new Map(posts.map(post => [post.categoryId, {id:post.categoryId,label:post.category}])).values()];
   const topics = [...new Set(posts.flatMap(post => post.tags))];
   const tagLabel = topics.find(tag => getTopicId(tag) === filter.tag);
   const visible = posts.filter(post => filter.tag ? post.tags.some(tag => getTopicId(tag) === filter.tag) : filter.category === 'all' || post.categoryId === filter.category);
@@ -21,7 +22,7 @@ export default function BlogPostLayout({ posts }) {
       const params = new URLSearchParams(window.location.search);
       const category = params.get('categorie');
       const tag = params.get('theme');
-      setFilter({ category: blogCategories.some(item => item.id === category) ? category : 'all', tag: topics.some(item => getTopicId(item) === tag) ? tag : '' });
+      setFilter({ category: categories.some(item => item.id === category) ? category : 'all', tag: topics.some(item => getTopicId(item) === tag) ? tag : '' });
     };
     sync();
     window.addEventListener('popstate', sync);
@@ -40,7 +41,7 @@ export default function BlogPostLayout({ posts }) {
   return <>
     <BlogHero>
       <div className={styles.filters} role="group" aria-label="Filtrer les articles par catégorie">
-        {[{ id: 'all', label: 'Tous les articles' }, ...blogCategories].map(category => {
+        {[{ id: 'all', label: 'Tous les articles' }, ...categories].map(category => {
           const selected = !filter.tag && filter.category === category.id;
           return <button key={category.id} type="button" aria-pressed={selected} onClick={() => select(category.id)}>
             {selected && <motion.span className={styles.filterSurface} layoutId={`${id}-filter`} transition={{ duration: reduced ? 0 : .3, ease: [.16, 1, .3, 1] }} />}

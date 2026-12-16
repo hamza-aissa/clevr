@@ -1,7 +1,7 @@
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import ContactIntro from '../../components/contact/contact-intro.jsx';
-import { getProject } from '../../lib/projects.js';
+import { getPublishedProject } from '../../lib/cms.js';
 
 export const metadata = {
   "title": "Contact — Clevr Agency",
@@ -10,7 +10,7 @@ export const metadata = {
 
 export default async function ContactPage({ searchParams }) {
   const query = await searchParams;
-  const project = typeof query.project === 'string' ? getProject(query.project) : null;
+  const project = typeof query.project === 'string' ? await getPublishedProject(query.project) : null;
   const projectContext = project ? { name: project.name, slug: project.slug } : null;
   return (
     <main id="main-content" className="page-frame inner-page contact-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground" data-page="contact">

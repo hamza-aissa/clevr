@@ -4,85 +4,50 @@ import { useEffect, useState } from 'react';
 import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown';
 import styles from '../../styles/blog.module.css';
 
-const storagePrefix = 'clevr-blog-comments:';
-
-function isComment(value) {
-  return (
-    value &&
-    typeof value.id === 'string' &&
-    typeof value.name === 'string' &&
-    typeof value.message === 'string' &&
-    typeof value.createdAt === 'string' &&
-    Number.isFinite(new Date(value.createdAt).getTime())
-  );
-}
-
 export default function BlogComments({ postSlug }) {
   const [comments, setComments] = useState([]);
   const [notice, setNotice] = useState('');
-  const [storageReady, setStorageReady] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(`${storagePrefix}${postSlug}`);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (!Array.isArray(parsed) || !parsed.every(isComment)) {
-          throw new Error('Stored comments have an invalid format.');
-        }
-        setComments(parsed);
-      }
-      setStorageReady(true);
-    } catch (error) {
-      console.error('Unable to load browser-local comments.', error);
-      setNotice('Les commentaires enregistrés dans ce navigateur n’ont pas pu être chargés.');
-      setStorageReady(false);
-    }
+    const controller = new AbortController();
+    setReady(false); setComments([]); setNotice('');
+    fetch('/api/comments?postSlug='+encodeURIComponent(postSlug),{signal:controller.signal})
+      .then(res=>{if(!res.ok)throw new Error();return res.json()})
+      .then(data=>{setComments(data.comments);setReady(data.enabled);if(!data.enabled)setNotice('Les commentaires ne sont pas encore ouverts.')})
+      .catch(()=>{if(!controller.signal.aborted)setNotice('Les commentaires sont momentanément indisponibles.')});
+    return ()=>controller.abort();
   }, [postSlug]);
 
-  function submitComment(event) {
+  async function submitComment(event) {
     event.preventDefault();
-    if (!storageReady) return;
-
+    if (!ready || sending) return;
     const form = event.currentTarget;
-    const formData = new FormData(form);
-    const name = String(formData.get('name') ?? '').trim();
-    const message = String(formData.get('message') ?? '').trim();
-    if (!name || !message) return;
-
-    const nextComments = [
-      ...comments,
-      {
-        id: window.crypto.randomUUID(),
-        name,
-        message,
-        createdAt: new Date().toISOString()
-      }
-    ];
-
-    try {
-      window.localStorage.setItem(`${storagePrefix}${postSlug}`, JSON.stringify(nextComments));
-      setComments(nextComments);
-      setNotice('Commentaire ajouté sur cet appareil.');
-      form.reset();
-    } catch (error) {
-      console.error('Unable to save browser-local comment.', error);
-      setNotice('Le commentaire n’a pas pu être enregistré dans ce navigateur.');
-    }
+    const values = Object.fromEntries(new FormData(form));
+    setSending(true);setNotice('Envoi du commentaire…');
+    try{
+      const response=await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,postSlug})});
+      if(!response.ok)throw new Error();
+      form.reset();setNotice('Merci ! Votre commentaire sera visible après validation par Clevr.');
+    }catch{setNotice('Le commentaire n’a pas pu être enregistré. Vous pouvez réessayer.')}
+    finally{setSending(false)}
   }
 
   return <details className={styles.comments}>
     <summary><h2>Commentaires <span>({comments.length})</span></h2><CaretDownIcon size={22} aria-hidden="true" /></summary>
-    <p id="comment-scope" className={styles.commentScope}>Les commentaires restent sur cet appareil. Ils sont visibles uniquement dans ce navigateur.</p>
+    <p id="comment-scope" className={styles.commentScope}>Les commentaires sont publics après validation. Aucun compte n’est nécessaire.</p>
     <form className={styles.commentForm} onSubmit={submitComment} aria-describedby="comment-scope">
       <label>Votre nom<input autoComplete="name" maxLength={80} name="name" required /></label>
       <label>Votre commentaire<textarea maxLength={2000} name="message" required rows={4} /></label>
-      <button className="home-button" disabled={!storageReady} type="submit">Ajouter un commentaire</button>
+      <div hidden aria-hidden="true"><label>Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <button className="home-button" disabled={!ready||sending} type="submit">Ajouter un commentaire</button>
       <p role="status" className={styles.commentNotice}>{notice}</p>
     </form>
     <ol className={styles.commentList}>{comments.map(comment => <li key={comment.id}>
-      <div><strong>{comment.name}</strong><time dateTime={comment.createdAt}>{new Intl.DateTimeFormat('fr-TN', { dateStyle: 'medium' }).format(new Date(comment.createdAt))}</time></div>
+      <div><strong>{comment.name}</strong><time dateTime={comment.createdAt}>{new Intl.DateTimeFormat('fr-TN',{dateStyle:'medium'}).format(new Date(comment.createdAt))}</time></div>
       <p>{comment.message}</p>
+      {comment.reply && <div><strong>Équipe Clevr</strong><p>{comment.reply}</p></div>}
     </li>)}</ol>
   </details>;
 }

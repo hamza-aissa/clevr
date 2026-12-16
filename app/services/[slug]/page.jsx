@@ -9,10 +9,11 @@ import ServiceEntrance from '../../../components/services/service-entrance.jsx';
 import { getService, getServiceHref, servicePhases, services } from '../../../content/services.js';
 import { serviceDetails } from '../../../content/service-details.js';
 import { serviceWorkspace } from '../../../content/service-workspace.js';
-import { getProject } from '../../../lib/projects.js';
+import { getPublishedProject } from '../../../lib/cms.js';
 import styles from './service.module.css';
 
 export const dynamicParams = false;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return services.map(service => ({ slug: service.id }));
@@ -31,7 +32,7 @@ export default async function ServicePage({ params }) {
   const detail = serviceDetails[slug];
   const phase = servicePhases.find(item => item.id === service.phase);
   const related = services.filter(item => item.id !== service.id && item.phase === service.phase);
-  const project = service.project ? getProject(service.project.slug) : null;
+  const project = service.project ? await getPublishedProject(service.project.slug) : null;
   const reference = project?.sections.flatMap(section => section.items ?? []).find(item => item.type === 'video' && item.poster);
   const inquiryHref = `/contact?service=${service.id}`;
 

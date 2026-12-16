@@ -1,0 +1,101 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { timingSafeEqual } from 'node:crypto'
+import { mkdirSync } from 'node:fs'
+import { buildConfig, type Access, type CollectionConfig, type Field } from 'payload'
+import { sqliteAdapter } from '@payloadcms/db-sqlite'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const mediaDir = process.env.CMS_MEDIA_DIR || path.join(here, 'data', 'media')
+mkdirSync(mediaDir, { recursive: true })
+const staff: Access = ({ req }) => Boolean(req.user)
+const service: Access = ({ req }) => {
+  const expected = process.env.CMS_SERVICE_KEY
+  const supplied = req.headers.get('x-clevr-service-key')
+  if (!expected || !supplied) return false
+  const a = Buffer.from(expected), b = Buffer.from(supplied)
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+const staffOrService: Access = args => Boolean(args.req.user) || service(args) === true
+const editorialAccess = { read: staffOrService, create: staff, update: staff, delete: staff }
+const text = (name: string, label: string, required = false): Field => ({ name, label, type: 'text', required, maxLength: 500 })
+const textarea = (name: string, label: string, required = false): Field => ({ name, label, type: 'textarea', required, maxLength: 12000 })
+const lines = (name: string, label: string): Field => ({ name, label, type: 'array', fields: [textarea('value', 'Texte', true)] })
+const asset = (name: string, label: string): Field => ({ name, label, type: 'text', validate: (value: unknown) => !value || (typeof value === 'string' && /^\/content\/[A-Za-z0-9_./% -]+$/.test(value) && !value.includes('..')) || 'Chemin d’un média existant : /content/…' })
+const upload = (name: string, label: string): Field => ({name, label, type:'upload', relationTo:'media'})
+const status = (): Field => ({ name: 'status', label: 'Publication', type: 'select', required: true, defaultValue: 'draft', options: [{label:'Brouillon',value:'draft'},{label:'Publié',value:'published'}], index: true })
+const slug = (): Field => ({name:'slug',label:'Identifiant URL',type:'text',required:true,unique:true,index:true,validate:(v:unknown)=>typeof v==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) || 'Utilisez des lettres minuscules, chiffres et tirets.'})
+const pathOrUpload = (pathName:string, uploadName:string,label:string): Field[] => [asset(pathName,label+' (chemin existant)'),upload(uploadName,label+' (nouveau média)')]
+const mediaFields = (): Field[] => [
+ {name:'type',label:'Type',type:'select',options:['image','video'],required:true,defaultValue:'image'},
+ ...pathOrUpload('src','file','Fichier'), ...pathOrUpload('poster','posterFile','Affiche vidéo'),
+ text('caption','Légende'),text('alt','Texte alternatif'),text('label','Libellé')
+]
+const Users: CollectionConfig = { slug:'users',labels:{singular:'Administrateur',plural:'Administrateurs'}, auth:true, admin:{useAsTitle:'email',group:'Administration'},access:{read:staff,create:staff,update:staff,delete:staff},fields:[text('name','Nom')] }
+const Media: CollectionConfig = {slug:'media',labels:{singular:'Média',plural:'Médias'},admin:{group:'Contenu',useAsTitle:'filename'},access:{read:staffOrService,create:staff,update:staff,delete:staff},upload:{staticDir:mediaDir,mimeTypes:['image/jpeg','image/png','image/webp','image/avif','video/mp4','video/webm']},fields:[text('alt','Texte alternatif',true)]}
+const Posts: CollectionConfig = {
+ slug:'posts',labels:{singular:'Article',plural:'Articles'}, admin:{group:'Contenu',useAsTitle:'title',defaultColumns:['title','status','category','publishedAt']},access:editorialAccess,
+ hooks:{beforeValidate:[({data,originalDoc})=>{ const merged={...originalDoc,...data}; if(merged.status==='published'&&!merged.image&&!merged.coverUpload) throw new Error('Une couverture est nécessaire pour publier un article.'); return data }]},
+ fields:[slug(),status(),text('title','Titre',true),text('category','Catégorie',true),textarea('excerpt','Résumé',true),
+  {name:'publishedAt',label:'Date de publication',type:'date',required:true,defaultValue:()=>new Date().toISOString()},
+  {name:'sortOrder',label:'Ordre à date égale',type:'number',defaultValue:100},
+  lines('tags','Thèmes'), lines('serviceIds','Identifiants de services'),text('projectSlug','Identifiant du projet associé'),
+  ...pathOrUpload('image','coverUpload','Couverture'),text('imageAlt','Texte alternatif',true),
+  {name:'imageCredit',label:'Crédit image',type:'group',fields:[text('name','Auteur'),text('url','Source'),text('licenseUrl','Licence')]},
+  {name:'sources',label:'Références',type:'array',fields:[text('label','Nom',true),text('href','URL',true)]},
+  {name:'sections',label:'Sections de l’article',type:'array',required:true,minRows:1,fields:[text('heading','Titre de section',true),lines('paragraphs','Paragraphes'),lines('items','Liste à puces')]},
+  {name:'original',type:'json',admin:{hidden:true},access:{create:()=>false,update:()=>false}}
+ ]
+}
+const Projects: CollectionConfig = {
+ slug:'projects',labels:{singular:'Projet',plural:'Projets'},admin:{group:'Contenu',useAsTitle:'name',defaultColumns:['name','status','group','sortOrder']},access:editorialAccess,
+ fields:[slug(),status(),text('name','Nom du projet',true),text('headline','Accroche',true),textarea('summary','Résumé',true),
+  {name:'group',label:'Catégorie dans la liste',type:'select',required:true,defaultValue:'Contenus & campagnes', options:['Contenus & campagnes','Stratégie & projets en cours','Solutions digitales','Parcours du fondateur','Partenariats & transmission','Non listé']},
+  {name:'sortOrder',label:'Ordre d’affichage',type:'number',defaultValue:100},lines('tags','Informations du projet'),
+  text('listingDescription','Description de la carte'),text('listingStatus','Statut sur la carte'),
+  ...pathOrUpload('cover','coverUpload','Couverture'),...pathOrUpload('logo','logoUpload','Logo'),text('logoAlt','Texte alternatif du logo'),
+  text('seoTitle','Titre SEO'),textarea('seoDescription','Description SEO'),
+  lines('paragraphs','Paragraphes de présentation'),
+  {name:'sections',label:'Supports et contenu du projet',type:'array',fields:[
+   {name:'type',type:'select',required:true,defaultValue:'deliverables',options:[{label:'Supports visuels',value:'deliverables'},{label:'Notes de résultat',value:'result'}]},text('heading','Titre',true),lines('paragraphs','Paragraphes'),
+   {name:'items',label:'Médias',type:'array',fields:mediaFields()},
+   {name:'more',label:'Médias supplémentaires',type:'group',fields:[text('label','Bouton'),{name:'items',type:'array',fields:mediaFields()}]}
+  ]},
+  {name:'story',label:'Étude de cas',type:'group',fields:[textarea('intro','Introduction'),text('challengeTitle','Titre du défi'),lines('challengeParagraphs','Le défi'),
+   {name:'approachRows',type:'array',label:'Notre approche',fields:[text('title','Titre'),textarea('body','Description',true),textarea('note','Note')]},
+   textarea('approachClosing','Conclusion de l’approche'),text('takeawayTitle','Titre du résultat'),textarea('takeawayDelivered','Livrables'),text('takeawayStatus','Statut'),textarea('takeawayNote','Note de résultat'),
+   text('ctaTitle','Titre de l’invitation'),textarea('ctaBody','Texte de l’invitation'),text('ctaLabel','Libellé du bouton')]},
+  {name:'original',type:'json',admin:{hidden:true},access:{create:()=>false,update:()=>false}}
+ ]
+}
+const Emails: CollectionConfig = {slug:'emails',labels:{singular:'Email',plural:'Emails'},admin:{group:'Activité',useAsTitle:'subject',defaultColumns:['subject','status','to','attempts','createdAt']},access:{read:staff,create:()=>false,update:staff,delete:staff},fields:[
+ text('to','Destinataire',true),text('subject','Objet',true),textarea('body','Message',true),text('replyTo','Répondre à'),
+ {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','sending','sent','failed'],index:true},
+ {name:'attempts',type:'number',defaultValue:0}, {name:'nextAttemptAt',type:'date'}, {name:'sentAt',type:'date'},textarea('lastError','Dernière erreur')
+]}
+const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','email','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
+ text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site web'),text('service','Service'),textarea('message','Projet',true),
+ {name:'status',type:'select',defaultValue:'new',required:true,options:['new','contacted','discussion','converted','closed'],index:true},textarea('notes','Notes internes')
+],hooks:{beforeChange:[({operation,data})=>operation==='create'?{...data,status:'new'}:data],afterChange:[async ({doc,operation,req})=>{
+ if(operation!=='create') return doc
+ const recipients = (process.env.CONTACT_TO_EMAILS || 'contact@clevr-agency.com').split(',').map(s=>s.trim()).filter(Boolean)
+ await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
+ if(process.env.CONTACT_ACKNOWLEDGEMENT==='true') await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:'Votre demande a bien été reçue — Clevr',body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
+ return doc
+}]}}
+const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentaire',plural:'Commentaires'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','postSlug','status','createdAt']},access:{read:staffOrService,create:staffOrService,update:staff,delete:staff},fields:[
+ text('postSlug','Article',true),text('name','Nom',true),{name:'message',type:'textarea',required:true,maxLength:2000},
+ {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','approved','rejected'],index:true},textarea('reply','Réponse de l’équipe Clevr')
+],hooks:{beforeChange:[({data,operation})=>operation==='create'?{...data,status:'pending',reply:''}:data]}}
+
+const secret = process.env.PAYLOAD_SECRET
+if (!secret || secret.length < 32) throw new Error('PAYLOAD_SECRET must contain at least 32 characters.')
+export default buildConfig({
+ secret,
+ serverURL: process.env.CMS_PUBLIC_URL || '',
+ admin: { user:'users', importMap:{baseDir:here}, meta:{titleSuffix:' — Clevr'}, components:{beforeDashboard:['./components/Overview#default']} },
+ collections: [Users,Media,Posts,Projects,Leads,Comments,Emails],
+ db: sqliteAdapter({ client:{url:process.env.DATABASE_URI || 'file:./data/clevr.db'},wal:true,push:process.env.CMS_SCHEMA_PUSH==='true' }),
+ typescript:{outputFile:path.resolve(here,'payload-types.ts')},
+ graphQL:{disable:true}
+})

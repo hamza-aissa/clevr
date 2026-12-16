@@ -7,6 +7,7 @@ import HomeServices from '../components/home/services.jsx';
 import Collaboration from '../components/home/collaboration.jsx';
 import HomeContact from '../components/home/contact.jsx';
 
+export const dynamic = "force-dynamic";
 export default function HomePage() {
   return (
     <>

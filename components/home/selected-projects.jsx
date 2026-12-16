@@ -1,8 +1,9 @@
 import { featuredProjects } from '../../content/home.js';
-import { getProject } from '../../lib/projects.js';
+import { getPublishedProjects } from '../../lib/cms.js';
 import ProjectCard from './project-card.jsx';
 
-export default function SelectedProjects() {
+export default async function SelectedProjects() {
+  const projects = await getPublishedProjects();
   return (
     <section className="home-work home-wrap home-section" aria-labelledby="selected-title" id="work">
       <div className="home-section-heading">
@@ -13,7 +14,8 @@ export default function SelectedProjects() {
       </div>
       <div className="home-project-grid">
         {featuredProjects.map(item => {
-          const project = getProject(item.slug);
+          const project = projects.find(p => p.slug === item.slug);
+          if (!project?.listing) return null;
           return <ProjectCard key={item.slug} {...item} name={project.name} status={project.listing.status} />;
         })}
       </div>

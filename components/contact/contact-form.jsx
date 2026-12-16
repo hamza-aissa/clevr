@@ -28,7 +28,7 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
     if (!deliveryEnabled) {
       const serviceTitle = getServiceOption(values.service)?.title || 'À définir ensemble';
       const body = `Nom : ${values.name}\nEmail : ${values.email}\nBesoin : ${serviceTitle}\nSite : ${values.businessWebsite || 'Non renseigné'}\n\n${values.message}`;
-      setDraft(`mailto:professionalchedly@gmail.com?subject=${encodeURIComponent('Un projet avec Clevr — ' + values.name)}&body=${encodeURIComponent(body)}`);
+      setDraft(`mailto:contact@clevr-agency.com?subject=${encodeURIComponent('Un projet avec Clevr — ' + values.name)}&body=${encodeURIComponent(body)}`);
       setNotice('Votre brouillon est prêt. Ouvrez votre messagerie pour le vérifier et l’envoyer. Aucun message n’a encore été envoyé.');
       return;
     }
@@ -41,18 +41,18 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
       });
       if (!response.ok) throw new Error('delivery-failed');
       setStatus('success');
-      setNotice('Votre message a été transmis. Merci d’avoir partagé votre projet avec Clevr.');
+      setNotice('Votre demande a bien été reçue. Merci d’avoir partagé votre projet avec Clevr.');
       form.reset();
       setSelectedService('');
     } catch {
       setStatus('error');
-      setNotice('L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à professionalchedly@gmail.com.');
+      setNotice('L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à contact@clevr-agency.com.');
     }
   }
 
   return (
     <form className="inquiry-form" onSubmit={submit} onChange={() => { setDraft(''); if (status !== 'sending') { setNotice(''); setStatus('idle'); } }}>
-      {!deliveryEnabled && <p className="inquiry-form-intro">Présentez votre projet ici, puis envoyez-le depuis votre messagerie. Vous pouvez aussi nous écrire directement à <a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>.</p>}
+      {!deliveryEnabled && <p className="inquiry-form-intro">Présentez votre projet ici, puis envoyez-le depuis votre messagerie. Vous pouvez aussi nous écrire directement à <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>.</p>}
       <label><span>Votre nom</span><input autoComplete="name" maxLength={120} name="name" required /></label>
       <label><span>Votre email</span><input autoComplete="email" maxLength={254} name="email" required type="email" /></label>
       <label><span>Le site de votre entreprise <small>(facultatif)</small></span><input autoComplete="url" maxLength={2048} name="businessWebsite" placeholder="https://" type="url" /></label>
@@ -71,7 +71,7 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
       </button>
       <p role="status" aria-live="polite" className={`inquiry-notice ${status === 'error' ? 'is-error' : ''}`}>{notice || (deliveryEnabled ? 'Vos coordonnées servent uniquement à échanger sur votre demande.' : 'Vous gardez la main sur l’envoi depuis votre application email.')}</p>
       {draft && <a className="home-text-link" href={draft}>Ouvrir mon application email</a>}
-      {status === 'error' && <a className="home-text-link" href="mailto:professionalchedly@gmail.com">Nous écrire par email</a>}
+      {status === 'error' && <a className="home-text-link" href="mailto:contact@clevr-agency.com">Nous écrire par email</a>}
     </form>
   );
 }

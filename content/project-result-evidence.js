@@ -42,7 +42,8 @@ const profiles = {
 };
 
 export function getProjectResultEvidence(project) {
-  const profile = projectResults[project.slug].profile;
+  const profile = projectResults[project.slug]?.profile;
+  if (!profile || !profiles[profile]) return null;
   return {
     title: 'Les résultats du projet.',
     isPlaceholder: true,

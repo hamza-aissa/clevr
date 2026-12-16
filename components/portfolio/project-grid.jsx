@@ -1,18 +1,17 @@
 import ProjectCardMotion from './project-card-motion.jsx';
-import { getProject } from '../../lib/projects.js';
 import styles from '../../styles/work.module.css';
 
-export default function ProjectGrid({ slugs }) {
+export default function ProjectGrid({ projects }) {
   return (
     <ul className={styles.grid}>
-      {slugs.map((slug, index) => {
-        const project = getProject(slug);
+      {projects.map((project, index) => {
+        const slug = project.slug;
         const { listing } = project;
         const year = project.tags?.[1]?.match(/\b(?:19|20)\d{2}\b/)?.[0];
 
         return (
           <ProjectCardMotion key={slug} href={`/work/${slug}`} image={
-                <img src={listing.cover} alt={listing.brand.logo.alt} width="720" height="405"
+                <img src={listing.cover || "/content/covers/fonds/clair.svg"} alt={listing.brand.logo?.alt || listing.name} width="720" height="405"
                   loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
               }>
               <div className={styles.caption}>

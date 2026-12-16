@@ -2,7 +2,7 @@ import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
 import ProjectGrid from '../../components/portfolio/project-grid.jsx';
-import { projectGroups } from '../../lib/projects.js';
+import { getPublishedProjects, getListedProjects } from '../../lib/cms.js';
 import styles from '../../styles/work.module.css';
 
 export const metadata = {
@@ -10,7 +10,9 @@ export const metadata = {
   description: 'Explorez les projets de Clevr Agency : des contenus vidéo et photo qui donnent à voir le travail des professionnels, leurs produits et leur savoir-faire.'
 };
 
-export default function WorkPage() {
+export const dynamic = "force-dynamic";
+export default async function WorkPage() {
+  const projects = getListedProjects(await getPublishedProjects());
   return (
     <>
       <SiteHeader />
@@ -23,7 +25,7 @@ export default function WorkPage() {
           </h1>
         </section>
         <section className={`${styles.wrap} ${styles.index}`} aria-labelledby="work-title">
-          <ProjectGrid slugs={projectGroups.flatMap(group => group.slugs)} />
+          <ProjectGrid projects={projects} />
         </section>
         <PageCta id="work-contact-title" variant="showcase" title="Votre projet a aussi une histoire."
           body="Un lieu, une activité, une offre à faire découvrir. Trouvons ensemble la manière de lui donner forme."

@@ -6,25 +6,21 @@ import CaseStory from '../../../components/portfolio/case-story.jsx';
 import ProjectEvidence from '../../../components/portfolio/project-evidence.jsx';
 import NextProject from '../../../components/portfolio/next-project.jsx';
 import ProjectInquiry from '../../../components/portfolio/project-inquiry.jsx';
-import { projects, getProject } from '../../../lib/projects.js';
+import { getPublishedProject } from '../../../lib/cms.js';
 import { getCaseStudy } from '../../../lib/case-studies.js';
 import styles from '../../../styles/project-detail.module.css';
 import visualStyles from '../../../styles/project-visual.module.css';
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  return getProject(slug)?.metadata ?? {};
+  return (await getPublishedProject(slug))?.metadata ?? {};
 }
 
 export default async function WorkProjectPage({ params }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getPublishedProject(slug);
   if (!project) notFound();
   const story = getCaseStudy(project);
   return (

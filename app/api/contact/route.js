@@ -1,3 +1,4 @@
 import { createContactHandler } from '../../../lib/contact.js';
 
-export const POST = createContactHandler();
+import { cmsEnabled, submitLead } from '../../../lib/cms.js';
+export const POST = createContactHandler({ persist: cmsEnabled() ? submitLead : null });

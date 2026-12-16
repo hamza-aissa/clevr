@@ -20,7 +20,7 @@ export default function ContactIntro({ projectContext = null }) {
       </div>
       <div className={styles.methods} aria-label="Autres moyens de contacter Clevr Agency">
         <a href="tel:+21628762120">+216 28 762 120</a>
-        <a href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>
+        <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>
         <a href="https://www.instagram.com/clevr.agency/" rel="noreferrer" target="_blank">Instagram<span className="sr-only"> (nouvel onglet)</span></a>
         <Link href="/work">Voir nos projets</Link>
       </div>
