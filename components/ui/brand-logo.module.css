@@ -1,5 +1,14 @@
-.mark { position: relative; display: block; width: 100%; aspect-ratio: 412 / 116; container-type: inline-size; overflow: visible; }
-.word { position: absolute; inset-inline-start: 2.18%; inset-block-start: 50%; transform: translateY(-50%); display: flex; align-items: baseline; font-family: var(--sans); font-size: 30.7cqw; font-weight: 900; line-height: 1; letter-spacing: -.025em; white-space: nowrap; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
-.word > span { display: inline-block; }
-.dot { position: absolute; inset-inline-start: 94.417%; inset-block-start: 75.862%; width: 7.039%; height: 25%; transform: translate(-50%, -50%); border-radius: 50%; background: #274b39; }
-.outlined .word { color: transparent; -webkit-text-stroke: 1px var(--sage); }
+/* Geometry and letterforms come from the supplied Desktop/clevr-logo.png.
+ * Masking the original artwork lets the same mark inherit header/footer colors.
+ * The loader uses these exact same letters and period coordinates. */
+.mark { --logo-dot-x: 92.2728%; --logo-dot-y: 71.8519%; --logo-dot-width: 6.7916%; position: relative; display: block; width: 100%; aspect-ratio: 854 / 270; overflow: visible; }
+.word, .letter { position: absolute; inset: 0; display: block; }
+.letter { background: currentColor; mask: url('/brand/clevr-wordmark-mask.svg') center / 100% 100% no-repeat; }
+.letter:nth-child(1) { clip-path: inset(0 74.5% 0 0); }
+.letter:nth-child(2) { clip-path: inset(0 67.2% 0 25.5%); }
+.letter:nth-child(3) { clip-path: inset(0 50% 0 32.8%); }
+.letter:nth-child(4) { clip-path: inset(0 31.1% 0 50%); }
+.letter:nth-child(5) { clip-path: inset(0 15% 0 68.9%); }
+.dot { position: absolute; left: var(--logo-dot-x); top: var(--logo-dot-y); width: var(--logo-dot-width); height: 21.4815%; transform: translate(-50%, -50%); border-radius: 999px; background: #274b39; }
+.outlined .word { filter: url(#clevr-wordmark-outline); }
+.filters { position: absolute; overflow: hidden; pointer-events: none; }

@@ -8,11 +8,11 @@ export default {
   "name": "Idium Tomorrow",
   "headline": "Des contenus courts pour un centre de langues.",
   "tags": [
-    "Réalisation du fondateur",
-    "Avant le lancement de Clevr",
+    "Création de contenu",
+    "Formats courts pour les réseaux sociaux",
     "Création vidéo · Réseaux sociaux"
   ],
-  "summary": "Avant de lancer Clevr, Chedly a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
+  "summary": "L’équipe Clevr a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
   "brand": {
     "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
@@ -21,8 +21,8 @@ export default {
     }
   },
   "paragraphs": [
-    "Avant de lancer Clevr, Chedly a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
-    "Cette référence appartient au parcours du fondateur avant la création de l’agence. Elle témoigne d’une expérience de création de contenu pour le secteur de la formation, avec un périmètre ciblé sur la présence sociale de l’établissement."
+    "L’équipe Clevr a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
+    "Cette référence présente notre expérience de création de contenu pour le secteur de la formation, avec un périmètre ciblé sur la présence sociale de l’établissement."
   ],
   "sections": [
     {
@@ -54,7 +54,7 @@ export default {
   "listing": {
     "name": "Idium Tomorrow",
     "description": "Des contenus courts pour un centre de langues.",
-    "status": "Réalisation du fondateur",
+    "status": "Création de contenu",
     "brand": {
       "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {

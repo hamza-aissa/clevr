@@ -8,7 +8,7 @@ export default function AboutStory() {
       <div>
         <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">Une implication directe</span>
         <h2>Du premier échange au dernier détail.</h2>
-        <p>Chedly Omrane, fondateur de Clevr, relie la stratégie, le tournage et le montage. Il reste votre interlocuteur direct, avec des collaborateurs choisis selon le projet.</p>
+        <p>Chez Clevr, notre équipe relie la stratégie, le tournage et le montage. Nous vous accompagnons directement, avec les compétences adaptées à votre projet.</p>
         <p>Basée à Tunis, l’agence transforme la compréhension de votre activité en sujets et contenus vidéo conçus pour expliquer votre savoir-faire, montrer votre travail ou répondre aux questions de vos clients.</p>
       </div>
     </section>

@@ -33,7 +33,7 @@ export const projectApproachCopy = {
   },
   'forum-orientation-oit': {
     closing: 'Une captation des prises de parole du forum, complétée par une sélection photo distincte.',
-    note: 'Il s’agit d’une réalisation personnelle de Chedly, et non d’un partenariat institutionnel de Clevr.',
+    note: 'Cette captation ne constitue pas un partenariat institutionnel avec l’organisateur.',
   },
   idium: {
     closing: 'Deux reels mentionnés dans les archives, dont un format court présenté dans le portfolio.',

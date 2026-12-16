@@ -13,6 +13,7 @@ export default function HomeContact() {
               <h2 id="contact-title">Et si on parlait<br />de votre projet ?</h2>
               <p>Votre activité, votre idée, ce que vous aimeriez créer. Le premier échange nous permet de comprendre votre besoin et les formats à envisager.</p>
               <a className="home-button" href="/contact">Parlons de votre projet</a>
+              <a className="home-text-link" href="#newsletter">Recevoir les conseils de Clevr par email</a>
               <a className="home-cta-email" href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>
             </div>
             <AgencyNote />

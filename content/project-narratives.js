@@ -53,25 +53,25 @@ export const projectNarratives = {
   ),
   'forum-orientation-oit': narrative(
     'Mettre les explications des établissements au premier plan.',
-    ['Le forum d’orientation du 27 juin 2026 accueillait notamment de nouveaux bacheliers, des stands d’écoles publiques et privées et une conférence. La captation réalisée par Chedly se construit au contact de ces établissements.', 'Le sujet central est l’orientation : présenter les écoles, leurs spécialités et les perspectives de carrière en donnant la parole aux responsables présents sur place.'],
+    ['Le forum d’orientation du 27 juin 2026 accueillait notamment de nouveaux bacheliers, des stands d’écoles publiques et privées et une conférence. La captation réalisée par l’équipe Clevr se construit au contact de ces établissements.', 'Le sujet central est l’orientation : présenter les écoles, leurs spécialités et les perspectives de carrière en donnant la parole aux responsables présents sur place.'],
     [
       ['Aller chercher les prises de parole.', 'Le travail de terrain consiste à passer d’un stand à l’autre pour filmer les responsables. Le contexte du forum reste présent dans la captation, tandis que les explications de chaque intervenant portent le contenu.'],
       ['Garder les références distinctes.', 'La captation du forum et les autres photographies événementielles de l’OIT sont présentées séparément. Cette organisation permet de découvrir les deux types de réalisation sans les confondre dans une seule couverture d’événement.'],
     ],
-    'Une captation de prises de parole au forum d’orientation, complétée dans ce portfolio par une sélection distincte de photographies événementielles. Réalisation personnelle de Chedly.',
+    'Une captation de prises de parole au forum d’orientation, complétée dans ce portfolio par une sélection distincte de photographies événementielles. Captation événementielle.',
     ['Votre événement réunit des voix à faire entendre.', 'Parlons des intervenants, des échanges et des moments que vous souhaitez conserver et partager après votre événement.', 'Parlons de votre captation'],
     'La vidéo restitue les prises de parole du forum. La sélection photo correspond à d’autres réalisations événementielles pour l’OIT.',
   ),
   idium: narrative(
     'Donner ses premiers contenus à un compte neuf.',
-    ['Idium Tomorrow est un centre de langues pour lequel Chedly a créé des formats courts avant le lancement de Clevr. Le compte de l’établissement était alors neuf.', 'Le périmètre était ciblé : produire du contenu pour les réseaux sociaux du centre. Les archives mentionnent deux reels, dans une expérience consacrée au secteur de la formation.'],
+    ['Idium Tomorrow est un centre de langues pour lequel l’équipe Clevr a créé des formats courts. Le compte de l’établissement était alors neuf.', 'Le périmètre était ciblé : produire du contenu pour les réseaux sociaux du centre. Les archives mentionnent deux reels, dans une expérience consacrée au secteur de la formation.'],
     [
       ['Commencer par des formats courts.', 'Les reels constituent le format retenu pour cette première présence sociale. La contribution se concentre sur la création vidéo pour l’établissement, avec un périmètre adapté à ce démarrage.'],
-      ['Présenter une expérience à son juste périmètre.', 'Cette référence appartient au parcours du fondateur. Le film conservé permet de découvrir ce travail concret sans le transformer en promesse d’accompagnement complet ou en campagne dont les résultats ne sont pas documentés.'],
+      ['Présenter une expérience à son juste périmètre.', 'Cette référence présente notre travail dans le secteur de la formation. Le film conservé permet de découvrir ce travail concret sans le transformer en promesse d’accompagnement complet ou en campagne dont les résultats ne sont pas documentés.'],
     ],
     'Une expérience de création vidéo pour un centre de langues : deux reels mentionnés dans les archives, dont un format court présenté ici.',
     ['Votre activité démarre sur les réseaux ?', 'Définissons les premiers sujets à montrer et un périmètre de production adapté à votre établissement.', 'Préparons vos premiers contenus'],
-    'Un format court conservé dans les archives de cette réalisation du fondateur.',
+    'Un format court conservé dans les archives de ce projet de création de contenu.',
   ),
   ishri: narrative(
     'Faire comprendre la solution à partir du quotidien.',

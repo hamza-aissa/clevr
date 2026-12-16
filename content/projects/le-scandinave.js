@@ -12,7 +12,7 @@ export default {
     "Gestion en 2025 · Nexus depuis juin 2026",
     "Site web · Réseaux sociaux · Application métier"
   ],
-  "summary": "Le Scandinave, barbershop dirigé par Oussema, est le premier client de Chedly. Le travail a commencé par un site web et les réseaux sociaux du salon, puis s’est étendu à sa gestion : un système sous Google Sheets, devenu ensuite une application métier, Nexus.",
+  "summary": "Le Scandinave, barbershop dirigé par Oussema, est le premier client de Clevr. Le travail a commencé par un site web et les réseaux sociaux du salon, puis s’est étendu à sa gestion : un système sous Google Sheets, devenu ensuite une application métier, Nexus.",
   "brand": {
     "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
@@ -21,8 +21,8 @@ export default {
     }
   },
   "paragraphs": [
-    "Le Scandinave, barbershop dirigé par Oussema, est le premier client de Chedly. Le travail a commencé par un site web et les réseaux sociaux du salon, puis s’est étendu à sa gestion : un système sous Google Sheets, devenu ensuite une application métier, Nexus.",
-    "Chedly a créé le site du salon, puis a encouragé Oussema à publier et a géré ses réseaux sociaux, aux côtés d’autres créateurs de contenu.",
+    "Le Scandinave, barbershop dirigé par Oussema, est le premier client de Clevr. Le travail a commencé par un site web et les réseaux sociaux du salon, puis s’est étendu à sa gestion : un système sous Google Sheets, devenu ensuite une application métier, Nexus.",
+    "L’équipe Clevr a créé le site du salon, puis a encouragé Oussema à publier et a géré ses réseaux sociaux, aux côtés d’autres créateurs de contenu.",
     "Pour remplacer le cahier de gestion, il a ensuite conçu un système associant Google Sheets, Google Apps Script et Looker Studio. Ce système a servi de base à Nexus, une application web pensée pour le mobile, avec la saisie des transactions et la paie."
   ],
   "sections": [

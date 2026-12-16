@@ -1,3 +1,4 @@
+import NewsletterForm from '../newsletter/newsletter-form.jsx';
 import Link from 'next/link';
 import styles from './site-footer.module.css';
 import BrandLogo from '../ui/brand-logo.jsx';
@@ -54,6 +55,10 @@ export default function SiteFooter() {
             </div>
           </div>
         </div>
+        <section className={styles.newsletter} id="newsletter" aria-labelledby="newsletter-title">
+          <div><h2 id="newsletter-title">Gardons le lien.</h2><p>Nos idées, nos projets et nos conseils pour votre communication, directement dans votre boîte mail.</p></div>
+          <NewsletterForm />
+        </section>
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} Clevr Agency</p>
           <p>Tous droits réservés.</p>

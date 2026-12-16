@@ -30,3 +30,11 @@ export const clientReferences = [
   'le-scandinave', 'porto', 'forum-orientation-oit', 'landalucci', 'melkart', 'darkafe',
   'dexon', 'idium',
 ];
+
+// Provisional figures requested for the layout; replace with validated figures in the dashboard.
+export const homeMetrics = [
+  { value: '18', label: 'Clients accompagnés' },
+  { value: '+240 %', label: 'Croissance obtenue avec nos clients' },
+  { value: '18', label: 'Projets réalisés' },
+];
+export const homeArticleSlugs = ['archigora-deux-publics', 'landalucci-en-images', 'prolonger-une-prise-de-parole'];

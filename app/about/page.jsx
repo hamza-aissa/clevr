@@ -9,8 +9,8 @@ import AgencyValues from '../../components/about/values.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
 
 export const metadata = {
-  title: 'À propos de Clevr Agency | Chedly Omrane',
-  description: 'Découvrez Clevr Agency et son fondateur Chedly Omrane : une approche de terrain pour relier votre expertise à une présence en ligne claire et crédible.'
+  title: 'À propos de Clevr Agency',
+  description: 'Découvrez Clevr Agency : une approche de terrain pour relier votre expertise à une présence en ligne claire et crédible.'
 };
 
 export default function AboutPage() {

@@ -60,8 +60,8 @@
 /* Loader capsule path: percentage coordinates are tied to the wordmark, including the pause at the lower-right period. */
 @keyframes loader-capsule-position {
   0%, 4.444% {
-    left: 94.417%;
-    top: 75.862%;
+    left: var(--logo-dot-x);
+    top: var(--logo-dot-y);
   }
   15.556% {
     left: 18.932%;
@@ -76,26 +76,26 @@
     top: 50%;
   }
   43.333%, 100% {
-    left: 94.417%;
-    top: 75.862%;
+    left: var(--logo-dot-x);
+    top: var(--logo-dot-y);
   }
 }
 /* Loader capsule stretch: widens during travel and returns to the original period width at rest. */
 @keyframes loader-capsule-width {
   0%, 4.444% {
-    width: 7.039%;
+    width: var(--logo-dot-width);
   }
   11.111% {
     width: 21.359%;
   }
   17.222%, 25.556% {
-    width: 7.039%;
+    width: var(--logo-dot-width);
   }
   30.556% {
     width: 24.272%;
   }
   36.667%, 100% {
-    width: 7.039%;
+    width: var(--logo-dot-width);
   }
 }
 
@@ -937,10 +937,6 @@ img.real-logo {
   opacity: .5;
 }
 /* ── Loading screen ── */
-/* Vertically align the animated letters around their existing wordmark baseline. */
-.loader-word {
-  transform: translateY(-50%);
-}
 /* Final wordmark entrance overrides the earlier shared letter animation; retain this timing and source order. */
 .loader-word .loader-letter {
   opacity: 0;

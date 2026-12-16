@@ -143,7 +143,7 @@ export const projectVisuals = {
     title: 'Un compte neuf, une première matière vidéo.',
     slides: [
       slide('Le format court', 'Donner à découvrir le centre.', 'Un reel conservé illustre le travail de création pour le centre de langues.', 'idium.mp4'),
-      slide('Le périmètre', 'Une expérience du fondateur.', 'Deux reels sont mentionnés dans les archives, avant le lancement de Clevr.', null, ['Centre de langues', 'Formats courts', 'Présence sociale']),
+      slide('Le périmètre', 'Des contenus pour la formation.', 'Deux reels sont mentionnés dans les archives du projet.', null, ['Centre de langues', 'Formats courts', 'Présence sociale']),
     ],
   },
   'forum-orientation-oit': {

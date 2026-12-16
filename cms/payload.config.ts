@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { timingSafeEqual } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
-import { buildConfig, type Access, type CollectionConfig, type Field } from 'payload'
+import { buildConfig, type Access, type CollectionConfig, type GlobalConfig, type Field } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -50,7 +50,7 @@ const Posts: CollectionConfig = {
 const Projects: CollectionConfig = {
  slug:'projects',labels:{singular:'Projet',plural:'Projets'},admin:{group:'Contenu',useAsTitle:'name',defaultColumns:['name','status','group','sortOrder']},access:editorialAccess,
  fields:[slug(),status(),text('name','Nom du projet',true),text('headline','Accroche',true),textarea('summary','Résumé',true),
-  {name:'group',label:'Catégorie dans la liste',type:'select',required:true,defaultValue:'Contenus & campagnes', options:['Contenus & campagnes','Stratégie & projets en cours','Solutions digitales','Parcours du fondateur','Partenariats & transmission','Non listé']},
+  {name:'group',label:'Catégorie dans la liste',type:'select',required:true,defaultValue:'Contenus & campagnes', options:['Contenus & campagnes','Stratégie & projets en cours','Solutions digitales','Formation & événementiel','Partenariats & transmission','Non listé']},
   {name:'sortOrder',label:'Ordre d’affichage',type:'number',defaultValue:100},lines('tags','Informations du projet'),
   text('listingDescription','Description de la carte'),text('listingStatus','Statut sur la carte'),
   ...pathOrUpload('cover','coverUpload','Couverture'),...pathOrUpload('logo','logoUpload','Logo'),text('logoAlt','Texte alternatif du logo'),
@@ -88,13 +88,40 @@ const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentair
  {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','approved','rejected'],index:true},textarea('reply','Réponse de l’équipe Clevr')
 ],hooks:{beforeChange:[({data,operation})=>operation==='create'?{...data,status:'pending',reply:''}:data]}}
 
+const Homepage: GlobalConfig = {
+ slug:'homepage',label:'Page d’accueil',admin:{group:'Contenu'},access:{read:staffOrService,update:staff},
+ fields:[
+  {name:'featuredArticles',label:'Les trois articles à la une',type:'group',admin:{description:'Choisissez trois articles publiés distincts, dans leur ordre d’affichage.'},fields:
+   ['one','two','three'].map((name,index)=>({name,label:'Article '+(index+1),type:'relationship' as const,relationTo:'posts' as const,filterOptions:{status:{equals:'published'}}}))},
+  {name:'metrics',label:'Chiffres clés',type:'array',minRows:3,maxRows:3,fields:[text('value','Chiffre',true),text('label','Libellé',true)],defaultValue:[
+   {value:'18',label:'Clients accompagnés'},
+   {value:'+240 %',label:'Croissance obtenue avec nos clients'},
+   {value:'18',label:'Projets réalisés'}
+  ],admin:{description:'Valeurs provisoires à remplacer par vos chiffres validés avant publication.'},
+   validate:(value:unknown)=>Array.isArray(value)&&value.length===3&&value.every(item=>typeof item?.value==='string'&&/^[+−-]?\d+(?:[.,]\d+)?(?:\s*[%kM+])?$/.test(item.value)&&typeof item?.label==='string'&&item.label.trim().length>0)||'Renseignez trois chiffres avec une valeur numérique et un libellé.'}
+ ],hooks:{beforeValidate:[({data})=>{
+  const picks=Object.values(data?.featuredArticles??{}).filter(Boolean).map(value=>typeof value==='object'&&value!==null&&'id' in value?value.id:value)
+  if(new Set(picks).size!==picks.length)throw new Error('Choisissez trois articles distincts.')
+  return data
+ }]}
+}
+const Subscribers: CollectionConfig = {
+ slug:'subscribers',labels:{singular:'Abonné newsletter',plural:'Abonnés newsletter'},admin:{group:'Activité',useAsTitle:'email',defaultColumns:['email','status','consentedAt','createdAt']},
+ access:{read:staffOrService,create:staffOrService,update:staffOrService,delete:staff},
+ fields:[{name:'email',type:'email',required:true,unique:true,index:true},
+  {name:'status',label:'Statut',type:'select',required:true,defaultValue:'subscribed',options:['subscribed','unsubscribed']},
+  {name:'consentedAt',label:'Consentement reçu le',type:'date',required:true},text('source','Formulaire d’origine'),
+  text('consentText','Texte du consentement',true)]
+}
+
 const secret = process.env.PAYLOAD_SECRET
 if (!secret || secret.length < 32) throw new Error('PAYLOAD_SECRET must contain at least 32 characters.')
 export default buildConfig({
  secret,
  serverURL: process.env.CMS_PUBLIC_URL || '',
  admin: { user:'users', importMap:{baseDir:here}, meta:{titleSuffix:' — Clevr'}, components:{beforeDashboard:['./components/Overview#default']} },
- collections: [Users,Media,Posts,Projects,Leads,Comments,Emails],
+ collections: [Users,Media,Posts,Projects,Leads,Comments,Emails,Subscribers],
+ globals:[Homepage],
  db: sqliteAdapter({ client:{url:process.env.DATABASE_URI || 'file:./data/clevr.db'},wal:true,push:process.env.CMS_SCHEMA_PUSH==='true' }),
  typescript:{outputFile:path.resolve(here,'payload-types.ts')},
  graphQL:{disable:true}

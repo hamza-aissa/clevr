@@ -8,11 +8,11 @@ export default {
   "name": "Ordre des Ingénieurs Tunisiens",
   "headline": "Filmer les échanges d’un forum d’orientation.",
   "tags": [
-    "Réalisation de Chedly",
+    "Captation événementielle",
     "27 juin 2026 · Forum d’orientation",
     "Captation · Prises de parole · Événementiel"
   ],
-  "summary": "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, Chedly a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
+  "summary": "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, L’équipe Clevr a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
   "brand": {
     "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
@@ -21,7 +21,7 @@ export default {
     }
   },
   "paragraphs": [
-    "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, Chedly a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
+    "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, L’équipe Clevr a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
     "Le travail de terrain consistait à passer d’un stand à l’autre pour filmer les responsables présentant leur établissement. Les prises de parole portaient sur les écoles, les spécialités et les perspectives de carrière associées aux parcours d’études. Ce format plaçait les explications des responsables au centre de la captation, dans le contexte même de l’événement."
   ],
   "sections": [
@@ -91,7 +91,7 @@ export default {
       "type": "result",
       "heading": "Le cadre de la mission.",
       "paragraphs": [
-        "Une réalisation personnelle de Chedly ; cette référence ne constitue pas un partenariat institutionnel de Clevr."
+        "Cette captation ne constitue pas un partenariat institutionnel avec l’organisateur."
       ]
     }
   ],
@@ -102,7 +102,7 @@ export default {
   "listing": {
     "name": "Ordre des Ingénieurs Tunisiens",
     "description": "Filmer les échanges d’un forum d’orientation.",
-    "status": "Réalisation de Chedly",
+    "status": "Captation événementielle",
     "brand": {
       "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {

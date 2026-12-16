@@ -1,0 +1,16 @@
+.form { width: 100%; display: grid; gap: 12px; color: inherit; }
+.form > label { font-size: 15px; font-weight: 500; }
+.row { display: flex; gap: 12px; }
+.row input { flex: 1; min-width: 0; min-height: 52px; padding: 14px 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 16px; }
+.row input::placeholder { color: inherit; opacity: .65; }
+.row button { min-height: 52px; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--sage); color: var(--black); font: inherit; font-weight: 600; cursor: pointer; }
+.row button:hover { background: var(--surface-accent); }
+.row button:disabled { opacity: .65; cursor: wait; }
+.form .consent { display: flex; align-items: start; gap: 10px; font-size: 13px; font-weight: 400; line-height: 1.6; }
+.consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage); }
+.consent a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.form :focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+.notice { min-height: 1.6em; font-size: 14px; line-height: 1.6; }
+.notice[data-error="true"] { color: #ffb3a7; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 600px) { .row { flex-direction: column; } .row button { align-self: start; } }

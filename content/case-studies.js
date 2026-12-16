@@ -28,11 +28,11 @@ export const caseStudies = {
     cta: { title: 'Votre marque a un univers à raconter.', body: 'Parlons de votre produit, de son public et de ce que votre prochain film doit faire ressentir.', label: 'Parlons de votre film de marque' },
   },
   'le-scandinave': {
-    intro: 'Premier client de Chedly, ce barbershop a d’abord eu besoin d’être visible, puis de mieux gérer son activité. Chaque étape a préparé la suivante.',
+    intro: 'Premier client de Clevr, ce barbershop a d’abord eu besoin d’être visible, puis de mieux gérer son activité. Chaque étape a préparé la suivante.',
     challenge: { title: 'Grandir avec le salon.', paragraphs: ['Le Scandinave est un barbershop dirigé par Oussema. Au départ, il fallait lui donner une existence en ligne : un site, puis des publications régulières sur les réseaux sociaux.', 'Un autre besoin est apparu au quotidien. Les recettes et les dépenses étaient notées dans un cahier, difficile à consulter et à partager. La mission s’est donc étendue de l’image du salon à sa gestion.'] },
     decisions: [
       { title: 'Créer le site du salon.', body: 'Le premier travail a donné au Scandinave son propre site web. C’est le point de départ de la collaboration.' },
-      { title: 'Installer une présence sociale.', body: 'Chedly a encouragé Oussema à publier, puis a géré les réseaux sociaux du salon et participé à la création de contenu.' },
+      { title: 'Installer une présence sociale.', body: 'L’équipe Clevr a encouragé Oussema à publier, puis a géré les réseaux sociaux du salon et participé à la création de contenu.' },
       { title: 'Remplacer le cahier par un système.', body: 'Google Sheets accueille les services et les dépenses, Apps Script réunit les données et Looker Studio les présente dans un tableau de bord.' },
       { title: 'Transformer le système en application.', body: 'Nexus reprend cette organisation dans une application pensée pour le mobile : revenus, dépenses, crédits clients et paie. Elle évolue avec les besoins du salon.' },
     ],

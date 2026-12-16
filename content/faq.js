@@ -13,7 +13,7 @@ export const faqGroups = [
       },
       {
         question: 'Avec qui vais-je échanger ?',
-        answer: 'Le premier échange se fait avec Chedly. Il relie la stratégie, le tournage et le montage, avec des collaborateurs choisis selon les besoins de votre projet.',
+        answer: 'Le premier échange se fait avec l’équipe Clevr. Nous relions la stratégie, le tournage et le montage, avec les compétences adaptées aux besoins de votre projet.',
       },
     ],
   },

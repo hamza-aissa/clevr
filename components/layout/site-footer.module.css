@@ -47,3 +47,8 @@
   .bottom { margin-block-start: 32px; flex-direction: column; gap: 8px; }
   .signature { margin-block-start: 32px; }
 }
+
+.newsletter { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.4fr); gap: 64px; margin-top: 48px; padding-top: 40px; border-top: 1px solid #ffffff2e; }
+.newsletter h2 { font-size: clamp(28px,3vw,40px); line-height: 1.15; letter-spacing: -.035em; font-weight: 500; }
+.newsletter p { margin-top: 16px; max-width: 38ch; color: var(--muted-dark); font-size: 16px; line-height: 1.7; }
+@media (max-width: 900px) { .newsletter { grid-template-columns: 1fr; gap: 24px; } }

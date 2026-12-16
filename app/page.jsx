@@ -1,3 +1,6 @@
+import HomeKpis from '../components/home/kpis.jsx';
+import HomeNews from '../components/home/news.jsx';
+import { getHomepageContent } from '../lib/cms.js';
 import SiteHeader from '../components/layout/site-header.jsx';
 import SplashLoader from '../components/layout/splash-loader.jsx';
 import HomeHero from '../components/home/hero.jsx';
@@ -8,17 +11,20 @@ import Collaboration from '../components/home/collaboration.jsx';
 import HomeContact from '../components/home/contact.jsx';
 
 export const dynamic = "force-dynamic";
-export default function HomePage() {
+export default async function HomePage() {
+  const { metrics, articles } = await getHomepageContent();
   return (
     <>
       <SplashLoader />
       <SiteHeader />
       <main id="main-content" className="page-frame" data-page="home">
         <HomeHero />
+        <HomeKpis metrics={metrics} />
         <SelectedProjects />
         <ClientReferences />
         <HomeServices />
         <Collaboration />
+        <HomeNews articles={articles} />
         <HomeContact />
       </main>
     </>
