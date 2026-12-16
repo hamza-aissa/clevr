@@ -28,9 +28,3 @@ export const clientReferences = [
   'archigora', 'electroshop', 'le-cercle-ibiza', 'le-scandinave-contenu', 'forum-orientation-oit',
   'landalucci', 'darkafe', 'dexon',
 ];
-
-export const collaborationDetails = [
-  { title: 'Votre besoin comme point de départ.', description: 'Votre activité, vos objectifs et ce que vous souhaitez créer nous permettent de définir le périmètre : un service précis ou un accompagnement complet.' },
-  { title: 'Un échange direct avec Chedly.', description: 'Il relie la stratégie, le tournage et le montage, avec des collaborateurs choisis selon les besoins de votre projet.' },
-  { title: 'Des contenus pensés pour leur usage.', description: 'Films, reels ou photographie : nous choisissons les formats et les canaux avec vous, en fonction de ce que vous avez à montrer.' },
-];

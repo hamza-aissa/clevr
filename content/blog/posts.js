@@ -1,11 +1,19 @@
+import { growthArticles } from './growth-articles.js';
+import { businessArticles } from './business-articles.js';
+
 export const blogPosts = [
   {
     slug: 'archigora-deux-publics',
     title: 'Archigora : une offre, deux publics.',
     category: 'Stratégie éditoriale',
+    publishedAt: '2026-12-16',
+    tags: ['Stratégie éditoriale', 'Positionnement', 'Publics', 'Écriture'],
+    projectSlug: 'archigora',
     excerpt:
       'Comment rendre une marketplace compréhensible pour les étudiants comme pour les agences.',
-    image: '/content/portfolio/archigora/logo-archigora.webp',
+    image: '/content/logos/archigora.png',
+    imageFit: 'contain',
+    imageBackground: '#11213d',
     imageAlt: 'Identité visuelle du projet Archigora',
     sections: [
       {
@@ -28,8 +36,12 @@ export const blogPosts = [
     slug: 'landalucci-en-images',
     title: 'Landalucci : Qamraya en images.',
     category: 'Direction créative',
+    publishedAt: '2026-12-16',
+    tags: ['Direction créative', 'Film de marque', 'Narration', 'Tournage'],
+    projectSlug: 'landalucci',
     excerpt: 'Construire un univers de marque autour de Qamraya, au-delà de la seule présentation du produit.',
-    image: '/content/portfolio/landalucci/landalucci-final-poster.jpg',
+    image: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg',
+    imagePosition: 'center 20%',
     imageAlt: 'Extrait du film réalisé pour Landalucci',
     sections: [
       {
@@ -52,6 +64,9 @@ export const blogPosts = [
     slug: 'prolonger-une-prise-de-parole',
     title: 'Prolonger une prise de parole.',
     category: 'Contenu éditorial',
+    publishedAt: '2026-12-16',
+    tags: ['Contenu éditorial', 'Formats courts', 'Prise de parole', 'Écriture'],
+    projectSlug: 'marwen-riahi',
     excerpt: 'Décliner un même sujet dans plusieurs formats tout en préservant le sens du propos.',
     image: '/content/portfolio/marwen/nodhj-3atifi-poster.jpg',
     imageAlt: 'Extrait d’une vidéo de Marwen Riahi',
@@ -71,6 +86,8 @@ export const blogPosts = [
         ]
       }
     ]
-  }
+  },
+  ...growthArticles,
+  ...businessArticles,
 ];
 

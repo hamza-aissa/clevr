@@ -1,31 +1,25 @@
-export default function PageCta({ prompt, href, title, action }) {
-  return (
-    <section className="page-cta relative z-[2] min-h-[78svh] grid [align-content:center] text-foreground [background:linear-gradient(180deg,var(--surface-accent),var(--surface))] py-[12vh] px-[7vw] mobile:min-h-[65svh] mobile:py-[10vh] mobile:px-[6vw] [&>p]:mb-[38px] [&>p]:text-[18px]">
+import Link from 'next/link';
+import { EnvelopeSimpleIcon } from '@phosphor-icons/react/dist/ssr/EnvelopeSimple';
+import { ChatsCircleIcon } from '@phosphor-icons/react/dist/ssr/ChatsCircle';
+import { PencilLineIcon } from '@phosphor-icons/react/dist/ssr/PencilLine';
+import styles from './page-cta.module.css';
 
-      {/* Fade upward into AgencyValues */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-full"
-        style={{
-          height: 'clamp(160px, 24vh, 320px)',
-          background: `linear-gradient(
-            to top,
-            var(--surface-accent) 0%,
-            color-mix(in srgb, var(--surface-accent) 55%, transparent) 45%,
-            transparent 100%
-          )`
-        }}
-      />
-
-      <p>{prompt}</p>
-
-      <a
-        className="mega-cta flex justify-between items-end gap-[40px] mobile:block [&>span]:max-w-[1100px] [&>span]:text-[clamp(65px,9.4vw,150px)] [&>span]:font-semibold [&>span]:leading-[.84] [&>span]:tracking-[-.075em] mobile:[&>span]:text-[15vw] mobile:[&>span]:block [&_i]:[flex:none] [&_i]:mb-[8px] [&_i]:rounded-[999px] [&_i]:[background:var(--black)] [&_i]:text-ink [&_i]:text-[12px] [&_i]:not-italic [&_i]:py-[15px] [&_i]:px-[20px] mobile:[&_i]:inline-block mobile:[&_i]:mt-[35px]"
-        href={href}
-      >
-        <span>{title}</span>
-        <i>{action}</i>
-      </a>
-    </section>
-  );
+export default function PageCta({ id = 'page-contact-title', variant = 'conversation', title, body, prompt, href = '/contact', action = 'Parlons de votre projet', secondary, image }) {
+  const Icon = variant === 'email' ? EnvelopeSimpleIcon : variant === 'editorial' ? PencilLineIcon : ChatsCircleIcon;
+  return <section className={`${styles.section} ${styles[variant]}`} aria-labelledby={id} data-cta-variant={variant}>
+    <div className={styles.panel}>
+      <div className={styles.copy}>
+        {variant !== 'showcase' && variant !== 'outline' && <span className={styles.symbol} aria-hidden="true"><Icon size={32} weight="duotone" /></span>}
+        <h2 id={id}>{title}</h2>
+        {(body || prompt) && <p>{body ?? prompt}</p>}
+        {variant === 'email' && <a className={styles.emailAddress} href="mailto:professionalchedly@gmail.com">professionalchedly@gmail.com</a>}
+        <div className={styles.actions}>
+          <Link className={styles.primary} href={href}>{action}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></Link>
+          {secondary && <Link className={styles.secondary} href={secondary.href}>{secondary.label}</Link>}
+        </div>
+      </div>
+      {variant === 'showcase' && image && <div className={styles.image}><img src={image.src} alt={image.alt} width="720" height="720" loading="lazy" decoding="async" style={{ objectPosition: image.position }} /></div>}
+      {variant === 'conversation' && <div className={styles.conversationNote}><p>Un interlocuteur impliqué,<br />de l’idée à sa réalisation.</p><a href="mailto:professionalchedly@gmail.com">Écrire directement par email</a></div>}
+    </div>
+  </section>;
 }

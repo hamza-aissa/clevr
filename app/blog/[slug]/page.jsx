@@ -4,8 +4,13 @@ import SiteHeader from '../../../components/layout/site-header.jsx';
 import SiteFooter from '../../../components/layout/site-footer.jsx';
 import ArticleHeader from '../../../components/blog/article-header.jsx';
 import ArticleBody from '../../../components/blog/article-body.jsx';
+import ArticleSidebar from '../../../components/blog/article-sidebar.jsx';
 import BlogComments from '../../../components/blog/blog-comments.jsx';
-import { blogPosts, getBlogPost } from '../../../lib/blog.js';
+import ArticleStructuredData from '../../../components/blog/article-structured-data.jsx';
+import { getBlogArticleMetadata } from '../../../lib/blog-seo.js';
+import { getService, getServiceHref } from '../../../content/services.js';
+import { blogPosts, getBlogPost, getRelatedBlogPosts } from '../../../lib/blog.js';
+import styles from '../../../styles/blog.module.css';
 
 export const dynamicParams = false;
 
@@ -17,11 +22,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return {};
-
-  return {
-    title: `${post.title} | Actualités — Clevr`,
-    description: post.excerpt
-  };
+  return getBlogArticleMetadata(post);
 }
 
 export default async function BlogArticlePage({ params }) {
@@ -29,18 +30,37 @@ export default async function BlogArticlePage({ params }) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
-  return (
-    <main id="main-content" className="page-frame inner-page blog-page z-[1] min-h-[100svh] [transform-origin:center_top] [background:var(--surface)] text-black [&.is-previous-page]:z-0 [&.is-next-page]:top-0 [&.is-next-page]:right-0 [&.is-next-page]:bottom-0 [&.is-next-page]:left-0 [&.is-next-page]:z-[40] [.page-frame&]:[background:var(--surface)] [.page-frame&]:text-foreground">
-      <SiteHeader />
-      <article className="blog-article pt-[18vh] pb-[12vh] [background:var(--surface)] text-black px-[7vw] mobile:pt-[16vh] mobile:pb-[9vh] mobile:px-[6vw]">
-        <Link className="back-work w-max pb-[5px] text-[12px] [border-top-color:var(--line-dark-bg)] [border-right-color:var(--line-dark-bg)] [border-left-color:var(--line-dark-bg)] [border-bottom:1px_solid_var(--line-dark-bg)] [.blog-article>&]:inline-block [.blog-article>&]:mb-[50px]" href="/blog">Tous les articles</Link>
-        <ArticleHeader post={post} />
-        <figure className="blog-article-cover [&_img]:w-full [&_img]:h-full [&_img]:object-cover h-[min(68vh,720px)] min-h-[280px] mb-[75px] rounded-[16px] [background:#dfe3dd] overflow-hidden mobile:mb-[45px]"><img alt={post.imageAlt} src={post.image} /></figure>
-        <ArticleBody sections={post.sections} />
-        <BlogComments postSlug={post.slug} />
-        <Link className="blog-back-link inline-block py-[15px] px-[0]" href="/blog">Revenir aux actualités</Link>
-      </article>
-      <SiteFooter variant="news" />
+  return <>
+    <SiteHeader />
+    <main id="main-content" className={`page-frame ${styles.page}`} data-page="article" key={post.slug}>
+      <ArticleStructuredData post={post} />
+      <div className={styles.articleLayout}>
+        <article className={styles.article}>
+          <ArticleHeader post={post} />
+          <figure className={styles.coverFigure}>
+            <div className={styles.articleCover} style={{ background: post.imageBackground }}>
+              <img src={post.image} alt={post.imageAlt} width="1200" height="675" fetchPriority="high" decoding="async"
+                style={{ objectFit: post.imageFit, objectPosition: post.imagePosition, padding: post.imageFit === 'contain' ? '64px' : undefined }} />
+            </div>
+            {post.imageCredit && <figcaption className={styles.imageCredit}>Photo : <a href={post.imageCredit.url} target="_blank" rel="noopener noreferrer">{post.imageCredit.name}</a><span aria-hidden="true"> · </span><a href={post.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">Licence d’utilisation</a></figcaption>}
+          </figure>
+          <ArticleBody sections={post.sections} />
+          {post.serviceIds?.length > 0 && <section className={styles.articleServices} aria-labelledby="article-services-title">
+            <h2 id="article-services-title">Passer de la réflexion à l’action.</h2>
+            <p>Retrouvez les accompagnements liés à ce sujet.</p>
+            <div>{post.serviceIds.map(id => { const service = getService(id); return <Link href={getServiceHref(service)} key={id}>{service.title}<span aria-hidden="true">→</span></Link>; })}</div>
+          </section>}
+          {post.sources?.length > 0 && <section className={styles.articleSources} aria-labelledby="article-sources-title">
+            <h2 id="article-sources-title">Références utiles</h2>
+            <ul>{post.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}<span className="sr-only"> (nouvel onglet)</span></a></li>)}</ul>
+          </section>}
+          {post.projectSlug && <div className={styles.projectNote}><p>Les choix éditoriaux prennent forme dans le projet.</p><Link className="home-text-link" href={`/work/${post.projectSlug}`}>Explorer le cas complet</Link></div>}
+          <BlogComments postSlug={post.slug} />
+          <Link className={styles.backLink} href="/blog">Revenir aux actualités</Link>
+        </article>
+        <ArticleSidebar post={post} related={getRelatedBlogPosts(post)} />
+      </div>
+      <SiteFooter />
     </main>
-  );
+  </>;
 }

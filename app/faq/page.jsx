@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import PageCta from '../../components/ui/page-cta.jsx';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import { faqGroups } from '../../content/faq.js';
@@ -36,15 +36,9 @@ export default function FaqPage() {
             </section>
           ))}
         </div>
-        <section className={styles.contact} aria-labelledby="faq-contact-title">
-          <div className={`${styles.wrap} ${styles.contactInner}`}>
-            <h2 id="faq-contact-title">Votre question<br />mérite un échange.</h2>
-            <div>
-              <p>Parlez-nous de votre activité, de votre idée ou de ce que vous aimeriez créer.</p>
-              <Link className="home-button" href="/contact">Parlons de votre projet</Link>
-            </div>
-          </div>
-        </section>
+        <PageCta id="faq-contact-title" variant="email" title="Votre question mérite un échange."
+          body="Un point à éclaircir avant de commencer ? Écrivez-nous directement ou présentez-nous votre projet."
+          action="Présenter mon projet" />
         <SiteFooter />
       </main>
     </>

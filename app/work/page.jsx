@@ -1,5 +1,6 @@
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
+import PageCta from '../../components/ui/page-cta.jsx';
 import ProjectGrid from '../../components/portfolio/project-grid.jsx';
 import { projectGroups } from '../../lib/projects.js';
 import styles from '../../styles/work.module.css';
@@ -24,15 +25,10 @@ export default function WorkPage() {
         <section className={`${styles.wrap} ${styles.index}`} aria-labelledby="work-title">
           <ProjectGrid slugs={projectGroups.flatMap(group => group.slugs)} />
         </section>
-        <section className={styles.contact} aria-labelledby="work-contact-title">
-          <div className={`${styles.wrap} ${styles.contactInner}`}>
-            <h2 id="work-contact-title">Construisons la suite.</h2>
-            <div>
-              <p>Votre projet peut être le prochain.</p>
-              <a className="home-button" href="/contact">Nous écrire</a>
-            </div>
-          </div>
-        </section>
+        <PageCta id="work-contact-title" variant="showcase" title="Votre projet a aussi une histoire."
+          body="Un lieu, une activité, une offre à faire découvrir. Trouvons ensemble la manière de lui donner forme."
+          action="Présenter mon projet" secondary={{ href: '/#services', label: 'Voir les accompagnements' }}
+          image={{ src: '/content/portfolio/landalucci/case-study/qamraya-moment.jpg', alt: 'Un moment du film Qamraya pour Landalucci', position: 'center 30%' }} />
         <SiteFooter variant="work" />
       </main>
     </>

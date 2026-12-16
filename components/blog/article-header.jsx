@@ -1,9 +1,26 @@
+import Link from 'next/link';
+import { ClockIcon } from '@phosphor-icons/react/dist/ssr/Clock';
+import { CalendarBlankIcon } from '@phosphor-icons/react/dist/ssr/CalendarBlank';
+import BlogAuthor from './blog-author.jsx';
+import BlogReveal from './blog-reveal.jsx';
+import { ArticleBookmark } from './article-actions.jsx';
+import { formatBlogDate } from '../../lib/blog.js';
+import styles from '../../styles/blog.module.css';
+
 export default function ArticleHeader({ post }) {
-  return (
-    <header className="blog-article-header max-w-[900px] mb-[55px] [&_h1]:text-[clamp(48px,8vw,112px)] [&_h1]:font-semibold [&_h1]:leading-[.94] [&_h1]:tracking-[-.07em] [&_h1]:my-[18px] [&_h1]:mx-[0] narrow:[&_h1]:text-[14vw] [&>p]:max-w-[650px] [&>p]:text-muted [&>p]:text-[length:var(--copy-size)] [&>p]:leading-[1.65] narrow:[&>p]:text-[length:var(--copy-size)]">
-      <span className="blog-category text-green text-[10px] font-bold tracking-[.12em] uppercase">{post.category}</span>
-      <h1>{post.title}</h1>
-      <p>{post.excerpt}</p>
-    </header>
-  );
+  return <header className={styles.articleHeader}>
+    <nav className={styles.breadcrumb} aria-label="Fil d’Ariane"><ol>
+      <li><Link href="/">Accueil</Link></li>
+      <li><Link href="/blog">Actualités</Link></li>
+      <li><Link href={`/blog?categorie=${post.categoryId}`}>{post.category}</Link></li>
+    </ol></nav>
+    <BlogReveal><h1>{post.title}</h1></BlogReveal>
+    <div className={styles.articleMeta}>
+      <span className={styles.metaPill}><BlogAuthor compact /></span>
+      <Link className={styles.metaPill} href={`/blog?categorie=${post.categoryId}`}>{post.category}</Link>
+      <span className={styles.metaPill}><ClockIcon size={17} aria-hidden="true" />{post.readingMinutes} min de lecture</span>
+      <span className={styles.metaPill}><CalendarBlankIcon size={17} aria-hidden="true" /><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time></span>
+      <ArticleBookmark slug={post.slug} />
+    </div>
+  </header>;
 }

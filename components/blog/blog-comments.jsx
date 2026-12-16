@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown';
+import styles from '../../styles/blog.module.css';
 
 const storagePrefix = 'clevr-blog-comments:';
 
@@ -10,7 +12,8 @@ function isComment(value) {
     typeof value.id === 'string' &&
     typeof value.name === 'string' &&
     typeof value.message === 'string' &&
-    typeof value.createdAt === 'string'
+    typeof value.createdAt === 'string' &&
+    Number.isFinite(new Date(value.createdAt).getTime())
   );
 }
 
@@ -68,45 +71,18 @@ export default function BlogComments({ postSlug }) {
     }
   }
 
-  return (
-    <section aria-labelledby="comments-title" className="blog-comments max-w-[720px] mt-[100px] mb-[50px] pt-[45px] mx-[auto] [border-top:1px_solid_var(--line-dark)] mobile:mt-[70px]">
-      <div className="blog-comments-heading [&_h2]:text-[clamp(30px,4vw,48px)] [&_h2]:tracking-[-.05em] [&_h2]:my-[14px] [&_h2]:mx-[0] [&_h2_span]:text-muted [&_h2_span]:text-[.65em] [&>p]:max-w-[600px] [&>p]:mb-[28px] [&>p]:text-muted [&>p]:text-[length:var(--copy-size)] [&>p]:leading-[1.7]">
-        <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">La conversation</span>
-        <h2 id="comments-title">Commentaires <span>({comments.length})</span></h2>
-        <p>
-          Les commentaires sont enregistrés uniquement dans ce navigateur. Ils ne sont ni envoyés
-          ni visibles par d’autres personnes.
-        </p>
-      </div>
-      <form className="comment-form grid mb-[35px] gap-[20px] [&_label]:grid [&_label]:gap-[9px] [&_label>span]:text-[11px] [&_label>span]:font-semibold [&_label>span]:tracking-[.06em] [&_input]:w-full [&_input]:rounded-[8px] [&_input]:[background:transparent] [&_input]:text-foreground [&_input]:text-[14px] [&_input]:[resize:vertical] [&_input]:py-[14px] [&_input]:px-[15px] [&_input]:[border:1px_solid_#17191630] [&_textarea]:w-full [&_textarea]:rounded-[8px] [&_textarea]:[background:transparent] [&_textarea]:text-black [&_textarea]:text-[14px] [&_textarea]:[resize:vertical] [&_textarea]:py-[14px] [&_textarea]:px-[15px] [&_textarea]:[border:1px_solid_#17191630] [&_input:focus]:[outline:2px_solid_var(--green)] [&_input:focus]:[outline-offset:2px] [&_textarea:focus]:[outline:2px_solid_var(--green)] [&_textarea:focus]:[outline-offset:2px]" onSubmit={submitComment}>
-        <label>
-          <span>Votre nom</span>
-          <input autoComplete="name" maxLength={80} name="name" required />
-        </label>
-        <label>
-          <span>Votre commentaire</span>
-          <textarea maxLength={2000} name="message" required rows={4} />
-        </label>
-        <button className="contact-submit flex justify-between items-center w-full rounded-[999px] [background:var(--black)] text-ink text-[13px] font-semibold cursor-pointer py-[15px] px-[19px] gap-[20px] [border:0] [&:hover:not(:disabled)]:[background:var(--green)] [&:disabled]:cursor-not-allowed [&_span]:text-[17px]" disabled={!storageReady} type="submit">
-          Ajouter un commentaire
-        </button>
-        <p aria-live="polite" className="contact-form-notice min-h-[1.5em] text-muted text-[11px] leading-[1.6]">{notice}</p>
-      </form>
-      <ol className="comment-list [list-style:none] p-[0]">
-        {comments.map(comment => (
-          <li className="comment-item py-[20px] px-[0] [border-top:1px_solid_var(--line-dark)] [&>div]:flex [&>div]:justify-between [&>div]:mb-[10px] [&>div]:gap-[20px] narrow:[&>div]:items-start narrow:[&>div]:flex-col narrow:[&>div]:gap-[5px] [&_time]:text-muted [&_time]:text-[11px] [&_p]:leading-[1.7] [&_p]:[overflow-wrap:anywhere]" key={comment.id}>
-            <div>
-              <strong>{comment.name}</strong>
-              <time dateTime={comment.createdAt}>
-                {new Intl.DateTimeFormat('fr-TN', { dateStyle: 'medium' }).format(
-                  new Date(comment.createdAt)
-                )}
-              </time>
-            </div>
-            <p>{comment.message}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
+  return <details className={styles.comments}>
+    <summary><h2>Commentaires <span>({comments.length})</span></h2><CaretDownIcon size={22} aria-hidden="true" /></summary>
+    <p id="comment-scope" className={styles.commentScope}>Les commentaires restent sur cet appareil. Ils sont visibles uniquement dans ce navigateur.</p>
+    <form className={styles.commentForm} onSubmit={submitComment} aria-describedby="comment-scope">
+      <label>Votre nom<input autoComplete="name" maxLength={80} name="name" required /></label>
+      <label>Votre commentaire<textarea maxLength={2000} name="message" required rows={4} /></label>
+      <button className="home-button" disabled={!storageReady} type="submit">Ajouter un commentaire</button>
+      <p role="status" className={styles.commentNotice}>{notice}</p>
+    </form>
+    <ol className={styles.commentList}>{comments.map(comment => <li key={comment.id}>
+      <div><strong>{comment.name}</strong><time dateTime={comment.createdAt}>{new Intl.DateTimeFormat('fr-TN', { dateStyle: 'medium' }).format(new Date(comment.createdAt))}</time></div>
+      <p>{comment.message}</p>
+    </li>)}</ol>
+  </details>;
 }

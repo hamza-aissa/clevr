@@ -7,7 +7,6 @@ import AboutStory from '../../components/about/story.jsx';
 import AgencyPhilosophy from '../../components/about/philosophy.jsx';
 import AgencyValues from '../../components/about/values.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
-import TickerSection from '../../components/about/TickerSection.jsx';
 
 export const metadata = {
   title: 'À propos de Clevr Agency | Chedly Omrane',
@@ -23,10 +22,11 @@ export default function AboutPage() {
         <AboutManifesto />
         <AboutStory />
         <Team />
-        <TickerSection />
         <AgencyPhilosophy />
         <AgencyValues />
-        <PageCta prompt="Construisons quelque chose de juste." href="/contact" title="Écrivez-nous" action="Commencer" />
+        <PageCta id="about-contact-title" variant="conversation" title="Parlons de ce que vous voulez créer."
+          body="Votre activité, vos idées et les questions que vous vous posez. Le premier échange commence là."
+          href="/contact" action="Rencontrer Clevr" secondary={{ href: '/work', label: 'Voir nos projets' }} />
         <SiteFooter variant="about" />
       </main>
     </>

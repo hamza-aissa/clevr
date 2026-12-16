@@ -126,11 +126,6 @@ body.is-loading {
 .project-cta {
   transition: transform .55s var(--ease),background .35s,color .35s;
 }
-/* ── Blog interactions ── */
-/* Preserve the existing transition, opacity, or static filter used by this element. */
-.article-cta {
-  transition: transform .55s var(--ease),background .35s,color .35s;
-}
 /* ── Link and button feedback ── */
 /* Preserve the existing transition, opacity, or static filter used by this element. */
 .row-cta {
@@ -153,11 +148,6 @@ body.is-loading {
 /* ── Selected-work states ── */
 /* Shared selected-work transition state; retain the default state and its .active override. */
 .project-cta:hover {
-  transform: translateY(-3px);
-}
-/* ── Blog interactions ── */
-/* Preserve the existing hover transform/filter response and its transition timing. */
-.article-cta:hover {
   transform: translateY(-3px);
 }
 /* ── Link and button feedback ── */
@@ -463,15 +453,6 @@ body.is-ready .motion-toggle {
 .work-row:hover img {
   filter: saturate(.9);
   transform: scale(1.04);
-}
-/* ── Link and button feedback ── */
-/* Preserve the existing transition, opacity, or static filter used by this element. */
-.mega-cta i {
-  transition: transform .5s var(--ease);
-}
-/* Preserve the existing hover transform/filter response and its transition timing. */
-.mega-cta:hover i {
-  transform: translateY(-5px);
 }
 /* ── Shared image treatment ── */
 /* Preserve the existing transition, opacity, or static filter used by this element. */
@@ -955,23 +936,6 @@ img.real-logo {
 .contact-submit:disabled {
   opacity: .5;
 }
-/* ── Blog interactions ── */
-/* Preserve the existing transition, opacity, or static filter used by this element. */
-.blog-view-option {
-  transition: background .2s,color .2s,border-color .2s;
-}
-/* Preserve the existing transition, opacity, or static filter used by this element. */
-.blog-card-image img {
-  transition: transform .8s var(--ease);
-}
-/* Preserve the existing transition, opacity, or static filter used by this element. */
-.blog-article-cover img {
-  transition: transform .8s var(--ease);
-}
-/* Preserve the existing hover transform/filter response and its transition timing. */
-.blog-card-image:hover img {
-  transform: scale(1.035);
-}
 /* ── Loading screen ── */
 /* Vertically align the animated letters around their existing wordmark baseline. */
 .loader-word {
@@ -1029,29 +993,6 @@ img.real-logo {
   .loader-word .loader-letter {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* ── Agency hero: restrained Motion entrance ──
- * AboutHero reveals the three headline lines through their clipping containers
- * once per mount: 0.72s movement with a 0.12s line stagger. The introduction
- * follows with a 0.55s fade/lift. Tailwind owns the layout and clipping; Motion
- * owns the entrance transforms/opacity. There is no scroll animation or loop.
- *
- * These static overrides make the text immediately visible when motion is
- * paused, reduced, or scripting is unavailable, including before hydration.
- */
-.motion-paused .about-hero-line,
-.motion-paused .about-hero-intro {
-  transform: none !important;
-  opacity: 1 !important;
-}
-
-@media (prefers-reduced-motion: reduce), (scripting: none) {
-  .about-hero-line,
-  .about-hero-intro {
-    transform: none !important;
-    opacity: 1 !important;
   }
 }
 
@@ -1123,20 +1064,5 @@ img.real-logo {
     filter: none;
     opacity: 1;
     transform: translateY(-50%);
-  }
-}
-
-/* ── About ticker: section-relative horizontal scrolling ──
- * TickerSection maps its own viewport-crossing progress (0..1) to one repeated
- * group's width. Normal rows move 0% to -50%; reverse rows move -50% to 0%.
- * The duplicated, viewport-wide groups keep text visible at either endpoint.
- * Motion owns the transform; no time-based CSS animation competes with it.
- *
- * Reduced motion is handled in CSS so the server and first client render use
- * identical transforms, while the stationary state applies before hydration.
- */
-@media (prefers-reduced-motion: reduce) {
-  .ticker-section .ticker-line {
-    transform: none !important;
   }
 }

@@ -1,0 +1,48 @@
+.heading { font-size: clamp(36px, 4.8vw, 68px); font-weight: 500; line-height: 1.07; letter-spacing: -.04em; text-wrap: balance; }
+.workspace { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; margin-top: 48px; align-items: center; }
+.tabs { display: grid; gap: 12px; }
+.tabs button { display: flex; text-align: left; align-items: flex-start; gap: 20px; min-height: 112px; width: 100%; border: 0; padding: 24px; border-radius: 12px; color: var(--muted); background: transparent; cursor: pointer; font: inherit; }
+.tabs button:hover { background: var(--surface-subtle); }
+.tabs button.active { background: var(--surface-accent); color: var(--green); }
+.tabs button > svg { flex-shrink: 0; margin-top: 3px; }
+.tabs button strong { display: block; font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.025em; }
+.tabs button span > span { display: block; font-size: 16px; line-height: 1.6; margin-top: 8px; }
+.tabDot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; margin: 12px 0 0 auto; background: var(--green); }
+.canvas { min-width: 0; height: 432px; border-radius: 16px; background: var(--surface-subtle); display: grid; place-items: center; overflow: hidden; }
+.scene { width: 100%; padding: 40px; }
+.conversation { max-width: 400px; margin-inline: auto; display: flex; align-items: flex-start; flex-direction: column; color: var(--green); }
+.question { border-radius: 16px 16px 16px 0; background: var(--surface-accent); padding: 20px 24px; font-size: 23px; font-weight: 500; line-height: 1.4; letter-spacing: -.025em; margin-top: 20px; }
+.answer { align-self: flex-end; border-radius: 16px 16px 0 16px; background: var(--green); color: white; padding: 18px 24px; font-size: 17px; line-height: 1.6; margin-top: 16px; }
+.conversation p { margin-top: 24px; font-size: 14px; color: var(--muted); }
+.brief { max-width: 380px; margin: auto; color: var(--green); }
+.brief h3, .deliverables h3 { font-weight: 500; font-size: 26px; line-height: 1.2; letter-spacing: -.025em; margin: 20px 0 24px; }
+.briefLine { display: flex; align-items: center; gap: 12px; padding-block: 12px; font-size: 17px; }
+.formats { display: flex; gap: 8px; margin-top: 24px; }
+.formats span { border: 1px solid var(--sage); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+.deliverables { text-align: center; }
+.deliverableImages { display: flex; justify-content: center; gap: 16px; }
+.deliverableImages img { width: 38%; height: 220px; object-fit: cover; border-radius: 8px; }
+.deliverables h3 { margin-bottom: 12px; }
+.deliverables p { font-size: 15px; color: var(--muted); }
+.tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+@media (max-width: 900px) {
+  .workspace { gap: 32px; }
+  .scene { padding: 24px; }
+  .tabs button { padding: 20px; gap: 12px; }
+  .tabs button strong { font-size: 23px; }
+  .question { font-size: 20px; }
+}
+@media (max-width: 600px) {
+  .heading { font-size: clamp(32px, 8vw, 46px); }
+  .workspace { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
+  .canvas { grid-row: 1; height: 360px; }
+  .tabs { gap: 8px; }
+  .tabs button { min-height: 100px; }
+  .tabs button span > span { font-size: 15px; }
+  .question { font-size: 21px; }
+  .answer { font-size: 16px; padding: 16px 20px; }
+  .deliverableImages img { height: 180px; }
+}
+@media (max-width: 380px) {
+  .canvas { height: 432px; }
+}
