@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Archigora met en relation des étudiants en architecture préqualifiés avec des agences, pour des micro-missions rémunérées. Le défi de communication consiste à expliquer ce fonctionnement sans le rendre abstrait, en tenant compte de deux publics différents.",
   "brand": {
-    "background": "#11213d",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/archigora.png",
+      "src": "/content/logos/archigora.svg",
       "alt": "Logo de Archigora"
     }
   },
@@ -42,11 +42,12 @@ export default {
     "description": "Une marketplace, deux publics à réunir.",
     "status": "Production en cours",
     "brand": {
-      "background": "#11213d",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/archigora.png",
+        "src": "/content/logos/archigora.svg",
         "alt": "Logo de Archigora"
       }
-    }
+    },
+    "cover": "/content/covers/archigora.svg"
   }
 };

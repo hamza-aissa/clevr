@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Laffa souhaitait construire une présence sociale reconnaissable pour son enseigne de restauration rapide. Le travail de Clevr a porté sur la stratégie de contenu, les concepts et les scénarios, puis sur la production de vidéos courtes. La réflexion a également abordé le nom de marque et la manière de présenter l’enseigne.",
   "brand": {
-    "background": "#ffffff",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/laffa.png",
+      "src": "/content/logos/laffa.svg",
       "alt": "Logo de Laffa"
     }
   },
@@ -187,11 +187,12 @@ export default {
     "description": "Des produits, de l’humour et une présence reconnaissable.",
     "status": "Vidéos réalisées",
     "brand": {
-      "background": "#ffffff",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/laffa.png",
+        "src": "/content/logos/laffa.svg",
         "alt": "Logo de Laffa"
       }
-    }
+    },
+    "cover": "/content/covers/laffa.svg"
   }
 };

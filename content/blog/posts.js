@@ -11,9 +11,7 @@ export const blogPosts = [
     projectSlug: 'archigora',
     excerpt:
       'Comment rendre une marketplace compréhensible pour les étudiants comme pour les agences.',
-    image: '/content/logos/archigora.png',
-    imageFit: 'contain',
-    imageBackground: '#11213d',
+    image: '/content/covers/archigora.svg',
     imageAlt: 'Identité visuelle du projet Archigora',
     sections: [
       {

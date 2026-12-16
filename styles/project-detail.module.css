@@ -7,9 +7,6 @@
 .intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 64px; align-items: center; padding-block: 12px 56px; }
 .projectMediaSection { min-height: 100svh; display: flex; align-items: center; padding-block: 48px; }
 .titleGroup { display: flex; align-items: center; gap: 20px; }
-.clientMark { display: grid; place-items: center; flex-shrink: 0; width: 72px; height: 72px; padding: 8px; border-radius: 12px; overflow: hidden; }
-.clientMark > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.clientMark > span { color: var(--green); font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
 .intro h1 { min-width: 0; font-size: clamp(48px, 7vw, 100px); line-height: 1.03; font-weight: 500; letter-spacing: -.06em; overflow-wrap: anywhere; text-wrap: balance; }
 .headline { margin-block-start: 24px; max-width: 30ch; font-size: clamp(21px, 2vw, 28px); line-height: 1.45; font-weight: 400; letter-spacing: -.025em; text-wrap: pretty; }
 .heroDescription { max-width: 54ch; margin-block-start: 20px; color: var(--muted); font-size: var(--copy-size); line-height: 1.7; text-wrap: pretty; }
@@ -166,8 +163,6 @@
   .wrap { width: calc(100% - 48px); }
   .back { margin-block-end: 16px; }
   .titleGroup { align-items: start; gap: 16px; }
-  .clientMark { width: 48px; height: 48px; padding: 6px; border-radius: 10px; }
-  .clientMark > span { font-size: 22px; }
   .headline { margin-block-start: 16px; font-size: 21px; }
   .heroDescription { margin-block-start: 16px; font-size: var(--copy-size); }
   .heroInquiry { margin-block-start: 8px; }

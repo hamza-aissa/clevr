@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Pour First Step Immobilière, l’enjeu était de rapprocher la qualité des biens de la perception digitale de l’agence. Le contenu devait permettre de se projeter dans un lieu et rassurer avant une prise de contact, plutôt que se limiter à une succession de caractéristiques techniques.",
   "brand": {
-    "background": "#ffffff",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/first-step-immobiliere.png",
+      "src": "/content/logos/first-step-immobiliere-clair.svg",
       "alt": "Logo de First Step Immobilière"
     }
   },
@@ -131,11 +131,12 @@ export default {
     "description": "Faire percevoir la qualité des biens à l’écran.",
     "status": "Contenus réalisés",
     "brand": {
-      "background": "#ffffff",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/first-step-immobiliere.png",
+        "src": "/content/logos/first-step-immobiliere-clair.svg",
         "alt": "Logo de First Step Immobilière"
       }
-    }
+    },
+    "cover": "/content/covers/first-step-immobiliere.svg"
   }
 };

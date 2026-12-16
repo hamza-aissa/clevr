@@ -11,7 +11,7 @@ export default function HomeNews() {
       <div className="home-news-grid grid grid-cols-[repeat(3,1fr)] gap-[2vw] mobile:grid-cols-[1fr] mobile:gap-[8vh] mobile:[.home-news-refined_&]:gap-[38px]">
         <a className="home-news-card [&_figure]:h-[58vh] [&_figure]:min-h-[430px] [&_figure]:rounded-[18px] [&_figure]:overflow-hidden mobile:[&_figure]:h-[55vh] mobile:[&_figure]:min-h-[380px] [&_img]:w-full [&_img]:h-full [&_img]:object-cover [&_h3]:mt-[25px] [&_h3]:text-[clamp(25px,2.5vw,42px)] [&_h3]:leading-[1.05] [&_h3]:tracking-[-.045em] [&_p]:mt-[14px] [&_p]:text-[length:var(--copy-size)] [&_p]:leading-[1.55] [&_p]:text-muted [.home-news-refined_&_figure]:h-auto [.home-news-refined_&_figure]:min-h-0 [.home-news-refined_&_figure]:aspect-[4/5] mobile:[.home-news-refined_&_figure]:aspect-[1.2] [.home-news-refined_&_h3]:text-[clamp(23px,2.1vw,32px)] [.home-news-refined_&_h3]:leading-[1.13] mobile:[.home-news-refined_&_h3]:text-[27px] [.home-news-refined_&_p]:text-[length:var(--copy-size)]" href="/blog/archigora-deux-publics">
           <figure>
-            <img alt="Logo du projet Archigora" decoding="async" loading="lazy" src="/content/portfolio/archigora/logo-archigora.webp" />
+            <img alt="Logo du projet Archigora" decoding="async" loading="lazy" src="/content/covers/archigora-portrait.svg" />
           </figure>
           <h3>Archigora : une offre, deux publics.</h3>
           <p>Comment adapter le récit d’une offre à ceux qui la découvrent.</p>

@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Ishri est une plateforme e-commerce destinée aux vendeurs tunisiens, permettant de présenter une boutique ou un catalogue et de centraliser la gestion des commandes. Le défi éditorial était de rendre cette solution concrète en partant des situations rencontrées par les vendeurs sur Instagram et WhatsApp.",
   "brand": {
-    "background": "#f7f7f1",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/ishri.png",
+      "src": "/content/logos/ishri.svg",
       "alt": "Logo de Ishri"
     }
   },
@@ -131,11 +131,12 @@ export default {
     "description": "Le e-commerce, à partir du quotidien des vendeurs.",
     "status": "Reels produits et publiés",
     "brand": {
-      "background": "#f7f7f1",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/ishri.png",
+        "src": "/content/logos/ishri.svg",
         "alt": "Logo de Ishri"
       }
-    }
+    },
+    "cover": "/content/covers/ishri.svg"
   }
 };

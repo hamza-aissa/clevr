@@ -23,8 +23,10 @@ export const featuredProjects = [
   },
 ];
 
+// Split in two halves by the homepage band: first row, then second row.
 export const clientReferences = [
-  'ishri', 'laffa', 'first-step-immobiliere', 'apex', 'sg-creations',
-  'archigora', 'electroshop', 'le-cercle-ibiza', 'le-scandinave-contenu', 'forum-orientation-oit',
-  'landalucci', 'darkafe', 'dexon',
+  'ishri', 'laffa', 'first-step-immobiliere', 'apex', 'sg-creations', 'marwen-riahi',
+  'archigora', 'electroshop', 'le-cercle-ibiza',
+  'le-scandinave', 'porto', 'forum-orientation-oit', 'landalucci', 'melkart', 'darkafe',
+  'dexon', 'idium',
 ];

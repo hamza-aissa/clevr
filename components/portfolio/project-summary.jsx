@@ -11,10 +11,6 @@ export default function ProjectSummary({ project, story }) {
       <CaseOpening>
         <div>
           <div className={styles.titleGroup} data-case-title>
-            <span className={styles.clientMark} style={{ background: project.brand.background }} aria-hidden="true">
-              {project.brand.logo ? <img src={project.brand.logo.src} alt="" width="64" height="64" decoding="async" /> :
-                <span>{project.brand.placeholder.monogram}</span>}
-            </span>
             <h1>{project.name}</h1>
           </div>
           <p className={styles.headline} data-case-copy>{project.headline}</p>

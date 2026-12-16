@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Electroshop dispose d’un showroom d’électroménager à La Marsa. Le défi de communication est de montrer sa qualité sans donner l’impression d’une offre inaccessible. L’axe retenu repose sur le service et le conseil, plutôt que sur une guerre des prix.",
   "brand": {
-    "background": "#164778",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/electroshop.png",
+      "src": "/content/logos/electroshop-clair.svg",
       "alt": "Logo de Electroshop"
     }
   },
@@ -34,11 +34,12 @@ export default {
     "description": "Le conseil en showroom au cœur de la communication.",
     "status": "Préparation du tournage",
     "brand": {
-      "background": "#164778",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/electroshop.png",
+        "src": "/content/logos/electroshop-clair.svg",
         "alt": "Logo de Electroshop"
       }
-    }
+    },
+    "cover": "/content/covers/electroshop.svg"
   }
 };

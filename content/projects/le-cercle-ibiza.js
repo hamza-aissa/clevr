@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Pour Le Cercle Ibiza, le travail portait sur la présentation d’une offre de conciergerie de luxe à une clientèle internationale. La réflexion a notamment étudié les publics des pays du Golfe et du Moyen-Orient, avec un enjeu central : construire une communication capable de transmettre confiance, discrétion et qualité de service.",
   "brand": {
-    "background": "#ffffff",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/le-cercle-ibiza.png",
+      "src": "/content/logos/le-cercle-ibiza-clair.svg",
       "alt": "Logo de Le Cercle Ibiza"
     }
   },
@@ -44,19 +44,20 @@ export default {
     }
   ],
   "next": {
-    "href": "/work/clevr-nexus-prototype",
-    "name": "Nexus"
+    "href": "/work/le-scandinave",
+    "name": "Le Scandinave"
   },
   "listing": {
     "name": "Le Cercle Ibiza",
     "description": "Structurer une marque de conciergerie autour de la confiance.",
     "status": "Stratégie et direction créative réalisées",
     "brand": {
-      "background": "#ffffff",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/le-cercle-ibiza.png",
+        "src": "/content/logos/le-cercle-ibiza-clair.svg",
         "alt": "Logo de Le Cercle Ibiza"
       }
-    }
+    },
+    "cover": "/content/covers/le-cercle-ibiza.svg"
   }
 };
