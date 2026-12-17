@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ResponsiveImage from '../ui/responsive-image.jsx';
 
 export default function HomeNews({ articles }) {
   if (!articles.length) return null;
@@ -9,7 +10,8 @@ export default function HomeNews({ articles }) {
     </div>
     <div className="home-project-grid">
       {articles.map(post => <Link className="home-project home-news-card" href={`/blog/${post.slug}`} key={post.slug}>
-        <figure className="home-project-image" style={{ background: post.imageBackground }}><img src={post.image} alt={post.imageAlt} loading="lazy" decoding="async" style={{ objectFit: post.imageFit, objectPosition: post.imagePosition }} /></figure>
+        <figure className="home-project-image" style={{ background: post.imageBackground }}><ResponsiveImage src={post.image} alt={post.imageAlt} loading="lazy" decoding="async"
+          sizes="(max-width: 760px) 92vw, (max-width: 1200px) 30vw, 420px" style={{ objectFit: post.imageFit, objectPosition: post.imagePosition }} /></figure>
         <p className="home-project-status">{post.category}</p>
         <div className="home-project-title"><h3>{post.title}</h3></div>
         <p className="home-project-need">{post.excerpt}</p>

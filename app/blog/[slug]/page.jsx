@@ -7,6 +7,7 @@ import ArticleBody from '../../../components/blog/article-body.jsx';
 import ArticleSidebar from '../../../components/blog/article-sidebar.jsx';
 import BlogComments from '../../../components/blog/blog-comments.jsx';
 import ArticleStructuredData from '../../../components/blog/article-structured-data.jsx';
+import ResponsiveImage from '../../../components/ui/responsive-image.jsx';
 import { getBlogArticleMetadata } from '../../../lib/blog-seo.js';
 import { getService, getServiceHref } from '../../../content/services.js';
 import { getRelatedBlogPosts } from '../../../lib/blog.js';
@@ -38,7 +39,8 @@ export default async function BlogArticlePage({ params }) {
           <ArticleHeader post={post} />
           <figure className={styles.coverFigure}>
             <div className={styles.articleCover} style={{ background: post.imageBackground }}>
-              <img src={post.image} alt={post.imageAlt} width="1200" height="675" fetchPriority="high" decoding="async"
+              <ResponsiveImage src={post.image} alt={post.imageAlt} width={1200} height={675} fetchPriority="high" loading="eager" decoding="async"
+                sizes="(max-width: 960px) 92vw, 900px"
                 style={{ objectFit: post.imageFit, objectPosition: post.imagePosition, padding: post.imageFit === 'contain' ? '64px' : undefined }} />
             </div>
             {post.imageCredit && <figcaption className={styles.imageCredit}>Photo : <a href={post.imageCredit.url} target="_blank" rel="noopener noreferrer">{post.imageCredit.name}</a><span aria-hidden="true"> · </span><a href={post.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer">Licence d’utilisation</a></figcaption>}

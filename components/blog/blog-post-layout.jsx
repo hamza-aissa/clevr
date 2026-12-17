@@ -7,6 +7,7 @@ import BlogHero from './blog-hero.jsx';
 import BlogAuthor from './blog-author.jsx';
 import { formatBlogDate, getTopicId } from '../../lib/blog.js';
 import styles from '../../styles/blog.module.css';
+import ResponsiveImage from '../ui/responsive-image.jsx';
 
 export default function BlogPostLayout({ posts }) {
   const [filter, setFilter] = useState({ category: 'all', tag: '' });
@@ -63,7 +64,8 @@ export default function BlogPostLayout({ posts }) {
             transition={{ duration: reduced ? 0 : .35, delay: index * .04, ease: [.16, 1, .3, 1] }}>
             <Link className={styles.cardLink} href={`/blog/${post.slug}`} aria-labelledby={`${id}-${post.slug}`}>
               <span className={styles.cardImage} style={{ background: post.imageBackground }}>
-                <img src={post.image} alt={post.imageAlt} width="640" height="426" loading="lazy" decoding="async"
+                <ResponsiveImage src={post.image} alt={post.imageAlt} width={640} height={426} loading="lazy" decoding="async"
+                  sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 420px"
                   style={{ objectFit: post.imageFit, objectPosition: post.imagePosition, padding: post.imageFit === 'contain' ? '48px' : undefined }} />
               </span>
               <div className={styles.cardContent}>

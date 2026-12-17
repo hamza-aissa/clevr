@@ -4,6 +4,7 @@ import { ArticleShare } from './article-actions.jsx';
 import { formatBlogDate, getTopicId } from '../../lib/blog.js';
 import styles from '../../styles/blog.module.css';
 import { getService, getServiceHref } from '../../content/services.js';
+import ResponsiveImage from '../ui/responsive-image.jsx';
 
 export default function ArticleSidebar({ post, related }) {
   const service = post.serviceIds?.[0] ? getService(post.serviceIds[0]) : null;
@@ -20,7 +21,7 @@ export default function ArticleSidebar({ post, related }) {
       <section className={styles.sidebarBlock} aria-labelledby="article-related-title">
         <h2 id="article-related-title">À lire aussi</h2>
         <div className={styles.relatedPosts}>{related.map(item => <Link href={`/blog/${item.slug}`} key={item.slug} className={styles.relatedPost}>
-          <span className={styles.relatedImage} style={{ background: item.imageBackground }}><img src={item.image} alt="" width="100" height="80" loading="lazy" style={{ objectFit: item.imageFit, objectPosition: item.imagePosition, padding: item.imageFit === 'contain' ? '12px' : undefined }} /></span>
+          <span className={styles.relatedImage} style={{ background: item.imageBackground }}><ResponsiveImage src={item.image} alt="" width={100} height={80} sizes="100px" loading="lazy" style={{ objectFit: item.imageFit, objectPosition: item.imagePosition, padding: item.imageFit === 'contain' ? '12px' : undefined }} /></span>
           <span><span className={styles.relatedDate}><CalendarBlankIcon size={15} aria-hidden="true" /><time dateTime={item.publishedAt}>{formatBlogDate(item.publishedAt)}</time></span><span className={styles.relatedTitle}>{item.title}</span></span>
         </Link>)}</div>
       </section>
