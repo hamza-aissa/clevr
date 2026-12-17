@@ -153,9 +153,12 @@ will remain safely stored. Turn on `CONTACT_ACKNOWLEDGEMENT=true` to queue
 an optional confirmation email to the prospect. No real emails are sent by
 the automated tests.
 
-To retry a failed job in the admin, first check delivery with the provider,
-then set status to `pending`, reset attempts to zero and clear or update the
-next-attempt date. In particular, a crash during an SMTP send leaves uncertain
+Administrators can also write to any address from the dashboard ("Écrire un
+e-mail"). The message joins the same queue, is sent from `CONTACT_FROM_EMAIL`,
+and cannot be edited once queued.
+
+To retry a failed job, first check delivery with the provider, then open the
+record in the admin and choose "Réessayer l’envoi". In particular, a crash during an SMTP send leaves uncertain
 delivery, so the worker marks interrupted records failed instead of blindly
 resending. Run exactly one worker replica.
 

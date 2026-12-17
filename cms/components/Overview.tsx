@@ -9,6 +9,6 @@ export default async function Overview({ payload, user }: { payload: Payload; us
     count('leads', 'new'), count('comments', 'pending'), count('posts', 'published'), count('projects', 'published'), count('emails', 'failed')
   ])
   return <section className="clevr-overview"><h2>Vue d’ensemble</h2><div className="clevr-metrics">
-    {['Nouvelles demandes', 'Commentaires à modérer', 'Articles publiés', 'Projets publiés', 'Emails en échec'].map((label, i) => <article className="clevr-metric" key={label}><span>{label}</span><strong>{metrics[i]}</strong></article>)}
-  </div></section>
+    {['Nouvelles demandes', 'Commentaires à modérer', 'Articles publiés', 'Projets publiés', 'E-mails en échec'].map((label, i) => <article className="clevr-metric" key={label}><span>{label}</span><strong>{metrics[i]}</strong></article>)}
+  </div><a className="clevr-compose" href="/admin/collections/emails/create">Écrire un e-mail</a></section>
 }

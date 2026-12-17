@@ -68,10 +68,31 @@ const Projects: CollectionConfig = {
   {name:'original',type:'json',admin:{hidden:true},access:{create:()=>false,update:()=>false}}
  ]
 }
-const Emails: CollectionConfig = {slug:'emails',labels:{singular:'Email',plural:'Emails'},admin:{group:'Activité',useAsTitle:'subject',defaultColumns:['subject','status','to','attempts','createdAt']},access:{read:staff,create:()=>false,update:staff,delete:staff},fields:[
- text('to','Destinataire',true),text('subject','Objet',true),textarea('body','Message',true),text('replyTo','Répondre à'),
- {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','sending','sent','failed'],index:true},
- {name:'attempts',type:'number',defaultValue:0}, {name:'nextAttemptAt',type:'date'}, {name:'sentAt',type:'date'},textarea('lastError','Dernière erreur')
+const emailAddress = (value: unknown) => typeof value==='string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+// Message fields are written once: afterwards the record is the history of what was sent.
+const emailField = (name:string,label:string,options:{type?:'text'|'textarea';required?:boolean;address?:boolean;description?:string;defaultValue?:string}={}): Field => ({
+ name,label,type:options.type??'text',required:options.required??false,maxLength:options.type==='textarea'?12000:500,...(options.defaultValue?{defaultValue:()=>options.defaultValue}:{}),
+ access:{update:()=>false},admin:{description:options.description},
+ ...(options.address?{
+  validate:(value:unknown)=>(!value&&!options.required)||emailAddress(value)||'Saisissez une seule adresse e-mail valide.',
+  hooks:{beforeValidate:[({value}:{value?:unknown})=>typeof value==='string'?value.trim():value]}
+ }:{})
+} as Field)
+const Emails: CollectionConfig = {slug:'emails',labels:{singular:'E-mail',plural:'E-mails'},
+ admin:{group:'Activité',useAsTitle:'subject',defaultColumns:['subject','status','to','attempts','createdAt'],description:'Écrivez à n’importe quelle adresse et suivez les messages envoyés par le site.',components:{edit:{SaveButton:'./components/SendEmailButton#default'}}},
+ access:{read:staff,create:staff,update:staff,delete:staff},disableDuplicate:true,
+ hooks:{beforeChange:[({data,operation})=>operation==='create'?{...data,status:'pending',attempts:0,nextAttemptAt:null,sentAt:null,lastError:''}:data]},
+ fields:[
+ {name:'delivery',type:'ui',admin:{components:{Field:'./components/EmailDelivery#default'}}},
+ emailField('to','Destinataire',{required:true,address:true,description:'Une seule adresse par e-mail.'}),
+ emailField('subject','Objet',{required:true}),
+ emailField('body','Message',{type:'textarea',required:true,description:'Texte simple. Le message part de l’adresse de l’agence, sans signature automatique.'}),
+ emailField('replyTo','Répondre à',{address:true,defaultValue:'contact@clevr-agency.com',description:'Les réponses du destinataire arriveront à cette adresse.'}),
+ // Delivery state is managed by the worker and shown by the EmailDelivery component. It is hidden with
+ // CSS because an admin condition would make the column optional and require a migration.
+ {name:'status',label:'Statut',type:'select',required:true,defaultValue:'pending',options:[{label:'En attente',value:'pending'},{label:'Envoi en cours',value:'sending'},{label:'Envoyé',value:'sent'},{label:'Échec',value:'failed'}],index:true,admin:{className:'clevr-internal'}},
+ {name:'attempts',label:'Essais',type:'number',defaultValue:0,admin:{className:'clevr-internal'}}, {name:'nextAttemptAt',type:'date',admin:{className:'clevr-internal'}}, {name:'sentAt',label:'Envoyé le',type:'date',admin:{className:'clevr-internal'}},
+ {name:'lastError',label:'Dernière erreur',type:'textarea',maxLength:12000,admin:{className:'clevr-internal'}}
 ]}
 const ACK_SUBJECT = 'Votre demande a bien été reçue — Clevr'
 // Anyone can type somebody else's address in the form: send at most one acknowledgement per
