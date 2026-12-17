@@ -3,11 +3,19 @@ import '../styles/home.css';
 import PageTransition from '../components/layout/page-transition.jsx';
 import MotionProvider from '../components/layout/motion-provider.jsx';
 import { Inter } from 'next/font/google';
+import { getSiteOrigin } from '../lib/site-url.js';
+
+const siteDescription =
+  'Clevr Agency structure l’expertise des professionnels et entreprises en contenus vidéo. Stratégie, tournage et montage pour rendre votre travail visible.';
+// Shared card for links posted on WhatsApp, LinkedIn, Instagram, X…
+const shareImage = { url: '/og-image.jpg', width: 1200, height: 630, alt: 'Clevr Agency — Votre valeur. Rendue visible.' };
 
 export const metadata = {
+  metadataBase: new URL(getSiteOrigin() ?? 'https://clevr-agency.com'),
   title: 'Clevr Agency | Stratégie de contenu et production vidéo',
-  description:
-    'Clevr Agency structure l’expertise des professionnels et entreprises en contenus vidéo. Stratégie, tournage et montage pour rendre votre travail visible.'
+  description: siteDescription,
+  openGraph: { type: 'website', siteName: 'Clevr Agency', locale: 'fr_FR', images: [shareImage] },
+  twitter: { card: 'summary_large_image', images: [shareImage] },
 };
 const inter = Inter({
   subsets: ['latin'],

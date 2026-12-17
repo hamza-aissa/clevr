@@ -1,3 +1,4 @@
+import { projectResults } from '../content/project-results.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
@@ -60,16 +61,19 @@ test('the Landalucci pilot connects its decisions to existing film stills and pr
   assert.match(story.takeaway.note, /ne sont pas documentés/);
 });
 
-test('draft results stay explicitly provisional and match each project’s work', () => {
+test('draft results stay explicitly provisional and are never shown on a project page', () => {
   for (const project of projects) {
-    const { results } = getCaseStudy(project);
-    assert.equal(results.isPlaceholder, true, project.slug);
-    assert.equal(results.period, null, 'Draft figures must not imply a real measurement period');
-    assert.equal(results.source, null, 'Draft figures must not imply a verified source');
-    assert.equal(results.metrics.length, 3, project.slug);
-    for (const metric of results.metrics) assert.ok(metric.value && metric.label && metric.detail);
+    const draft = projectResults[project.slug];
+    assert.equal(draft.isPlaceholder, true, project.slug);
+    assert.equal(draft.period, null, 'Draft figures must not imply a real measurement period');
+    assert.equal(draft.source, null, 'Draft figures must not imply a verified source');
+    assert.equal(draft.metrics.length, 3, project.slug);
+    for (const metric of draft.metrics) assert.ok(metric.value && metric.label && metric.detail);
+    const story = getCaseStudy(project);
+    assert.equal(story.results, undefined, `${project.slug}: invented figures must stay hidden`);
+    assert.equal(story.resultEvidence, null, `${project.slug}: example dashboards must stay hidden`);
   }
-  assert.match(getCaseStudy(getProject('le-scandinave')).results.metrics[0].label, /semaine/);
-  assert.match(getCaseStudy(getProject('melkart')).results.metrics[0].label, /formés/);
-  assert.match(getCaseStudy(getProject('landalucci')).results.metrics[0].label, /Vues/);
+  assert.match(projectResults['le-scandinave'].metrics[0].label, /semaine/);
+  assert.match(projectResults.melkart.metrics[0].label, /formés/);
+  assert.match(projectResults.landalucci.metrics[0].label, /Vues/);
 });

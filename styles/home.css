@@ -196,6 +196,7 @@
 .home-cta-invitation > p { max-width: 40ch; margin-block: 24px 32px; color: var(--surface-accent); font-size: var(--copy-size); line-height: var(--copy-leading); text-wrap: pretty; }
 .home-cta .home-button { background: var(--surface); color: var(--green); }
 .home-cta .home-button:hover { background: var(--surface-accent); }
+.home-cta-invitation > .home-button { margin-inline-end: 28px; }
 .home-cta-email { display: block; width: fit-content; margin-block-start: 16px; padding-block: 8px; font-size: 15px; line-height: 1.6; color: var(--surface-accent); overflow-wrap: anywhere; }
 .home-cta-email:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-cta-agency h3 { max-width: 22ch; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
