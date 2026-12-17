@@ -9,6 +9,10 @@ const spring = { stiffness: 110, damping: 24, mass: .8 };
 // The cover unveils upwards while its artwork settles into place.
 const veiled = 'inset(100% 0% 0% 0% round 14px)';
 const unveiled = 'inset(0% 0% 0% 0% round 14px)';
+// Cards are rendered (server side too) in their hidden starting state, so they
+// never flash fully visible before the entrance. Without JavaScript, the
+// <noscript> rule in project-grid.jsx shows them; reduced motion is handled in CSS.
+const hidden = { opacity: 0, y: 28 };
 
 export default function ProjectCardMotion({ href, image, children, cta = false }) {
   const element = useRef(null);
@@ -39,7 +43,7 @@ export default function ProjectCardMotion({ href, image, children, cta = false }
       reveal.start({ clipPath: unveiled, transition: { duration: 1.25, ease: [.76, 0, .18, 1] } });
       artwork.start({ scale: 1, transition: { duration: 1.9, ease: [.16, 1, .3, 1] } });
     } else {
-      entrance.set({ opacity: 0, y: 28 });
+      entrance.set(hidden);
       reveal.set({ clipPath: veiled });
       artwork.set({ scale: 1.16 });
     }
@@ -53,7 +57,7 @@ export default function ProjectCardMotion({ href, image, children, cta = false }
   }
 
   return (
-    <motion.li ref={element} className={styles.motionItem} initial={false} animate={entrance}
+    <motion.li ref={element} className={styles.motionItem} data-card-motion initial={hidden} animate={entrance}
       onFocusCapture={() => {
         entrance.set({ opacity: 1, y: 0 });
         reveal.set({ clipPath: unveiled });
@@ -75,8 +79,8 @@ export default function ProjectCardMotion({ href, image, children, cta = false }
         }} onPointerLeave={resetTilt} onPointerCancel={resetTilt}>
         <Link className={cta ? styles.projectCta : styles.card} href={href}>
           {image && <div className={styles.image}>
-            <motion.div className={styles.reveal} initial={false} animate={reveal}>
-              <motion.div className={styles.artwork} initial={false} animate={artwork}>{image}</motion.div>
+            <motion.div className={styles.reveal} data-card-reveal initial={{ clipPath: veiled }} animate={reveal}>
+              <motion.div className={styles.artwork} data-card-artwork initial={{ scale: 1.16 }} animate={artwork}>{image}</motion.div>
             </motion.div>
           </div>}
           {children}

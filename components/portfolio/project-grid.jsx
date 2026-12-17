@@ -3,6 +3,9 @@ import styles from '../../styles/work.module.css';
 
 export default function ProjectGrid({ projects }) {
   return (
+    <>
+    {/* Cards start hidden for their entrance animation: keep them visible without JavaScript. */}
+    <noscript><style>{'[data-card-motion]{opacity:1!important;transform:none!important}[data-card-reveal]{clip-path:none!important}[data-card-artwork]{transform:none!important}'}</style></noscript>
     <ul className={styles.grid}>
       {projects.map((project, index) => {
         const slug = project.slug;
@@ -33,5 +36,6 @@ export default function ProjectGrid({ projects }) {
         <p>Parlons de votre projet <span aria-hidden="true">→</span></p>
       </ProjectCardMotion>
     </ul>
+    </>
   );
 }
