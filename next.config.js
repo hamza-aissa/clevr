@@ -9,6 +9,7 @@ const nextConfig = {
   output: "standalone",
   async redirects() {
     return [
+      ...['analyse', 'amelioration'].map(slug => ({ source: `/services/${slug}`, destination: '/services/suivi-optimisation', permanent: true })),
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/about.html', destination: '/about', permanent: true },
       { source: '/work.html', destination: '/work', permanent: true },

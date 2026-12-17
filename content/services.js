@@ -1,7 +1,7 @@
 export const servicePhases = [
   { id: 'preparer', title: 'Préparer', description: 'Stratégie & scénarios', firstService: 'strategie' },
   { id: 'produire', title: 'Produire', description: 'Tournage & montage', firstService: 'tournage' },
-  { id: 'faire-evoluer', title: 'Faire évoluer', description: 'Publication, analyse & amélioration', firstService: 'publication' },
+  { id: 'faire-evoluer', title: 'Faire évoluer', description: 'Publication & suivi', firstService: 'publication' },
 ];
 
 export const services = [
@@ -51,20 +51,12 @@ export const services = [
     project: { slug: 'ishri', name: 'Ishri', context: 'Une série de reels, produits et publiés.' },
   },
   {
-    id: 'analyse', phase: 'faire-evoluer', title: 'Analyse',
-    benefit: 'Comprendre ce qui mérite d’aller plus loin.',
-    description: 'Nous relions les performances et les réactions de votre audience aux objectifs de départ pour identifier les pistes à travailler.',
-    deliverables: ['Lecture des performances', 'Retours de l’audience', 'Pistes d’évolution'],
-    cta: 'Parlons de vos contenus',
-    art: { words: ['Observer les retours.', 'Comprendre les usages.', 'Éclairer la suite.'] },
-  },
-  {
-    id: 'amelioration', phase: 'faire-evoluer', title: 'Amélioration',
-    benefit: 'Chaque retour nourrit la prochaine création.',
-    description: 'Nous ajustons les sujets, les accroches et les formats à partir de l’analyse. Votre accompagnement évolue avec les contenus.',
-    deliverables: ['Messages affinés', 'Formats ajustés', 'Nouvelles pistes de création'],
-    cta: 'Parlons de la suite',
-    art: { words: ['Affiner le message.', 'Adapter le format.', 'Préparer la suite.'] },
+    id: 'suivi-optimisation', phase: 'faire-evoluer', title: 'Suivi & optimisation',
+    benefit: 'Des décisions concrètes pour faire évoluer vos contenus.',
+    description: 'Nous analysons les performances et les réactions de votre audience, puis ajustons les sujets, les accroches et les formats dans un accompagnement continu.',
+    deliverables: ['Lecture des résultats', 'Priorités d’ajustement', 'Évolution des contenus'],
+    cta: 'Parlons de votre suivi',
+    art: { words: ['Observer les retours.', 'Ajuster les contenus.', 'Préparer la suite.'] },
   },
 ];
 
@@ -78,9 +70,9 @@ export function getServiceHref(service) {
 }
 
 export function getService(id) {
-  return services.find(service => service.id === id);
+  return services.find(service => service.id === (['analyse', 'amelioration'].includes(id) ? 'suivi-optimisation' : id));
 }
 
 export function getServiceOption(id) {
-  return serviceOptions.find(option => option.id === id);
+  return serviceOptions.find(option => option.id === (['analyse', 'amelioration'].includes(id) ? 'suivi-optimisation' : id));
 }

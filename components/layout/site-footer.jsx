@@ -1,3 +1,4 @@
+import { services as serviceOffers } from '../../content/services.js';
 import NewsletterForm from '../newsletter/newsletter-form.jsx';
 import Link from 'next/link';
 import styles from './site-footer.module.css';
@@ -11,11 +12,7 @@ const navigation = [
   ['/faq', 'FAQ'],
 ];
 
-const services = [
-  ['/services/strategie', 'Stratégie'],
-  ['/services/tournage', 'Production'],
-  ['/services/montage', 'Montage'],
-];
+const services = serviceOffers.map(service => [`/services/${service.id}`, service.title]);
 
 export default function SiteFooter() {
   return (

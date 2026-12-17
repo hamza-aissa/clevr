@@ -1,107 +1,136 @@
 export const serviceDetails = {
-  "strategie": {
-    "challenge": {
-      "title": "Savoir quoi raconter. Et à qui.",
-      "body": "Votre activité a beaucoup à dire. La stratégie permet de choisir ce qui mérite d’être montré, aux bonnes personnes, avec une intention claire."
-    },
-    "bodies": [
-      "Clarifier votre offre et identifier les personnes à qui vous vous adressez, leurs usages et leurs questions.",
-      "Choisir les sujets qui expriment votre savoir-faire et organiser les prises de parole autour de ces thèmes.",
-      "Définir un langage visuel, les formats à produire et les priorités pour passer de la réflexion à la création."
+  strategie: {
+    intro: 'Vous avez une offre solide. Nous vous aidons à choisir à qui parler, ce qu’il faut faire comprendre et les contenus à produire en priorité.',
+    fit: 'Pour lancer une offre, préciser votre positionnement ou retrouver un fil dans vos prises de parole.',
+    scope: [
+      { title: 'Une lecture de votre offre et de vos publics', body: 'Les besoins, les questions et les situations auxquels votre communication doit répondre.' },
+      { title: 'Des messages et des piliers éditoriaux', body: 'Les sujets à porter, les angles à explorer et ce que chaque contenu doit faire comprendre.' },
+      { title: 'Une direction créative et un plan d’action', body: 'Les formats, les intentions visuelles et les priorités qui préparent l’écriture et la production.' },
     ],
-    "inquiry": {
-      "title": "Donnons une direction à vos contenus.",
-      "body": "Parlez-nous de votre activité et de vos objectifs. Nous préciserons ensemble les messages à porter et la manière de les mettre en images."
-    }
+    process: [
+      { title: 'Partir des publics', body: 'Une même offre ne répond pas aux mêmes attentes pour tout le monde.' },
+      { title: 'Préciser le message', body: 'Chaque public doit comprendre ce que l’offre lui permet de faire.' },
+      { title: 'Choisir les contenus', body: 'Les sujets et les formats découlent de ce message, puis préparent la production.' },
+    ],
+    demoTitle: 'Une offre, deux points de vue.',
+    demoNote: 'Lecture de méthode à partir du cas Archigora : étudiants et agences ont des attentes différentes.',
+    proof: { slug: 'ishri', name: 'Ishri', title: 'Partir du quotidien des vendeurs.', body: 'Les situations vécues sur Instagram et WhatsApp ont guidé les sujets : expliquer les usages de la plateforme, répondre aux questions des vendeurs et donner une place au récit du fondateur.', contribution: 'Le choix éditorial : relier une fonctionnalité à une situation que le public reconnaît.', mediaSrc: '/content/portfolio/ishri/reel-c-est-quoi-ishri-vf.mp4', image: '/content/portfolio/ishri/reel-c-est-quoi-ishri-vf-poster.jpg', alt: 'Une image du reel de présentation de la plateforme Ishri' },
+    preparation: 'Votre activité, votre offre, les publics que vous souhaitez toucher et vos contenus existants. Un brief finalisé n’est pas nécessaire pour le premier échange.',
+    faqs: [
+      { question: 'Peut-on travailler uniquement sur la stratégie ?', answer: 'Oui. La stratégie peut être confiée seule, puis servir de cadre à l’écriture, à la production ou à votre équipe.' },
+      { question: 'La production est-elle comprise ?', answer: 'Les images à produire, les scripts et la diffusion sont précisés dans le périmètre convenu. La stratégie sert à décider de ce travail avant de l’engager.' },
+    ],
+    inquiry: { title: 'Donnons une direction à vos contenus.', body: 'Le premier échange permet de comprendre votre offre et vos objectifs, puis de préciser le périmètre et les prochaines étapes.' },
   },
-  "scripts-scenarios": {
-    "challenge": {
-      "title": "Une idée se comprend par ce qu’elle raconte.",
-      "body": "Avant la caméra, il y a une situation, un message et une manière de l’amener. L’écriture donne à chaque scène une raison d’exister."
-    },
-    "bodies": [
-      "Trouver le point d’entrée qui donne envie d’écouter et préciser le message à retenir.",
-      "Écrire la narration, les dialogues et les situations en fonction de votre ton et du format choisi.",
-      "Prévoir ce que l’on voit, ce que l’on entend et l’enchaînement des scènes pour préparer le tournage."
+  'scripts-scenarios': {
+    intro: 'Une offre à expliquer, un sujet à transmettre ou une histoire à raconter. Nous écrivons le fil du contenu et préparons ce qui sera dit, montré et joué.',
+    fit: 'Pour transformer une idée ou une direction éditoriale en contenus prêts à être préparés pour le tournage.',
+    scope: [
+      { title: 'Des accroches et un message précis', body: 'Le point d’entrée dans le sujet et l’idée que le public doit retenir.' },
+      { title: 'Des scripts adaptés au format', body: 'La narration, les prises de parole et les situations, écrites dans le ton de votre activité.' },
+      { title: 'Un déroulé des scènes', body: 'Ce que l’on voit, ce que l’on entend et les enchaînements à préparer avant la caméra.' },
     ],
-    "inquiry": {
-      "title": "Quel message voulez-vous faire passer ?",
-      "body": "Une idée à préciser, une offre à expliquer ou une histoire à raconter : le premier échange nous aide à trouver le bon point de départ."
-    }
+    process: [
+      { title: 'Ouvrir le sujet', body: 'L’accroche part d’une situation ou d’une question pertinente pour le public.' },
+      { title: 'Construire le récit', body: 'Les arguments et les scènes font avancer une idée, sans perdre le fil.' },
+      { title: 'Préparer les scènes', body: 'Le texte se traduit en actions, images et prises de parole à tourner.' },
+    ],
+    demoTitle: 'De l’idée à la scène.', demoNote: 'Exemple de méthode : de l’accroche à la préparation des scènes.',
+    proof: { slug: 'archigora', name: 'Archigora', title: 'Écrire pour les étudiants et pour les agences.', body: 'Archigora met en relation deux publics autour de micro-missions en architecture. L’écriture distingue leurs points de vue pour expliquer la même offre à partir de leurs attentes. Un dossier de scripts pour quatre vidéos a été préparé.', contribution: 'La production est en cours. Ce cas documente la préparation et l’écriture, plutôt qu’un résultat de diffusion.', image: '/content/covers/archigora.svg', alt: 'Identité du projet Archigora', contain: true },
+    preparation: 'Votre sujet, le public visé, le format envisagé et vos références. Si une stratégie existe déjà, elle sert de point de départ.',
+    faqs: [
+      { question: 'Faut-il déjà avoir une idée précise ?', answer: 'Quelques mots sur l’offre ou le message suffisent pour commencer. Nous précisons ensemble l’intention et les éléments nécessaires à l’écriture.' },
+      { question: 'Comment le script prépare-t-il le tournage ?', answer: 'Il précise la narration et les scènes. Les lieux, les intervenants et les besoins de prise de vue se préparent ensuite selon le projet.' },
+    ],
+    inquiry: { title: 'Quel message voulez-vous faire passer ?', body: 'Partagez votre sujet et ce que vous souhaitez faire comprendre. Nous préciserons le travail d’écriture à envisager.' },
   },
-  "tournage": {
-    "challenge": {
-      "title": "Faire vivre votre univers à l’image.",
-      "body": "Un lieu, un produit ou une prise de parole se découvre dans les détails, les gestes et les situations."
-    },
-    "bodies": [
-      "Organiser les scènes, les lieux et les besoins de prise de vue à partir de la direction définie ensemble.",
-      "Travailler le cadre, la lumière et le son pour réaliser les images prévues, en photo comme en vidéo.",
-      "Guider les gestes et les prises de parole pour vous aider à transmettre votre message avec naturel."
+  tournage: {
+    intro: 'Des lieux, des produits et des personnes à montrer. Nous préparons les scènes, réalisons les images photo et vidéo et accompagnons vos prises de parole.',
+    fit: 'Pour donner une présence visuelle à votre marque, présenter votre activité ou produire les images prévues par vos scénarios.',
+    scope: [
+      { title: 'Une préparation des prises de vue', body: 'Les scènes, les lieux, les intervenants et les besoins de tournage sont organisés à partir de la direction retenue.' },
+      { title: 'Des images photo et vidéo', body: 'Le cadre, la lumière et le son sont travaillés pour réaliser les prises convenues.' },
+      { title: 'Un accompagnement sur place', body: 'Les gestes et les prises de parole sont guidés pour transmettre votre message avec naturel.' },
     ],
-    "inquiry": {
-      "title": "Mettons votre univers en images.",
-      "body": "Présentez-nous votre projet, vos lieux et ce que vous souhaitez montrer. Nous définirons les images et les conditions de tournage à envisager."
-    }
+    process: [
+      { title: 'Préparer la scène', body: 'Le lieu, l’action et l’intention donnent un cadre au tournage.' },
+      { title: 'Composer l’image', body: 'Le cadrage, la lumière et le son servent ce que la scène doit raconter.' },
+      { title: 'Réaliser les prises', body: 'Les gestes et le mouvement donnent une matière concrète au montage.' },
+    ],
+    demoTitle: 'Une intention devient une image.', demoNote: 'Lecture de méthode illustrée par une image du film Qamraya.',
+    proof: { slug: 'landalucci', name: 'Landalucci', title: 'Faire exister Qamraya dans un univers.', body: 'Les scènes dans les dunes et sur la plage montrent le vêtement porté, dans les gestes et le mouvement. Le film prolonge une préparation commune au trailer, aux reels et au shooting.', contribution: 'La contribution : réunir le produit, les personnes et les lieux dans une même intention visuelle.', mediaSrc: '/content/portfolio/landalucci/landalucci-final.mp4', image: '/content/portfolio/landalucci/landalucci-final-poster.jpg', alt: 'Une scène du film Qamraya pour Landalucci' },
+    preparation: 'Les sujets à filmer, les lieux possibles, les intervenants et vos contraintes de calendrier. Les prises, les supports à livrer et le montage se définissent ensemble.',
+    faqs: [
+      { question: 'Réalisez-vous aussi de la photographie ?', answer: 'Oui. Photo et vidéo peuvent être préparées autour d’une direction commune, selon les supports utiles à votre projet.' },
+      { question: 'Faut-il être à l’aise face à la caméra ?', answer: 'Nous accompagnons les gestes et les prises de parole. La préparation permet d’aborder le tournage avec une intention claire.' },
+    ],
+    inquiry: { title: 'Mettons votre univers en images.', body: 'Parlons de ce que vous souhaitez montrer, des lieux et des formats pour préparer les conditions de tournage.' },
   },
-  "montage": {
-    "challenge": {
-      "title": "Donner un fil aux images.",
-      "body": "Les prises racontent une histoire quand on choisit leur place, leur durée et ce qui les relie."
-    },
-    "bodies": [
-      "Sélectionner les prises et construire leur enchaînement pour donner une progression claire au contenu.",
-      "Travailler l’équilibre sonore, l’étalonnage et les sous-titres pour finaliser la lecture de la vidéo.",
-      "Préparer les versions et les exports adaptés aux canaux et aux usages convenus ensemble."
+  montage: {
+    intro: 'Vos images sont déjà tournées. Nous sélectionnons les prises, construisons le récit et préparons les versions adaptées aux usages convenus.',
+    fit: 'Pour finaliser une vidéo, adapter des images existantes ou donner plusieurs formats à une même prise de parole.',
+    scope: [
+      { title: 'Une sélection et un fil narratif', body: 'Les prises sont choisies et assemblées pour donner au contenu une progression et un rythme.' },
+      { title: 'Des finitions de lecture', body: 'Le son, les couleurs et les sous-titres sont travaillés selon les besoins de la vidéo.' },
+      { title: 'Les versions et exports convenus', body: 'Le contenu est préparé pour les formats et les canaux définis dans le projet.' },
     ],
-    "inquiry": {
-      "title": "Donnons forme à votre vidéo.",
-      "body": "Parlons de vos images, de votre message et de la destination du contenu pour définir le travail de montage et les versions à prévoir."
-    }
+    process: [
+      { title: 'Sélectionner', body: 'Choisir les passages qui portent le propos et conserver son sens.' },
+      { title: 'Donner un rythme', body: 'Organiser les séquences et les coupes pour guider la lecture.' },
+      { title: 'Finaliser', body: 'Travailler le son, les sous-titres et le format de diffusion.' },
+    ],
+    demoTitle: 'Construire le fil d’une vidéo.', demoNote: 'Timeline illustrative, avec des images d’un contenu réalisé pour Marwen Riahi.',
+    proof: { slug: 'marwen-riahi', name: 'Marwen Riahi', title: 'Adapter une prise de parole aux réseaux.', body: 'À partir d’interventions existantes, Clevr sélectionne des extraits et monte des clips courts. Le travail éditorial cherche à préserver le sens du propos tout en l’adaptant à la lecture sur mobile.', contribution: 'La contribution : sélectionner, rythmer et adapter une matière existante en contenus courts.', mediaSrc: '/content/portfolio/marwen/nodhj-3atifi.mp4', image: '/content/portfolio/marwen/nodhj-3atifi-poster.jpg', alt: 'Marwen Riahi dans un extrait vidéo monté par Clevr' },
+    preparation: 'Vos fichiers vidéo et audio, votre intention, les formats souhaités et votre échéance. Nous examinons les éléments disponibles avant de préciser le travail.',
+    faqs: [
+      { question: 'Pouvez-vous monter des images tournées ailleurs ?', answer: 'Oui. Le montage peut être confié seul. Partagez les fichiers pour que nous puissions examiner leur contenu et leurs possibilités.' },
+      { question: 'Peut-on décliner une vidéo en plusieurs formats ?', answer: 'Oui. Les extraits, les durées et les formats à prévoir sont définis ensemble à partir de la matière disponible.' },
+    ],
+    inquiry: { title: 'Donnons forme à vos images.', body: 'Présentez-nous votre matière, votre message et la destination du contenu. Nous préciserons les montages et les versions à prévoir.' },
   },
-  "publication": {
-    "challenge": {
-      "title": "Faire une place à chaque contenu.",
-      "body": "Une vidéo prend aussi son sens dans la manière dont elle est présentée et le canal sur lequel elle paraît."
-    },
-    "bodies": [
-      "Organiser les sujets et les dates de publication pour donner une continuité aux contenus produits.",
-      "Rédiger les textes qui situent le contenu, précisent son message et accompagnent la prise de parole.",
-      "Préparer les bonnes versions et organiser leur mise en ligne sur les canaux définis ensemble."
+  publication: {
+    intro: 'Une vidéo prête ne suffit pas à organiser une présence. Nous préparons le calendrier, les textes et les versions nécessaires à sa publication.',
+    fit: 'Pour donner de la continuité à vos contenus et organiser leur diffusion sur les canaux définis ensemble.',
+    scope: [
+      { title: 'Un calendrier de publication', body: 'Les sujets et les dates sont organisés pour donner une continuité aux prises de parole.' },
+      { title: 'Des textes d’accompagnement', body: 'Chaque contenu est situé par un texte qui précise le contexte et le message.' },
+      { title: 'Une préparation à la mise en ligne', body: 'Les formats et les versions sont adaptés aux canaux retenus, puis la publication est organisée selon le périmètre convenu.' },
     ],
-    "inquiry": {
-      "title": "Construisons une présence cohérente.",
-      "body": "Vos canaux, vos contenus et votre rythme de publication nous permettront de définir un accompagnement adapté à votre activité."
-    }
+    process: [
+      { title: 'Préparer', body: 'Associer un sujet, une version du contenu et son texte d’accompagnement.' },
+      { title: 'Planifier', body: 'Donner une place au contenu dans le calendrier et sur le canal retenu.' },
+      { title: 'Publier', body: 'Mettre en ligne la version validée, dans le cadre de la mission.' },
+    ],
+    demoTitle: 'Donner une place à chaque contenu.', demoNote: 'Planning illustratif utilisant un contenu réalisé pour Ishri.',
+    proof: { slug: 'ishri', name: 'Ishri', title: 'Plusieurs portes d’entrée vers une même offre.', body: 'Les reels produits et publiés présentent la plateforme à travers ses usages, les questions des vendeurs et la parole du fondateur. La cohérence éditoriale relie les sujets au-delà d’une vidéo isolée.', contribution: 'La contribution : relier production et publication par une direction éditoriale commune.', mediaSrc: '/content/portfolio/ishri/eni-rhouma-v2-0.mp4', image: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg', alt: 'Présentation du fondateur dans un reel publié pour Ishri' },
+    preparation: 'Les contenus disponibles, les comptes concernés, vos priorités et les personnes qui valident les publications. Les accès et les responsabilités sont précisés avant la mise en ligne.',
+    faqs: [
+      { question: 'La modération et les campagnes payantes sont-elles comprises ?', answer: 'Ces besoins doivent être précisés dans votre demande. Le calendrier, les publications, les accès et toute mission complémentaire sont définis dans le périmètre convenu.' },
+      { question: 'Comment prépare-t-on la validation ?', answer: 'Nous précisons avec vous les contenus, les textes, les formats et l’organisation des validations avant leur publication.' },
+    ],
+    inquiry: { title: 'Organisons votre présence.', body: 'Partons de vos canaux, de vos contenus et de vos priorités pour définir une organisation de publication adaptée.' },
   },
-  "analyse": {
-    "challenge": {
-      "title": "Lire les retours. Comprendre la suite.",
-      "body": "Un chiffre devient utile lorsqu’on le relie à l’objectif du contenu et aux réactions des personnes qui le découvrent."
-    },
-    "bodies": [
-      "Mettre en regard les indicateurs disponibles, les formats publiés et les objectifs de départ.",
-      "Prendre en compte les réactions, les commentaires et les questions pour comprendre la réception du message.",
-      "Faire ressortir les enseignements utiles et les sujets à tester lors des prochaines créations."
+  'suivi-optimisation': {
+    intro: 'Nous relions les performances et les réactions de votre audience aux objectifs de départ, puis faisons évoluer les sujets, les accroches et les formats dans la durée.',
+    fit: 'Pour prolonger une présence éditoriale par des points de suivi, des décisions concrètes et des ajustements convenus ensemble.',
+    scope: [
+      { title: 'Une lecture des résultats et des retours', body: 'Les données disponibles, les commentaires et les questions sont rapprochés des objectifs du contenu.' },
+      { title: 'Des priorités d’ajustement', body: 'Les enseignements deviennent des pistes précises : un sujet à approfondir, une accroche à revoir ou un format à adapter.' },
+      { title: 'Un suivi des évolutions', body: 'Les ajustements convenus nourrissent les prochaines publications et les points de suivi suivants.' },
     ],
-    "inquiry": {
-      "title": "Que vous apprennent vos contenus ?",
-      "body": "Partons de vos publications, de vos objectifs et des données disponibles pour préciser ce qu’il faut observer et les décisions à éclairer."
-    }
+    process: [
+      { title: 'Observer', body: 'Revenir aux objectifs et rassembler les données et les retours disponibles.' },
+      { title: 'Décider', body: 'Distinguer un constat d’une hypothèse et choisir un ajustement à travailler.' },
+      { title: 'Ajuster et suivre', body: 'Faire évoluer le contenu dans le périmètre convenu, puis observer les retours suivants.' },
+    ],
+    demoTitle: 'Un suivi qui nourrit la création.', demoNote: 'Illustration du cycle de suivi, à partir d’une question type du public.',
+    proof: { slug: 'marwen-riahi', name: 'Marwen Riahi', title: 'Une matière, plusieurs façons de la transmettre.', body: 'Les prises de parole sont adaptées en clips courts et en carrousels pour ouvrir plusieurs entrées vers les mêmes sujets. Ce cas montre le travail de déclinaison éditoriale sur des contenus existants.', contribution: 'Le point commun avec le suivi : faire évoluer la forme pour ouvrir de nouvelles entrées vers un même sujet.', mediaSrc: '/content/portfolio/marwen/enti-lghalet-wena-dima-shih.mp4', image: '/content/portfolio/marwen/enti-lghalet-wena-dima-shih-poster.jpg', alt: 'Un extrait de la série de prises de parole de Marwen Riahi' },
+    preparation: 'Vos objectifs, vos publications et les données auxquelles vous avez accès. La fréquence des points de suivi et le travail de création associé sont définis ensemble.',
+    faqs: [
+      { question: 'À quel rythme se déroule le suivi ?', answer: 'La fréquence se définit selon vos objectifs, votre rythme de publication et les données disponibles. Elle est précisée dans votre accompagnement.' },
+      { question: 'Le suivi comprend-il de nouvelles productions ?', answer: 'Les ajustements, les créations supplémentaires et les éventuels tournages sont précisés dans le périmètre convenu. Ils ne sont pas présumés inclus.' },
+      { question: 'Peut-on partir de contenus déjà existants ?', answer: 'Présentez-nous vos contenus et les données disponibles. Le premier échange permet de vérifier les besoins et les conditions d’un suivi adapté.' },
+    ],
+    inquiry: { title: 'Préparons la suite de vos contenus.', body: 'Parlons de vos publications, de vos objectifs et du suivi à mettre en place. Nous définirons ensemble la fréquence et le travail à engager.' },
   },
-  "amelioration": {
-    "challenge": {
-      "title": "La prochaine création part des retours.",
-      "body": "Chaque publication donne des pistes pour affiner la suivante. Un sujet, une accroche ou un format peut évoluer à partir de ce que l’on a appris."
-    },
-    "bodies": [
-      "Reprendre les angles et les accroches à partir des retours pour préciser ce que chaque contenu doit faire comprendre.",
-      "Faire évoluer la durée, la construction et la présentation des contenus selon les usages observés.",
-      "Préparer les prochains sujets et les essais à mener pour faire progresser votre direction éditoriale."
-    ],
-    "inquiry": {
-      "title": "Préparons la prochaine création.",
-      "body": "Parlons de ce que vous avez publié, de vos retours et de vos priorités pour identifier les ajustements à travailler ensemble."
-    }
-  }
 };

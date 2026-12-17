@@ -125,7 +125,7 @@ export const businessArticles = [
     category: 'Croissance & business',
     publishedAt: '2026-12-16',
     tags: ['Parcours client', 'Formats', 'Conversion', 'Stratégie éditoriale'],
-    serviceIds: ['strategie', 'publication', 'analyse'],
+    serviceIds: ['strategie', 'publication', 'suivi-optimisation'],
     excerpt: 'Associer chaque format à une question du futur client : découvrir l’offre, la comprendre, vérifier sa pertinence et prendre contact.',
     image: '/content/blog/stock/business-customer-journey.jpg',
     imageAlt: 'Une cliente examine un vêtement sur un portant dans une boutique.',

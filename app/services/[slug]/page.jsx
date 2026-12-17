@@ -1,83 +1,88 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Play, Plus } from 'lucide-react';
+import { notFound, permanentRedirect } from 'next/navigation';
 import SiteHeader from '../../../components/layout/site-header.jsx';
 import SiteFooter from '../../../components/layout/site-footer.jsx';
 import MediaDialog from '../../../components/portfolio/media-dialog.jsx';
-import PageCta from '../../../components/ui/page-cta.jsx';
-import ServiceWorkspace from '../../../components/services/service-workspace.jsx';
-import ServiceEntrance from '../../../components/services/service-entrance.jsx';
-import { getService, getServiceHref, servicePhases, services } from '../../../content/services.js';
+import ServiceExplainer from '../../../components/services/service-explainer.jsx';
+import { getService, getServiceHref, services } from '../../../content/services.js';
 import { serviceDetails } from '../../../content/service-details.js';
-import { serviceWorkspace } from '../../../content/service-workspace.js';
 import { getPublishedProject } from '../../../lib/cms.js';
 import styles from './service.module.css';
+import { absoluteSiteUrl } from '../../../lib/site-url.js';
 
 export const dynamicParams = false;
-export const dynamic = "force-dynamic";
-
+export const dynamic = 'force-dynamic';
 export function generateStaticParams() {
-  return services.map(service => ({ slug: service.id }));
+  return [...services.map(service => ({ slug: service.id })), { slug: 'analyse' }, { slug: 'amelioration' }];
 }
-
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = getService(slug);
-  return service ? { title: `${service.title} | Services Clevr Agency`, description: service.description } : {};
+  return service ? { title: `${service.title} | Services Clevr Agency`, description: serviceDetails[service.id].intro, alternates: { canonical: absoluteSiteUrl(getServiceHref(service)) } } : {};
 }
 
 export default async function ServicePage({ params }) {
   const { slug } = await params;
+  if (['analyse', 'amelioration'].includes(slug)) permanentRedirect('/services/suivi-optimisation');
   const service = getService(slug);
   if (!service) notFound();
-  const detail = serviceDetails[slug];
-  const phase = servicePhases.find(item => item.id === service.phase);
-  const related = services.filter(item => item.id !== service.id && item.phase === service.phase);
-  const project = service.project ? await getPublishedProject(service.project.slug) : null;
-  const reference = project?.sections.flatMap(section => section.items ?? []).find(item => item.type === 'video' && item.poster);
+  const detail = serviceDetails[service.id];
+  const project = await getPublishedProject(detail.proof.slug);
+  const reference = project?.sections.flatMap(section => [...(section.items ?? []), ...(section.more?.items ?? [])]).find(item => item.type === 'video' && item.src === detail.proof.mediaSrc && item.poster);
   const inquiryHref = `/contact?service=${service.id}`;
+  const related = services.filter(item => item.id !== service.id && item.phase === service.phase);
+  const heroImage = <img src={reference?.poster ?? detail.proof.image} alt={detail.proof.alt} width="1080" height="1350" fetchPriority="high" decoding="async" />;
 
   return <>
     <SiteHeader />
-    <main id="main-content" className={`page-frame ${styles.page}`} data-page="service" key={service.id}>
+    <main id="main-content" className={`page-frame ${styles.page}`} data-page="service">
       <div className={styles.wrap}>
         <header className={styles.hero}>
-          <Link className={styles.back} href="/#services">Nos services</Link>
-          <ServiceEntrance>
+          <div className={styles.heroCopy}>
+            <Link className={styles.back} href="/#services">Nos services</Link>
             <h1>{service.title}</h1>
             <p className={styles.benefit}>{service.benefit}</p>
-            <p className={styles.description}>{service.description}</p>
-          </ServiceEntrance>
-          <div className={styles.heroActions}>
-            <Link className="home-button" href={inquiryHref}>{service.cta}</Link>
-            <a className="home-text-link" href="#service-scope">Explorer le service</a>
-          </div>
-        </header>
-        <ServiceWorkspace service={service} detail={detail} panels={serviceWorkspace[slug]} />
-        {reference && <section className={styles.reference} aria-labelledby="service-reference-title">
-          <h2 id="service-reference-title">Une idée du travail, en situation.</h2>
-          <ServiceEntrance className={styles.referenceLayout}>
-            <div className={styles.referenceCopy}>
-              <h3>{project.name}</h3>
-              <p>{service.project.context}</p>
-              <Link className="home-text-link" href={`/work/${project.slug}`}>Explorer le projet {project.name}</Link>
+            <p className={styles.intro}>{detail.intro}</p>
+            <div className={styles.actions}>
+              <Link className="home-button" href={inquiryHref}>{service.cta}</Link>
+              <a className={styles.textLink} href="#service-scope">Ce que nous réalisons</a>
             </div>
-            <MediaDialog item={reference} triggerClass={styles.referenceMedia} label={`Voir le film : ${reference.label ?? project.name}`}>
-              <img src={reference.poster} alt={`Un extrait du travail réalisé pour ${project.name}`} width="1080" height="1920" loading="lazy" decoding="async" />
-              <span className={styles.play} aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7Z" /></svg>Voir le film</span>
-            </MediaDialog>
-          </ServiceEntrance>
-        </section>}
+          </div>
+          <figure className={styles.heroFigure}>
+            {service.id === 'scripts-scenarios' ? <div className={styles.scriptHero}>
+              <p>Une marketplace.<br />Deux points de vue.</p>
+              <div><span>Étudiants</span><span>Agences</span></div>
+              <p className={styles.scriptResult}>Une écriture adaptée<br />à chaque public.</p>
+              <img src={detail.proof.image} alt={detail.proof.alt} width="300" height="160" decoding="async" />
+            </div> : reference ? <MediaDialog item={reference} triggerClass={styles.heroMedia} label={`Voir la vidéo ${detail.proof.name} : ${reference.label ?? reference.caption}`}>
+              {heroImage}<span className={styles.play}><Play aria-hidden="true" size={16} strokeWidth={1.8} />Voir la vidéo</span>
+            </MediaDialog> : <div className={styles.heroMedia}>{heroImage}</div>}
+            <figcaption>{detail.proof.name}<span>{service.id === 'suivi-optimisation' ? 'Adaptation éditoriale de prises de parole' : service.id === 'scripts-scenarios' ? 'Dossier de quatre scripts · production en cours' : 'Un projet Clevr à découvrir'}</span></figcaption>
+          </figure>
+        </header>
+
+        <section className={styles.scope} id="service-scope" aria-labelledby="service-scope-title">
+          <div className={styles.sectionIntro}><h2 id="service-scope-title">Ce que nous réalisons avec vous.</h2><p>{detail.fit}</p></div>
+          <ul className={styles.deliverables}>{detail.scope.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
+        </section>
       </div>
-      <PageCta id="service-contact-title" variant={service.phase === 'produire' ? 'showcase' : service.phase === 'preparer' ? 'outline' : 'conversation'}
-        title={detail.inquiry.title} body={detail.inquiry.body} href={inquiryHref} action={service.cta}
-        secondary={{ href: '/faq', label: 'Les questions fréquentes' }} image={service.image} />
-      <nav className={`${styles.wrap} ${styles.related}`} aria-labelledby="service-related-title">
-        <div><h2 id="service-related-title">Pour poursuivre.</h2><p>{phase.description}</p></div>
-        <div className={styles.relatedLinks}>{related.map(item => <Link key={item.id} href={getServiceHref(item)}>
-          {item.title}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
-        </Link>)}<Link className={styles.faq} href="/faq">Vos questions, nos réponses</Link></div>
-      </nav>
-      <SiteFooter variant="project" />
+
+      <ServiceExplainer serviceId={service.id} detail={detail} />
+
+      <div className={styles.wrap}>
+        {project && <section className={styles.proof} aria-labelledby="service-proof-title">
+          <div><p className={styles.projectName}>{project.name}</p><h2 id="service-proof-title">{detail.proof.title}</h2><Link className={styles.textLink} href={`/work/${project.slug}`}>Découvrir le projet {project.name}</Link></div>
+          <div><p>{detail.proof.body}</p><p className={styles.contribution}>{detail.proof.contribution}</p></div>
+        </section>}
+        <section className={styles.practical} aria-labelledby="service-practical-title">
+          <div><h2 id="service-practical-title">Pour démarrer.</h2><p>{detail.preparation}</p><p className={styles.small}>Le premier échange permet de préciser les livrables, les validations, le budget et le calendrier.</p></div>
+          <div className={styles.faq}>{detail.faqs.map(item => <details key={item.question}><summary>{item.question}<Plus aria-hidden="true" size={20} strokeWidth={1.8} /></summary><p>{item.answer}</p></details>)}</div>
+        </section>
+        <section className={styles.contact} aria-labelledby="service-contact-title"><div><h2 id="service-contact-title">{detail.inquiry.title}</h2><p>{detail.inquiry.body}</p></div><Link className="home-button" href={inquiryHref}>{service.cta}</Link></section>
+        <nav className={styles.related} aria-label="Services complémentaires"><p>Pour poursuivre</p><div>{related.map(item => <Link key={item.id} href={getServiceHref(item)}>{item.title}</Link>)}<Link href="/#services">Tous nos services</Link></div></nav>
+      </div>
+      <SiteFooter />
     </main>
   </>;
 }

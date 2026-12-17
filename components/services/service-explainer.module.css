@@ -1,0 +1,159 @@
+.section { padding-block: 72px; background: var(--green); color: var(--surface); }
+.wrap { width: min(1280px,88%); margin-inline: auto; }
+.heading { display: flex; justify-content: space-between; align-items: end; gap: 48px; margin-bottom: 36px; }
+.heading h2 { max-width: 20ch; font-size: clamp(32px,3.8vw,48px); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.heading > p { max-width: 31ch; color: var(--surface-accent); font-size: 18px; line-height: 1.7; }
+.canvas { overflow: hidden; background: var(--surface); color: var(--text-primary); border-radius: 16px; }
+.art { display: grid; place-items: center; min-height: 420px; padding: 40px; }
+.caption { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 24px; padding: 24px 32px; background: var(--surface-subtle); min-height: 108px; align-items: start; }
+.caption > span { font-size: 14px; color: var(--green); line-height: 1.7; font-variant-numeric: tabular-nums; }
+.caption > p { max-width: 70ch; font-size: 18px; line-height: 1.6; }
+.steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; padding: 0; margin: 32px 0 0; list-style: none; }
+.steps button { display: flex; gap: 16px; width: 100%; height: 100%; text-align: left; padding: 20px 0; border: 0; border-top: 2px solid #ffffff55; background: transparent; color: var(--surface-accent); cursor: pointer; font: inherit; }
+.steps button[aria-pressed=true] { border-color: var(--surface); color: var(--surface); }
+.steps button:hover { border-color: var(--surface); }
+.steps button:focus-visible { outline: 2px solid var(--surface); outline-offset: 6px; }
+.stepNumber { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; font-size: 14px; }
+.steps strong { display: block; font-size: 21px; font-weight: 500; line-height: 1.4; }
+.steps button > span > span { display: block; margin-top: 12px; font-size: 16px; line-height: 1.7; }
+.note { max-width: 85ch; margin-top: 24px; color: var(--surface-accent); font-size: 14px; line-height: 1.7; }
+.strategy { width: min(760px,100%); text-align: center; }
+.offer { display: inline-flex; flex-direction: column; gap: 10px; padding: 20px 32px; border-radius: 12px; background: var(--green); color: var(--surface); font-size: 30px; font-weight: 600; letter-spacing: -.025em; }
+.offer span { font-size: 15px; font-weight: 400; letter-spacing: 0; }
+.connector { width: 2px; height: 40px; margin-inline: auto; background: var(--green); transform-origin: top; }
+.audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.audiences > div { padding: 24px; border: 1px solid var(--line-dark); border-radius: 12px; }
+.audiences strong { font-size: 25px; font-weight: 500; }
+.audiences p { margin-top: 12px; font-size: 18px; line-height: 1.5; }
+.audiences span { display: block; margin-top: 24px; font-size: 15px; color: var(--green); }
+.script { width: min(760px,100%); }
+.scriptHeading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 24px; font-size: 28px; font-weight: 500; letter-spacing: -.025em; }
+.scriptHeading > span { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.scriptLine { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 8px 24px; padding-block: 20px; border-top: 1px solid var(--line-dark); }
+.scriptLine > span { grid-row: span 2; color: var(--green); font-size: 16px; }
+.scriptLine > p { font-size: 21px; line-height: 1.4; }
+.scriptLine > div { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.filming { position: relative; width: min(850px,100%); height: 350px; overflow: hidden; border-radius: 12px; background: var(--black); }
+.filming img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.viewfinder { position: absolute; inset: 3%; display: flex; justify-content: space-between; align-items: start; gap: 20px; border: 1px solid #ffffffcc; padding: 16px; color: white; }
+.viewfinder span { padding: 6px 10px; background: #171916cc; font-size: 14px; }
+.sceneNote { position: absolute; bottom: 20px; left: 20px; right: 20px; width: fit-content; max-width: calc(100% - 40px); padding: 10px 16px; background: var(--surface); color: var(--green); border-radius: 8px; font-size: 16px; line-height: 1.5; }
+.editing { display: grid; grid-template-columns: 210px minmax(0,1fr); align-items: center; gap: 40px; width: min(850px,100%); }
+.editingPreview { position: relative; height: 330px; border-radius: 12px; overflow: hidden; }
+.editingPreview img { width: 100%; height: 100%; object-fit: cover; }
+.editingPreview span { position: absolute; bottom: 28px; left: 12px; right: 12px; background: #171916dd; color: white; text-align: center; padding: 8px; font-size: 16px; line-height: 1.4; }
+.timeline { min-width: 0; }
+.timeline > p { margin-bottom: 24px; color: var(--green); font-size: 24px; font-weight: 500; }
+.clips { display: flex; gap: 6px; height: 94px; }
+.clips > div { display: flex; align-items: end; min-width: 0; border-radius: 8px; padding: 10px; background: var(--surface-accent); color: var(--green); }
+.clips span { font-size: 13px; }
+.audio, .subtitles { margin-top: 10px; padding: 14px; border-radius: 8px; color: var(--green); font-size: 15px; }
+.audio { background: var(--surface-accent); transform-origin: left; }
+.subtitles { border: 1px solid var(--line-dark); }
+.planning { width: min(850px,100%); }
+.planningTitle { margin-bottom: 28px; font-size: 26px; font-weight: 500; letter-spacing: -.025em; }
+.columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.column { min-height: 285px; border-top: 1px solid var(--line-dark); padding-top: 16px; }
+.column > span { display: block; margin-bottom: 16px; color: var(--muted); font-size: 15px; }
+.post { overflow: hidden; padding-bottom: 12px; border-radius: 12px; background: var(--surface-accent); }
+.post > img { display: block; width: 100%; height: 130px; object-fit: cover; object-position: center 30%; }
+.post > strong, .post > p, .post > span { display: block; padding-inline: 14px; }
+.post > strong { margin-top: 12px; font-size: 18px; font-weight: 500; }
+.post > p, .post > span { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--green); }
+.followup { display: grid; grid-template-columns: 260px minmax(0,1fr); align-items: center; gap: 48px; width: min(850px,100%); }
+.cycle { position: relative; width: 260px; height: 260px; }
+.cycle > svg { width: 100%; height: 100%; }
+.cycle > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.cycle strong { font-size: 30px; font-weight: 500; letter-spacing: -.025em; color: var(--green); }
+.cycle span { font-size: 14px; color: var(--muted); }
+.observation > span { color: var(--muted); font-size: 13px; }
+.observation h3 { margin-top: 20px; font-size: 30px; line-height: 1.2; letter-spacing: -.025em; font-weight: 500; }
+.observation p { margin-top: 20px; font-size: 18px; line-height: 1.7; color: var(--muted); }
+@media (max-width: 800px) {
+ .section { padding-block: 48px; } .heading { display: block; } .heading > p { margin-top: 20px; max-width: 45ch; }
+ .art { padding: 28px; } .steps { gap: 20px; } .steps strong { font-size: 19px; }
+ .editing { grid-template-columns: 170px minmax(0,1fr); gap: 24px; } .followup { gap: 24px; grid-template-columns: 220px minmax(0,1fr); } .cycle { width: 220px; height: 220px; }
+}
+@media (max-width: 600px) {
+ .heading { margin-bottom: 28px; } .heading h2 { font-size: 34px; }
+ .art { padding: 24px 18px; min-height: 400px; } .caption { grid-template-columns: 1fr; gap: 8px; padding: 20px; min-height: 160px; } .caption > p { font-size: 17px; }
+ .steps { grid-template-columns: 1fr; gap: 0; margin-top: 24px; } .steps button { padding-block: 20px; } .steps button > span > span { margin-top: 6px; }
+ .offer { font-size: 26px; padding: 16px; } .offer span { font-size: 13px; } .connector { height: 28px; }
+ .audiences { gap: 12px; } .audiences > div { padding: 20px 10px; } .audiences strong { font-size: 20px; } .audiences p { font-size: 15px; } .audiences span { font-size: 13px; }
+ .scriptHeading { display: block; font-size: 25px; } .scriptHeading > span { display: block; margin-top: 8px; } .scriptLine { grid-template-columns: 1fr; gap: 8px; } .scriptLine > p { font-size: 18px; } .scriptLine > span { grid-row: auto; font-size: 14px; }
+ .filming { height: 360px; } .viewfinder { padding: 10px; flex-direction: column; justify-content: start; } .viewfinder span { font-size: 12px; } .sceneNote { font-size: 14px; left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
+ .editing { grid-template-columns: 1fr; gap: 20px; } .editingPreview { width: 145px; height: 210px; margin-inline: auto; } .editingPreview span { bottom: 16px; font-size: 13px; } .timeline > p { font-size: 20px; margin-bottom: 16px; } .clips { height: 64px; } .clips > div { padding: 6px; } .clips span { font-size: 11px; } .audio,.subtitles { padding: 10px; font-size: 13px; }
+ .planningTitle { font-size: 22px; line-height: 1.3; } .columns { gap: 8px; } .column { min-height: 280px; } .column > span { font-size: 12px; } .post > img { height: 110px; } .post > strong,.post > p,.post > span { padding-inline: 8px; } .post > strong { font-size: 14px; } .post > p,.post > span { font-size: 12px; }
+ .followup { grid-template-columns: 1fr; gap: 16px; } .cycle { width: 190px; height: 190px; margin-inline: auto; } .cycle strong { font-size: 25px; } .observation h3 { font-size: 24px; margin-top: 12px; } .observation p { margin-top: 12px; font-size: 16px; }
+}
+
+.clips > div[data-active="true"] { background: var(--green); color: var(--surface); }
+
+.column[data-active="true"] > span { color: var(--green); font-weight: 600; }
+@media (max-width: 600px) {
+  .columns { position: relative; }
+  .column { min-height: 235px; }
+  .post { position: absolute; left: 0; right: 0; top: 44px; display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 8px 12px; min-height: 170px; padding: 0 12px 0 0; }
+  .post > img { grid-row: span 3; width: 90px; height: 100%; min-height: 170px; }
+  .post > strong,.post > p,.post > span { grid-column: 2; padding: 0; margin: 0; overflow-wrap: anywhere; }
+  .post > strong { margin-top: 16px; align-self: end; font-size: 18px; }
+  .post > p { align-self: center; font-size: 14px; }
+  .post > span { margin-bottom: 16px; align-self: start; font-size: 13px; }
+}
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 80px; padding: 16px 28px; border-bottom: 1px solid var(--line-dark); }
+.currentStep { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.toolbar button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 11px 18px; border: 0; border-radius: 999px; background: var(--green); color: var(--surface); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.toolbar button:hover { background: #103e2d; }
+.toolbar button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.playbackRail { height: 3px; overflow: hidden; background: var(--surface-accent); }
+.playbackRail > div { width: 100%; height: 100%; background: var(--green); transform-origin: left center; }
+.caption { grid-template-columns: 180px minmax(0,1fr); }
+.captionIcon { display: flex; align-items: start; gap: 12px; line-height: 1.5; font-weight: 500; }
+.captionIcon svg { flex: none; }
+.stepIcon { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border: 1px solid #ffffff66; border-radius: 14px; }
+.offer > svg { align-self: center; }
+.audienceIcon { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 16px; color: var(--green); }
+.scriptHeading > svg { flex: none; color: var(--green); }
+.scriptLine > span { display: flex; align-items: start; gap: 8px; }
+.scriptLine > span > svg { flex: none; margin-top: 1px; }
+.scriptAnnotation { position: relative; width: fit-content; padding-bottom: 8px; }
+.scriptUnderline { position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--green); transform-origin: left; }
+.viewfinder span { display: inline-flex; align-items: center; gap: 8px; }
+.viewfinder i { display: inline-flex; font-style: normal; }
+.sceneNote { display: flex; align-items: center; gap: 10px; }
+.sceneNote > svg { flex: none; }
+.clips { position: relative; }
+.clips > div > span { display: flex; flex-direction: column; gap: 10px; }
+.playhead { position: absolute; z-index: 1; inset: -8px 0; pointer-events: none; }
+.playhead > span { display: block; width: 2px; height: 100%; background: var(--black); box-shadow: 0 0 0 2px var(--surface); }
+.playhead > span::before { content: ''; display: block; width: 8px; height: 8px; margin-left: -3px; border-radius: 50%; background: var(--black); }
+.audio,.subtitles { display: flex; align-items: center; gap: 10px; }
+.audio > svg,.subtitles > svg { flex: none; }
+.waveform { display: flex; align-items: center; justify-content: end; gap: 4px; height: 24px; margin-left: auto; overflow: hidden; }
+.waveform > i { width: 3px; flex: none; border-radius: 999px; background: var(--green); }
+.planningTitle { display: flex; align-items: center; gap: 12px; }
+.planningTitle > svg { flex: none; color: var(--green); }
+.column > span { display: flex; align-items: center; gap: 8px; }
+.column > span > svg { flex: none; }
+.post > span { display: flex; align-items: center; gap: 8px; }
+.post > span > i { display: inline-flex; flex: none; font-style: normal; }
+.cycleIcon { display: grid; place-items: center; color: var(--green); font-style: normal; }
+@media (max-width: 800px) { .caption { grid-template-columns: 150px minmax(0,1fr); } }
+@media (max-width: 600px) {
+  .toolbar { min-height: 76px; gap: 12px; padding: 14px 18px; flex-wrap: wrap; }
+  .toolbar button { font-size: 13px; padding-inline: 14px; }
+  .currentStep { font-size: 13px; }
+  .caption { grid-template-columns: 1fr; }
+  .captionIcon { align-items: center; }
+  .stepIcon { width: 44px; height: 44px; border-radius: 12px; }
+  .audienceIcon { width: 44px; height: 44px; margin-bottom: 12px; }
+  .scriptHeading > svg { display: inline-block; vertical-align: middle; margin-right: 10px; }
+  .clips > div > span { gap: 5px; }
+  .column > span { flex-direction: column; align-items: start; gap: 6px; }
+  .post { top: 64px; }
+  .column { min-height: 255px; }
+  .post > span { gap: 6px; }
+  .post > span > i > svg { width: 14px; height: 14px; }
+  .waveform { gap: 3px; }
+}
