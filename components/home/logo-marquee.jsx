@@ -19,7 +19,7 @@ export default function LogoMarquee({ children }) {
   return (
     <>
       <div className="home-wrap home-references-heading">
-        <p>Des projets construits ensemble.</p>
+        <p>Ils nous font confiance.</p>
         <button className="home-logo-toggle" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
           {paused ? 'Reprendre le défilement' : 'Pause défilement'}
         </button>

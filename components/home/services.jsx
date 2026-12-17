@@ -8,11 +8,11 @@ export default function HomeServices() {
   return (
     <section className="home-services" id="services" aria-labelledby="services-title">
       <div className="home-services-intro home-wrap home-section-heading">
-        <h2 id="services-title">Nos services,<br />à votre mesure.</h2>
+        <h2 id="services-title">Nos services.</h2>
         <div>
-          <p className="home-services-lead">Un besoin précis ou un accompagnement complet.</p>
-          <p>De la stratégie à la diffusion, nous intervenons là où votre projet en a besoin. Chaque service peut aussi faire partie d’un travail de bout en bout.</p>
-          <a className="home-text-link" href="/contact?service=accompagnement">Parlons de votre accompagnement</a>
+          <p className="home-services-lead">De l’idée à la publication, une seule équipe.</p>
+          <p>Un service ou les six : vous choisissez.</p>
+          <a className="home-text-link" href="/contact?service=accompagnement">Demander un devis gratuit</a>
         </div>
       </div>
       {services.map((service, index) => <ServicePanel key={service.id} service={service} index={index} />)}
@@ -77,8 +77,8 @@ function ServicePanel({ service, index }) {
             )}
           </motion.div>
           {service.project && <figcaption>
-            <p>{service.project.context}</p>
-            <a href={`/work/${service.project.slug}`}>Découvrir le projet {service.project.name}</a>
+            {service.project.context && <p>{service.project.context}</p>}
+            <a href={`/work/${service.project.slug}`}>Voir le projet {service.project.name}</a>
           </figcaption>}
         </figure>
       </div>

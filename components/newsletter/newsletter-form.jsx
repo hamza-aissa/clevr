@@ -31,7 +31,7 @@ export default function NewsletterForm({ source = 'footer' }) {
       <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="vous@entreprise.com" maxLength={254} required />
       <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Inscription…' : 'Je m’abonne'}</button>
     </div>
-    <label className={styles.consent}><input type="checkbox" name="consent" value="yes" required /><span>J’accepte de recevoir les actualités et conseils de Clevr par email. Je peux me désabonner à tout moment en écrivant à <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>.</span></label>
+    <label className={styles.consent}><input type="checkbox" name="consent" value="yes" required /><span>J’accepte de recevoir les emails de Clevr. Désabonnement à tout moment : <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>.</span></label>
     <div className={styles.trap} aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
     <p className={styles.notice} role="status" aria-live="polite" data-error={status === 'error'}>{notice}</p>
   </form>;

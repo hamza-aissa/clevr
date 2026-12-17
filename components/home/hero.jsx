@@ -58,13 +58,14 @@ export default function HomeHero() {
           <div className="home-hero-shade" />
         </div>
         <div className="home-wrap home-hero-content">
+          <p className="home-hero-eyebrow">Agence de contenu vidéo · Tunis · Depuis 2024</p>
           <h1 id="hero-title" aria-label="Votre valeur. Rendue visible.">
             <span className="home-title-mask"><span className="home-title-line">Votre valeur.</span></span>
             <span className="home-title-mask"><span className="home-title-line">Rendue visible.</span></span>
           </h1>
-          <p>Stratégie, direction créative et contenus photo & vidéo pour les experts et les entreprises qui ont quelque chose à montrer.</p>
+          <p>Stratégie, tournage et montage de vos vidéos et reels. Une seule équipe, de l’idée à la publication.</p>
           <div className="home-hero-actions">
-            <a className="home-button" href="/contact">Parlons de votre projet</a>
+            <a className="home-button" href="/contact">Demander un devis gratuit</a>
             <a className="home-text-link" href="#work">Voir nos réalisations</a>
           </div>
         </div>

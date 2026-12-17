@@ -5,8 +5,8 @@ export default function HomeNews({ articles }) {
   if (!articles.length) return null;
   return <section className="home-news home-wrap home-section" aria-labelledby="home-news-title">
     <div className="home-section-heading">
-      <h2 id="home-news-title">À lire chez Clevr.</h2>
-      <div><p>Des idées, des retours de terrain et des pistes pour faire avancer votre communication.</p><Link className="home-text-link" href="/blog">Tous nos articles</Link></div>
+      <h2 id="home-news-title">Actualités.</h2>
+      <div><p>Conseils vidéo et coulisses de nos projets.</p><Link className="home-text-link" href="/blog">Tous les articles</Link></div>
     </div>
     <div className="home-project-grid">
       {articles.map(post => <Link className="home-project home-news-card" href={`/blog/${post.slug}`} key={post.slug}>
@@ -17,6 +17,6 @@ export default function HomeNews({ articles }) {
         <p className="home-project-need">{post.excerpt}</p>
       </Link>)}
     </div>
-    <Link className="home-text-link" href="#newsletter">Recevoir nos prochains articles par email</Link>
+    <Link className="home-text-link" href="#newsletter">Recevoir les prochains par email</Link>
   </section>;
 }

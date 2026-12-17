@@ -7,8 +7,8 @@ export default async function SelectedProjects() {
   return (
     <section className="home-work home-wrap home-section" aria-labelledby="selected-title" id="work">
       <div className="home-section-heading">
-        <h2 id="selected-title">Les idées prennent forme.</h2>
-        <div><p>Trois univers. Des besoins précis.<br />Du travail que vous pouvez voir.</p>
+        <h2 id="selected-title">Nos réalisations.</h2>
+        <div><p>Une sélection de nos projets récents.</p>
           <a className="home-text-link" href="/work">Toutes nos réalisations</a>
         </div>
       </div>

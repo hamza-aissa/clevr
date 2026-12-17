@@ -21,7 +21,7 @@ export default function SiteFooter() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <Link href="/" className={styles.logo} aria-label="Clevr, accueil"><BrandLogo /></Link>
-            <p>De la stratégie à la diffusion, nous transformons votre expertise en contenus qui donnent à voir votre travail.</p>
+            <p>Agence de contenu vidéo à Tunis. Stratégie, tournage, montage, publication.</p>
             <a className={styles.social} href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -39,10 +39,10 @@ export default function SiteFooter() {
             <div>
               <h2>Nos services</h2>
               <ul>{services.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
-              <Link href="/contact" className={styles.serviceContact}>Parlons de votre projet</Link>
+              <Link href="/contact" className={styles.serviceContact}>Demander un devis gratuit</Link>
             </div>
             <div className={styles.contact}>
-              <h2>Parlons-nous</h2>
+              <h2>Contact</h2>
               <ul>
                 <li><a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a></li>
                 <li><a href="tel:+21628762120">+216 28 762 120</a></li>
@@ -53,7 +53,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <section className={styles.newsletter} id="newsletter" aria-labelledby="newsletter-title">
-          <div><h2 id="newsletter-title">Gardons le lien.</h2><p>Nos idées, nos projets et nos conseils pour votre communication, directement dans votre boîte mail.</p></div>
+          <div><h2 id="newsletter-title">Nos conseils vidéo, par email.</h2><p>Idées de contenus et coulisses de nos tournages.</p></div>
           <NewsletterForm />
         </section>
         <div className={styles.bottom}>
