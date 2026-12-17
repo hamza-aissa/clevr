@@ -5,7 +5,7 @@ export const faqGroups = [
     questions: [
       {
         question: 'Peut-on faire appel à Clevr pour un seul service ?',
-        answer: 'Oui. Vous pouvez nous confier un besoin précis : stratégie, scripts, tournage, montage, publication, analyse ou amélioration. Ces services peuvent aussi être réunis dans un accompagnement de bout en bout.',
+        answer: 'Oui. Vous pouvez nous confier un besoin précis : stratégie, scripts, tournage, montage, publication ou suivi et optimisation. Ces services peuvent aussi être réunis dans un accompagnement de bout en bout.',
       },
       {
         question: 'Quels types de contenus réalisez-vous ?',
@@ -45,7 +45,7 @@ export const faqGroups = [
       },
       {
         question: 'L’accompagnement peut-il continuer après la production ?',
-        answer: 'Oui. La publication, l’analyse et l’amélioration font partie de nos services. Selon le périmètre défini ensemble, nous pouvons organiser la diffusion, lire les retours et ajuster les sujets, les accroches ou les formats.',
+        answer: 'Oui. La publication et notre offre de suivi et optimisation prolongent l’accompagnement. Selon le périmètre défini ensemble, nous pouvons organiser la diffusion, lire les retours et ajuster les sujets, les accroches ou les formats.',
       },
     ],
   },

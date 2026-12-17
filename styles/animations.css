@@ -341,6 +341,7 @@ body.is-ready .motion-toggle {
   opacity: var(--edge-opacity, 1);
   filter: var(--edge-filter, none);
   translate: var(--edge-translate, none);
+  transform: translateZ(0);
 }
 [data-reveal-item]:focus-within, body.motion-paused [data-reveal-item] {
   opacity: 1;
