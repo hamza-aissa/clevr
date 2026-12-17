@@ -15,4 +15,4 @@
 .clevr-delivery .btn { margin:12px 0 0; }
 .clevr-delivery[data-status=sent] { border-left-color:#174c38; }
 .clevr-delivery[data-status=failed] { border-left-color:var(--theme-error-500); }
-.clevr-internal { display:none !important; }
+.field-type.clevr-internal { display:none !important; }
