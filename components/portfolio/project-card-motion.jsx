@@ -39,9 +39,9 @@ export default function ProjectCardMotion({ href, image, children, cta = false }
     }
     if (inView) {
       // No per-card delay: both cards of a row share the same height and start together.
-      entrance.start({ opacity: 1, y: 0, transition: { duration: 1.1, ease: [.16, 1, .3, 1] } });
-      reveal.start({ clipPath: unveiled, transition: { duration: 1.25, ease: [.76, 0, .18, 1] } });
-      artwork.start({ scale: 1, transition: { duration: 1.9, ease: [.16, 1, .3, 1] } });
+      entrance.start({ opacity: 1, y: 0, transition: { duration: .8, ease: [.16, 1, .3, 1] } });
+      reveal.start({ clipPath: unveiled, transition: { duration: .95, ease: [.76, 0, .18, 1] } });
+      artwork.start({ scale: 1, transition: { duration: 1.4, ease: [.16, 1, .3, 1] } });
     } else {
       entrance.set(hidden);
       reveal.set({ clipPath: veiled });
