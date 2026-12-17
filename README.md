@@ -159,6 +159,17 @@ next-attempt date. In particular, a crash during an SMTP send leaves uncertain
 delivery, so the worker marks interrupted records failed instead of blindly
 resending. Run exactly one worker replica.
 
+### Form abuse protection
+
+Contact, comment and newsletter submissions need a signed token from
+`/api/form-token` (requested by the browser when a visitor starts a form) and
+are limited per visitor and per hour (5, 10 and 5; see `lib/form-guard.js`).
+Counters are in memory, so run a single web process. The visitor address comes
+from `CF-Connecting-IP`, otherwise the last `X-Forwarded-For` entry: keep the
+site reachable only through the trusted proxy. The CMS sends at most one
+acknowledgement per address and 30 in total per 24 hours; every inquiry is still
+saved and notified to the team.
+
 ### Persistent storage and checks
 
 The named `clevr-data` volume is shared by the CMS and worker and contains

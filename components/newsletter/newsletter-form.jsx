@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
+import { prepareForm, submitForm } from '../../lib/form-submit.js';
 import styles from './newsletter-form.module.css';
 
 export default function NewsletterForm({ source = 'footer' }) {
@@ -15,17 +16,16 @@ export default function NewsletterForm({ source = 'footer' }) {
     setStatus('sending');
     setNotice('Inscription en cours…');
     try {
-      const response = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source }), signal: AbortSignal.timeout(20000) });
-      if (!response.ok) throw new Error('signup-failed');
+      await submitForm('/api/newsletter', { ...data, source });
       setStatus('success');
       setNotice('Merci ! Votre inscription à la newsletter Clevr est enregistrée.');
       form.reset();
-    } catch {
+    } catch (error) {
       setStatus('error');
-      setNotice('Votre inscription n’a pas pu être enregistrée. Réessayez dans quelques instants.');
+      setNotice(error.status === 429 ? 'Trop d’inscriptions depuis votre connexion. Réessayez dans une heure.' : 'Votre inscription n’a pas pu être enregistrée. Réessayez dans quelques instants.');
     }
   }
-  return <form className={styles.form} onSubmit={submit} aria-label="Inscription à la newsletter Clevr">
+  return <form className={styles.form} onFocus={() => { prepareForm().catch(() => {}); }} onSubmit={submit} aria-label="Inscription à la newsletter Clevr">
     <label htmlFor={`${id}-email`}>Votre adresse email</label>
     <div className={styles.row}>
       <input id={`${id}-email`} name="email" type="email" autoComplete="email" placeholder="vous@entreprise.com" maxLength={254} required />

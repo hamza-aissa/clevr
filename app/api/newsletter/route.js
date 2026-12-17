@@ -1,4 +1,7 @@
 import { cmsEnabled, subscribeToNewsletter } from '../../../lib/cms.js';
+import { createFormGuard } from '../../../lib/form-guard.js';
+
+const guard = createFormGuard('newsletter');
 
 export async function POST(request) {
   const reply = (body, status) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -25,6 +28,8 @@ export async function POST(request) {
   } catch { return reply({ error: 'Invalid request' }, 400); }
   if (!input || input.companyFax || input.consent !== 'yes' || typeof input.email !== 'string' || input.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return reply({ error: 'Invalid fields' }, 400);
   if (!cmsEnabled()) return reply({ error: 'Newsletter unavailable' }, 503);
+  const refused = guard(request, input);
+  if (refused) return refused;
   try {
     await subscribeToNewsletter(input.email.trim().toLowerCase(), ['footer','home','blog'].includes(input.source) ? input.source : 'footer', 'J’accepte de recevoir les actualités et conseils de Clevr par email. Je peux me désabonner à tout moment en écrivant à contact@clevr-agency.com.');
     return reply({ ok: true }, 200);

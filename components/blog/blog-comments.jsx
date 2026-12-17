@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { CaretDownIcon } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { prepareForm, submitForm } from '../../lib/form-submit.js';
 import styles from '../../styles/blog.module.css';
 
 export default function BlogComments({ postSlug }) {
@@ -27,17 +28,16 @@ export default function BlogComments({ postSlug }) {
     const values = Object.fromEntries(new FormData(form));
     setSending(true);setNotice('Envoi du commentaire…');
     try{
-      const response=await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,postSlug})});
-      if(!response.ok)throw new Error();
+      await submitForm('/api/comments',{...values,postSlug});
       form.reset();setNotice('Merci ! Votre commentaire sera visible après validation par Clevr.');
-    }catch{setNotice('Le commentaire n’a pas pu être enregistré. Vous pouvez réessayer.')}
+    }catch(error){setNotice(error.status===429?'Vous avez déjà envoyé plusieurs commentaires. Réessayez dans une heure.':'Le commentaire n’a pas pu être enregistré. Vous pouvez réessayer.')}
     finally{setSending(false)}
   }
 
   return <details className={styles.comments}>
     <summary><h2>Commentaires <span>({comments.length})</span></h2><CaretDownIcon size={22} aria-hidden="true" /></summary>
     <p id="comment-scope" className={styles.commentScope}>Les commentaires sont publics après validation. Aucun compte n’est nécessaire.</p>
-    <form className={styles.commentForm} onSubmit={submitComment} aria-describedby="comment-scope">
+    <form className={styles.commentForm} onFocus={()=>{if(ready)prepareForm().catch(()=>{})}} onSubmit={submitComment} aria-describedby="comment-scope">
       <label>Votre nom<input autoComplete="name" maxLength={80} name="name" required /></label>
       <label>Votre commentaire<textarea maxLength={2000} name="message" required rows={4} /></label>
       <div hidden aria-hidden="true"><label>Ne pas remplir<input name="website" tabIndex={-1} autoComplete="off" /></label></div>

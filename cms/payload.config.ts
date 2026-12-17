@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { timingSafeEqual } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
-import { buildConfig, type Access, type CollectionConfig, type GlobalConfig, type Field } from 'payload'
+import { buildConfig, type Access, type CollectionConfig, type GlobalConfig, type Field, type PayloadRequest, type Where } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -73,6 +73,16 @@ const Emails: CollectionConfig = {slug:'emails',labels:{singular:'Email',plural:
  {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','sending','sent','failed'],index:true},
  {name:'attempts',type:'number',defaultValue:0}, {name:'nextAttemptAt',type:'date'}, {name:'sentAt',type:'date'},textarea('lastError','Dernière erreur')
 ]}
+const ACK_SUBJECT = 'Votre demande a bien été reçue — Clevr'
+// Anyone can type somebody else's address in the form: send at most one acknowledgement per
+// address per day, and 30 per day overall, so the site cannot be used to flood third parties.
+async function canAcknowledge(req: PayloadRequest, to: string) {
+ const recent: Where[] = [{subject:{equals:ACK_SUBJECT}},{createdAt:{greater_than:new Date(Date.now()-86400000).toISOString()}}]
+ const total=await req.payload.count({collection:'emails',req,where:{and:recent}})
+ if(total.totalDocs>=30) return false
+ const same=await req.payload.count({collection:'emails',req,where:{and:[...recent,{to:{equals:to}}]}})
+ return same.totalDocs===0
+}
 const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','email','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
  text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site web'),text('service','Service'),textarea('message','Projet',true),
  {name:'status',type:'select',defaultValue:'new',required:true,options:['new','contacted','discussion','converted','closed'],index:true},textarea('notes','Notes internes')
@@ -80,7 +90,7 @@ const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:
  if(operation!=='create') return doc
  const recipients = (process.env.CONTACT_TO_EMAILS || 'contact@clevr-agency.com').split(',').map(s=>s.trim()).filter(Boolean)
  await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
- if(process.env.CONTACT_ACKNOWLEDGEMENT==='true') await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:'Votre demande a bien été reçue — Clevr',body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
+ if(process.env.CONTACT_ACKNOWLEDGEMENT==='true' && await canAcknowledge(req,doc.email)) await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:ACK_SUBJECT,body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
  return doc
 }]}}
 const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentaire',plural:'Commentaires'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','postSlug','status','createdAt']},access:{read:staffOrService,create:staffOrService,update:staff,delete:staff},fields:[

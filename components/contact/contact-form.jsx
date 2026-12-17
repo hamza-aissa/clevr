@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getServiceOption, serviceOptions } from '../../content/services.js';
+import { prepareForm, submitForm } from '../../lib/form-submit.js';
 
 export default function ContactForm({ deliveryEnabled = false, projectContext = null }) {
   const searchParams = useSearchParams();
@@ -35,23 +36,21 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
     setStatus('sending');
     setNotice('Envoi de votre message…');
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values), signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok) throw new Error('delivery-failed');
+      await submitForm('/api/contact', values);
       setStatus('success');
       setNotice('Votre demande a bien été reçue. Merci d’avoir partagé votre projet avec Clevr.');
       form.reset();
       setSelectedService('');
-    } catch {
+    } catch (error) {
       setStatus('error');
-      setNotice('L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à contact@clevr-agency.com.');
+      setNotice(error.status === 429
+        ? 'Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure ou écrivez à contact@clevr-agency.com.'
+        : 'L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à contact@clevr-agency.com.');
     }
   }
 
   return (
-    <form className="inquiry-form" onSubmit={submit} onChange={() => { setDraft(''); if (status !== 'sending') { setNotice(''); setStatus('idle'); } }}>
+    <form className="inquiry-form" onFocus={deliveryEnabled ? () => { prepareForm().catch(() => {}); } : undefined} onSubmit={submit} onChange={() => { setDraft(''); if (status !== 'sending') { setNotice(''); setStatus('idle'); } }}>
       {!deliveryEnabled && <p className="inquiry-form-intro">Présentez votre projet ici, puis envoyez-le depuis votre messagerie. Vous pouvez aussi nous écrire directement à <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>.</p>}
       <label><span>Votre nom</span><input autoComplete="name" maxLength={120} name="name" required /></label>
       <label><span>Votre email</span><input autoComplete="email" maxLength={254} name="email" required type="email" /></label>
