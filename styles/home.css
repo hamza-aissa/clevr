@@ -134,6 +134,11 @@
    sticky panels own the upward arrival and Motion owns the artwork aperture. */
 .home-services { background: var(--surface); isolation: isolate; }
 .home-services-intro { padding-block: var(--home-space-section) var(--home-space-intro); margin-bottom: 0; }
+/* Centred like the panels below: title, one-line lead, button. */
+.home-services-intro.home-section-heading { display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; }
+.home-services-intro.home-section-heading h2 { font-weight: 700; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -.045em; }
+.home-services-intro > div { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.home-services-intro.home-section-heading .home-services-lead { max-width: none; margin-bottom: 28px; text-wrap: balance; }
 .home-services-intro .home-services-lead { max-width: 24ch; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; font-weight: 600; letter-spacing: -.025em; color: var(--black); margin-bottom: 24px; text-wrap: balance; }
 .home-services-intro p { text-wrap: pretty; }
 .home-service-marker { height: 0; scroll-margin-top: calc(var(--home-service-nav-top) + var(--home-service-nav-height)); }
