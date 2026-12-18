@@ -46,6 +46,7 @@ export default function SiteFooter() {
               <ul>
                 <li><a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a></li>
                 <li><a href="tel:+21628762120">+216 28 762 120</a></li>
+                <li><a href="https://wa.me/21628762120" target="_blank" rel="noreferrer">WhatsApp<span className="sr-only"> (nouvel onglet)</span></a></li>
                 <li><Link href="/contact">Nous écrire</Link></li>
               </ul>
               <p>La Marsa, Tunisie</p>

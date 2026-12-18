@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import MediaTile from './media-tile.jsx';
+import SiteWindow from './site-window.jsx';
+import { websites } from '../../content/websites.js';
 import ResponsiveImage from '../ui/responsive-image.jsx';
 import { featuredCases } from '../../content/featured-cases.js';
 import { getService, getServiceHref } from '../../content/services.js';
@@ -14,6 +16,7 @@ export default function CaseStudyPage({ project, projects }) {
   const images = media.filter(item => item.type === 'image');
   const others = Object.keys(featuredCases).filter(slug => slug !== project.slug)
     .flatMap(slug => projects.find(item => item.slug === slug) ?? []);
+  const site = websites[project.slug];
   const inquiryHref = `/contact?project=${encodeURIComponent(project.slug)}`;
   const lead = study.title.replace(study.highlight, '');
 
@@ -27,10 +30,11 @@ export default function CaseStudyPage({ project, projects }) {
           <p className={styles.intro}>{study.intro}</p>
           <div className={styles.actions}>
             <Link className="home-button" href={inquiryHref}>Demander un devis gratuit</Link>
-            <a className={styles.textLink} href="#realisations">Voir le travail</a>
+            {site ? <a className={styles.textLink} href={site.url} target="_blank" rel="noreferrer">Visiter le site<span className="sr-only"> (nouvel onglet)</span></a>
+              : <a className={styles.textLink} href="#realisations">Voir le travail</a>}
           </div>
         </div>
-        {hero && <div className={styles.heroMedia}><MediaTile item={hero} showName={false} priority sizes="(max-width: 900px) 70vw, 380px" /></div>}
+        {hero && <div className={styles.heroMedia}><MediaTile item={hero} showName={false} showLink={false} priority sizes="(max-width: 900px) 70vw, 380px" /></div>}
       </div>
       <dl className={`${styles.wrap} ${styles.facts}`}>{study.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     </header>
@@ -57,9 +61,10 @@ export default function CaseStudyPage({ project, projects }) {
 
     <section className={`${styles.wrap} ${styles.section}`} id="realisations" aria-labelledby="case-media">
       <div className={styles.heading}><p>Les réalisations</p><h2 id="case-media">{study.mediaTitle}</h2></div>
+      {site && <div className={styles.site}><SiteWindow site={site} name={project.name} /><p>{site.description}</p></div>}
       {images.length > 0 && videos.length === 1
-        ? <ul className={`${styles.media} ${styles.mixed}`}>{[...videos, ...images].map(item => <li key={item.src}><MediaTile item={item} showName={false} /></li>)}</ul>
-        : <ul className={styles.media}>{media.map(item => <li key={item.src}><MediaTile item={item} showName={false} sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>}
+        ? <ul className={`${styles.media} ${styles.mixed}`}>{[...videos, ...images].map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} /></li>)}</ul>
+        : <ul className={styles.media}>{media.map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>}
     </section>
 
     <section className={`${styles.wrap} ${styles.section} ${styles.services}`} aria-labelledby="case-services">

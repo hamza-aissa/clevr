@@ -46,15 +46,16 @@
 .pending { position: relative; display: block; border-radius: 16px; overflow: hidden; }
 .pending > img { display: block; width: 100%; height: auto; }
 .pending > span { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--green); font-size: 14px; font-weight: 600; }
-.website { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 2fr); align-items: center; gap: 48px; padding: 48px; border-radius: 24px; background: #dce3de; }
-.website .clientLink { margin-block-start: 16px; }
+.website { padding: 48px; border-radius: 24px; background: #dce3de; }
+.websiteHeading { display: flex; align-items: end; justify-content: space-between; gap: 16px 40px; margin-block-end: 28px; }
+.website .screensTitle { margin-block: 40px 20px; color: var(--text-primary); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .screens { --tile-ratio: 83 / 180; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 1000px) {
   .cases { grid-template-columns: minmax(0, 1fr); }
   .caseCard { min-height: 0; aspect-ratio: 4 / 5; }
   .caseCard > img { object-position: center 30%; }
-  .website { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px; }
+  .website { padding: 32px; }
 }
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 40px); }
@@ -73,9 +74,9 @@
   .mediaGridWide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .clientHeading { display: block; }
   .clientHeading p, .website p { font-size: 16px; }
-  .website { padding: 24px; }
-  .screens { display: flex; overflow-x: auto; margin-inline: -24px; padding-inline: 24px; scroll-snap-type: x proximity; }
-  .screens > li { flex: 0 0 42%; scroll-snap-align: center; }
+  .website { padding: 20px; }
+  .websiteHeading { display: block; }
+  .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .caseCard, .caseCard > img { transition: none; }

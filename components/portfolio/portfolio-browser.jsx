@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import MediaTile from './media-tile.jsx';
+import SiteWindow from './site-window.jsx';
 import ResponsiveImage from '../ui/responsive-image.jsx';
 import filterStyles from '../../styles/blog.module.css';
 import styles from '../../styles/work.module.css';
@@ -75,7 +76,7 @@ export default function PortfolioBrowser({ portfolio, cases, initialFilter }) {
             {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
               <ul className={styles.cases}>{cases.map(item => <li key={item.slug}><CaseCard item={item} /></li>)}</ul>
             </Group>}
-            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez pour regarder avec le son."
+            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."
               more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
               <MediaGrid items={videos.slice(0, 8)} />
             </Group>}
@@ -85,7 +86,7 @@ export default function PortfolioBrowser({ portfolio, cases, initialFilter }) {
             </Group>}
             {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           </>}
-          {filter === 'videos' && <Group title="Toutes nos vidéos." lead="Cliquez pour regarder avec le son."><MediaGrid items={videos} /></Group>}
+          {filter === 'videos' && <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."><MediaGrid items={videos} /></Group>}
           {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, produits et événements."><PhotoWall items={photos} /></Group>}
           {filter === 'sites' && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           {sector && <Group title={sector.title} lead="Le travail, client par client.">
@@ -130,8 +131,15 @@ function Websites({ items }) {
   return <div className={styles.clients}>{items.map(entry => {
     const screens = entry.media.filter(item => item.type === 'image');
     return <article className={styles.website} key={entry.slug}>
-      <div><h3>{entry.name}</h3><p>{entry.status}</p><Link className={styles.clientLink} href={`/work/${entry.slug}`}>Voir le projet <span aria-hidden="true">→</span></Link></div>
-      {screens.length > 0 && <ul className={styles.screens}>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} sizes="(max-width: 700px) 40vw, 200px" /></li>)}</ul>}
+      <div className={styles.websiteHeading}>
+        <div><h3>{entry.name}</h3><p>{entry.site?.description ?? entry.status}</p></div>
+        <Link className={styles.clientLink} href={`/work/${entry.slug}`}>Voir le projet <span aria-hidden="true">→</span></Link>
+      </div>
+      {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
+      {screens.length > 0 && <>
+        <p className={styles.screensTitle}>Son application de gestion, Nexus.</p>
+        <ul className={styles.screens}>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 30vw, 220px" /></li>)}</ul>
+      </>}
     </article>;
   })}</div>;
 }
