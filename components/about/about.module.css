@@ -18,9 +18,10 @@
 .band { display: grid; gap: 24px; padding-block: 72px; overflow: hidden; background: #17342e; color: #f4f1e9; }
 .bandRow { display: flex; width: max-content; animation: band-scroll 48s linear infinite; }
 .bandRow[data-reverse] { color: #a9d4b8; animation-direction: reverse; }
-.bandGroup { display: flex; flex-shrink: 0; gap: 48px; padding-inline-end: 48px; }
-.bandItem { display: flex; align-items: center; gap: 48px; font-size: clamp(40px, 5vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
-.bandItem > img { width: clamp(64px, 7vw, 104px); height: clamp(64px, 7vw, 104px); object-fit: cover; object-position: center 25%; border-radius: 18px; }
+.bandGroup { display: flex; flex-shrink: 0; gap: 40px; padding-inline-end: 40px; }
+.bandItem { display: flex; align-items: center; gap: 40px; font-size: clamp(44px, 6.4vw, 100px); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; white-space: nowrap; }
+.bandItem > i { flex: none; width: .24em; height: .24em; border-radius: 50%; background: #8fd0a8; }
+.bandRow[data-reverse] .bandItem { color: #17342e; -webkit-text-stroke: 3px #7ea793; paint-order: stroke fill; }
 @keyframes band-scroll { to { transform: translateX(-25%); } }
 
 @media (max-width: 900px) {
