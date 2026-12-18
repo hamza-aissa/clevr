@@ -6,7 +6,7 @@ import { Inter } from 'next/font/google';
 import { getSiteOrigin } from '../lib/site-url.js';
 
 const siteDescription =
-  'Clevr Agency structure l’expertise des professionnels et entreprises en contenus vidéo. Stratégie, tournage et montage pour rendre votre travail visible.';
+  'Clevr Agency, agence de croissance digitale à La Marsa : stratégie, tournage et montage de vos reels. Devis gratuit, réponse en moins de 24 h.';
 // Shared card for links posted on WhatsApp, LinkedIn, Instagram, X…
 const shareImage = { url: '/og-image.jpg', width: 1200, height: 630, alt: 'Clevr Agency — Votre valeur. Rendue visible.' };
 

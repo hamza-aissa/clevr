@@ -6,10 +6,10 @@ export default function AboutStory() {
         <span className="about-image-caption absolute z-[1] left-[20px] bottom-[18px] text-[10px] tracking-[.1em] uppercase text-foreground">Détail de projet · Dexon / Remember Me</span>
       </div>
       <div>
-        <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">Une implication directe</span>
-        <h2>Du premier échange au dernier détail.</h2>
-        <p>Chez Clevr, notre équipe relie la stratégie, le tournage et le montage. Nous vous accompagnons directement, avec les compétences adaptées à votre projet.</p>
-        <p>Basée à Tunis, l’agence transforme la compréhension de votre activité en sujets et contenus vidéo conçus pour expliquer votre savoir-faire, montrer votre travail ou répondre aux questions de vos clients.</p>
+        <span className="section-eyebrow uppercase [.statement-about>&]:[justify-self:center] mobile:[.statement-about>&]:[justify-self:start] [.home-section-head_&]:block [.services-intro-compact_&]:block [.agency-note_&]:block [.contact-top_&]:block [.statement-about>.statement-copy>&]:block [.about-story_&]:block [.contact-page-copy_&]:block">Ensuite</span>
+        <h2>Une seule équipe, du début à la fin.</h2>
+        <p>Les mêmes personnes écrivent, tournent et montent votre projet, avec notre propre matériel.</p>
+        <p>Un seul interlocuteur. Devis gratuit. Réponse en moins de 24 h.</p>
       </div>
     </section>
   );

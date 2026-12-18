@@ -67,13 +67,13 @@ export default function ServiceExplainer({ serviceId, detail }) {
 
   return <section ref={section} className={styles.section} aria-labelledby={`${id}-title`}>
     <div className={styles.wrap}>
-      <div className={styles.heading}><h2 id={`${id}-title`}>{detail.demoTitle}</h2><p>{reduced ? 'Choisissez une étape pour découvrir comment le travail prend forme.' : 'Choisissez une étape ou lancez la démonstration pour voir le travail prendre forme.'}</p></div>
+      <div className={styles.heading}><h2 id={`${id}-title`}>{detail.demoTitle}</h2><p>{reduced ? 'Choisissez une étape.' : 'Choisissez une étape ou lancez la démo.'}</p></div>
       <div className={styles.canvas}>
         <div className={styles.toolbar}>
           <span className={styles.currentStep}><CurrentIcon size={19} strokeWidth={1.8} aria-hidden="true" />Étape {active + 1} sur {detail.process.length}</span>
           {!reduced && <motion.button type="button" onClick={togglePlayback} aria-controls={`${id}-example`} aria-pressed={playing} whileHover={{ scale: 1.025 }} whileTap={{ scale: .97 }}>
             {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-            {playing ? 'Pause' : active === detail.process.length - 1 ? 'Rejouer' : 'Lire la démonstration'}
+            {playing ? 'Pause' : active === detail.process.length - 1 ? 'Rejouer' : 'Lancer la démo'}
           </motion.button>}
         </div>
         <div className={styles.playbackRail} aria-hidden="true"><motion.div key={`${active}-${revision}`} initial={{ scaleX: 0 }} animate={{ scaleX: running ? 1 : 0 }} transition={{ duration: running ? 2.8 : 0, ease: 'linear' }} /></div>

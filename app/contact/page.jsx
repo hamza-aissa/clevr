@@ -5,7 +5,7 @@ import { getPublishedProject } from '../../lib/cms.js';
 
 export const metadata = {
   "title": "Contact — Clevr Agency",
-  "description": "Parlons de votre projet avec Clevr Agency, agence de stratégie et de production vidéo à Tunis."
+  "description": "Demandez un devis gratuit à Clevr Agency, agence de croissance digitale à La Marsa. Réponse en moins de 24 h."
 };
 
 export default async function ContactPage({ searchParams }) {

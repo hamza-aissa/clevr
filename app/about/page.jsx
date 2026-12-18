@@ -10,7 +10,7 @@ import PageCta from '../../components/ui/page-cta.jsx';
 
 export const metadata = {
   title: 'À propos de Clevr Agency',
-  description: 'Découvrez Clevr Agency : une approche de terrain pour relier votre expertise à une présence en ligne claire et crédible.'
+  description: 'Clevr Agency, agence de croissance digitale à La Marsa depuis 2024 : stratégie, tournage et montage de vos reels.'
 };
 
 export default function AboutPage() {
@@ -24,9 +24,9 @@ export default function AboutPage() {
         <Team />
         <AgencyPhilosophy />
         <AgencyValues />
-        <PageCta id="about-contact-title" variant="conversation" title="Parlons de ce que vous voulez créer."
-          body="Votre activité, vos idées et les questions que vous vous posez. Le premier échange commence là."
-          href="/contact" action="Rencontrer Clevr" secondary={{ href: '/work', label: 'Voir nos projets' }} />
+        <PageCta id="about-contact-title" variant="conversation" title="Parlons de votre projet."
+          body="Quelques lignes suffisent. Devis gratuit, réponse en moins de 24 h."
+          href="/contact" action="Demander un devis gratuit" secondary={{ href: '/work', label: 'Voir nos projets' }} />
         <SiteFooter variant="about" />
       </main>
     </>

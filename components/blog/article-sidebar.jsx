@@ -28,7 +28,7 @@ export default function ArticleSidebar({ post, related }) {
       <section className={styles.sidebarContact} aria-labelledby="article-contact-title">
         <h2 id="article-contact-title">De l’idée à l’action.</h2>
         <p>{service ? service.benefit : 'Une idée à préciser, un message à faire passer. Trouvons le bon point de départ.'}</p>
-        <Link href={service ? getServiceHref(service) : '/contact'} className="home-button">{service ? 'Explorer cet accompagnement' : 'Parlons de votre projet'}</Link>
+        <Link href={service ? getServiceHref(service) : '/contact'} className="home-button">{service ? 'Voir ce service' : 'Demander un devis gratuit'}</Link>
         {service && <Link href="/contact" className={styles.sidebarContactLink}>Présenter mon projet</Link>}
       </section>
     </div>

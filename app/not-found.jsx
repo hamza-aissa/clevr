@@ -27,7 +27,7 @@ export default function NotFound() {
         </p>
         <div className={styles.actions}>
           <Link className="home-button" href="/">Retour à l’accueil</Link>
-          <Link className={styles.secondary} href="/contact">Parlons de votre projet</Link>
+          <Link className={styles.secondary} href="/contact">Demander un devis gratuit</Link>
         </div>
         <nav className={styles.shortcuts} aria-label="Pages utiles">
           {shortcuts.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}

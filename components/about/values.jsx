@@ -7,15 +7,15 @@ export default function AgencyValues() {
     <section className={styles.section} aria-label="Vos idées, notre accompagnement">
       <div className={styles.layout}>
         <div className={styles.left}>
-          <h2>Une idée à concrétiser ?</h2>
-          <p>Partons de votre activité pour construire la bonne direction.</p>
-          <Link className="home-button" href="/contact">Parlons de votre projet</Link>
+          <h2>Un projet en tête ?</h2>
+          <p>Devis gratuit, réponse en moins de 24 h.</p>
+          <Link className="home-button" href="/contact">Demander un devis gratuit</Link>
         </div>
         <BlurTextScroller className={styles.wheel} />
         <div className={styles.right}>
-          <h2>Découvrez ce que nous créons.</h2>
-          <p>Des projets qui relient stratégie, création et production.</p>
-          <Link className={styles.secondary} href="/work">Voir nos projets</Link>
+          <h2>Nos réalisations.</h2>
+          <p>Reels, films et photos pour nos clients.</p>
+          <Link className={styles.secondary} href="/work">Toutes nos réalisations</Link>
         </div>
       </div>
     </section>

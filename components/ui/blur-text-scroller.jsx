@@ -5,14 +5,14 @@ import { cubicBezier, useAnimate, useReducedMotion } from 'motion/react';
 
 const phrases = [
   'Stratégie',
-  'Créativité',
-  'Innovation',
-  'Technologie',
-  'Expérience',
-  'Idées audacieuses',
-  'Design porteur de sens',
-  'Expériences numériques',
-  'Impact concret'
+  'Hooks',
+  'Scripts',
+  'Tournage',
+  'Montage',
+  'Reels',
+  'Publication',
+  'Campagnes ads',
+  'Croissance'
 ];
 
 const arrowTimes = [0, 0.06667, 0.4, 0.73333, 1];

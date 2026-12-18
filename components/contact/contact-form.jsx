@@ -38,7 +38,7 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
     try {
       await submitForm('/api/contact', values);
       setStatus('success');
-      setNotice('Votre demande a bien été reçue. Merci d’avoir partagé votre projet avec Clevr.');
+      setNotice('Message reçu. On vous répond en moins de 24 h.');
       form.reset();
       setSelectedService('');
     } catch (error) {
@@ -63,12 +63,12 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
       </label>
       <label><span>Votre projet</span><textarea key={projectContext?.slug ?? 'general'} maxLength={5000} name="message" required rows={5}
         defaultValue={contextualIntro} onInput={event => event.currentTarget.setCustomValidity('')}
-        placeholder="Votre activité, ce que vous souhaitez créer, vos premières idées…" /></label>
+        placeholder="Ex. : 4 reels par mois pour mon restaurant" /></label>
       <div className="inquiry-honeypot" aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
       <button className="home-button inquiry-submit" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Envoi en cours…' : deliveryEnabled ? 'Envoyer mon message' : 'Préparer mon email'}
+        {status === 'sending' ? 'Envoi en cours…' : deliveryEnabled ? 'Envoyer' : 'Préparer mon email'}
       </button>
-      <p role="status" aria-live="polite" className={`inquiry-notice ${status === 'error' ? 'is-error' : ''}`}>{notice || (deliveryEnabled ? 'Vos coordonnées servent uniquement à échanger sur votre demande.' : 'Vous gardez la main sur l’envoi depuis votre application email.')}</p>
+      <p role="status" aria-live="polite" className={`inquiry-notice ${status === 'error' ? 'is-error' : ''}`}>{notice || (deliveryEnabled ? 'Vos coordonnées restent entre nous.' : 'Vous gardez la main sur l’envoi depuis votre application email.')}</p>
       {draft && <a className="home-text-link" href={draft}>Ouvrir mon application email</a>}
       {status === 'error' && <a className="home-text-link" href="mailto:contact@clevr-agency.com">Nous écrire par email</a>}
     </form>

@@ -10,8 +10,8 @@ export default function AboutHero() {
     <section className={styles.hero} aria-labelledby="about-hero-title" data-about-hero>
       <motion.div className={styles.content} initial={{ opacity: .65, y: 16 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduced ? 0 : .5, ease: [.16, 1, .3, 1] }}>
-        <h1 id="about-hero-title" className={styles.headline}>Votre réalité.<br />Notre point de départ.</h1>
-        <p className={styles.intro}>Clevr Agency accompagne les experts et les entreprises établies dont la présence en ligne ne reflète pas encore la qualité du travail.</p>
+        <h1 id="about-hero-title" className={styles.headline}>On filme ce que vous<br />faites de mieux.</h1>
+        <p className={styles.intro}>Agence de croissance digitale à La Marsa, depuis 2024. On aide les experts et les entreprises à montrer leur travail.</p>
       </motion.div>
     </section>
   );

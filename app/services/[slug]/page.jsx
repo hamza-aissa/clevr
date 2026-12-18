@@ -46,7 +46,7 @@ export default async function ServicePage({ params }) {
             <p className={styles.intro}>{detail.intro}</p>
             <div className={styles.actions}>
               <Link className="home-button" href={inquiryHref}>{service.cta}</Link>
-              <a className={styles.textLink} href="#service-scope">Ce que nous réalisons</a>
+              <a className={styles.textLink} href="#service-scope">Ce que vous recevez</a>
             </div>
           </div>
           <figure className={styles.heroFigure}>
@@ -58,12 +58,12 @@ export default async function ServicePage({ params }) {
             </div> : reference ? <MediaDialog item={reference} triggerClass={styles.heroMedia} label={`Voir la vidéo ${detail.proof.name} : ${reference.label ?? reference.caption}`}>
               {heroImage}<span className={styles.play}><Play aria-hidden="true" size={16} strokeWidth={1.8} />Voir la vidéo</span>
             </MediaDialog> : <div className={styles.heroMedia}>{heroImage}</div>}
-            <figcaption>{detail.proof.name}<span>{service.id === 'suivi-optimisation' ? 'Adaptation éditoriale de prises de parole' : service.id === 'scripts-scenarios' ? 'Dossier de quatre scripts · production en cours' : 'Un projet Clevr à découvrir'}</span></figcaption>
+            <figcaption>{detail.proof.name}<span>{service.id === 'suivi-optimisation' ? 'Prises de parole adaptées en reels' : service.id === 'scripts-scenarios' ? 'Quatre scripts · production en cours' : 'Voir le projet'}</span></figcaption>
           </figure>
         </header>
 
         <section className={styles.scope} id="service-scope" aria-labelledby="service-scope-title">
-          <div className={styles.sectionIntro}><h2 id="service-scope-title">Ce que nous réalisons avec vous.</h2><p>{detail.fit}</p></div>
+          <div className={styles.sectionIntro}><h2 id="service-scope-title">Ce que vous recevez.</h2><p>{detail.fit}</p></div>
           <ul className={styles.deliverables}>{detail.scope.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
         </section>
       </div>
@@ -72,15 +72,15 @@ export default async function ServicePage({ params }) {
 
       <div className={styles.wrap}>
         {project && <section className={styles.proof} aria-labelledby="service-proof-title">
-          <div><p className={styles.projectName}>{project.name}</p><h2 id="service-proof-title">{detail.proof.title}</h2><Link className={styles.textLink} href={`/work/${project.slug}`}>Découvrir le projet {project.name}</Link></div>
+          <div><p className={styles.projectName}>{project.name}</p><h2 id="service-proof-title">{detail.proof.title}</h2><Link className={styles.textLink} href={`/work/${project.slug}`}>Voir le projet {project.name}</Link></div>
           <div><p>{detail.proof.body}</p><p className={styles.contribution}>{detail.proof.contribution}</p></div>
         </section>}
         <section className={styles.practical} aria-labelledby="service-practical-title">
-          <div><h2 id="service-practical-title">Pour démarrer.</h2><p>{detail.preparation}</p><p className={styles.small}>Le premier échange permet de préciser les livrables, les validations, le budget et le calendrier.</p></div>
+          <div><h2 id="service-practical-title">Pour commencer.</h2><p>{detail.preparation}</p><p className={styles.small}>Devis gratuit après le premier échange. Réponse en moins de 24 h.</p></div>
           <div className={styles.faq}>{detail.faqs.map(item => <details key={item.question}><summary>{item.question}<Plus aria-hidden="true" size={20} strokeWidth={1.8} /></summary><p>{item.answer}</p></details>)}</div>
         </section>
         <section className={styles.contact} aria-labelledby="service-contact-title"><div><h2 id="service-contact-title">{detail.inquiry.title}</h2><p>{detail.inquiry.body}</p></div><Link className="home-button" href={inquiryHref}>{service.cta}</Link></section>
-        <nav className={styles.related} aria-label="Services complémentaires"><p>Pour poursuivre</p><div>{related.map(item => <Link key={item.id} href={getServiceHref(item)}>{item.title}</Link>)}<Link href="/#services">Tous nos services</Link></div></nav>
+        <nav className={styles.related} aria-label="Services complémentaires"><p>Autres services</p><div>{related.map(item => <Link key={item.id} href={getServiceHref(item)}>{item.title}</Link>)}<Link href="/#services">Tous nos services</Link></div></nav>
       </div>
       <SiteFooter />
     </main>

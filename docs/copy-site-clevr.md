@@ -217,3 +217,14 @@ Format : **Avant** → **Après**. Les textes marqués *(CMS)* se changent dans 
 Formules communes au métier, reprises telles quelles : Nos services · Nos réalisations · Toutes nos réalisations · Ils nous font confiance · Qui sommes-nous ? · Pourquoi nous choisir ? · Comment nous travaillons · Actualités · Questions fréquentes · Parlons de votre projet. · Demander un devis gratuit.
 
 Les phrases rédigées des autres agences ne sont pas recopiées : ce sont leurs textes, et ce sont des concurrents directs à Tunis. Leur structure est reprise avec les faits de Clevr (ex. DS « Photos et vidéos pour vos produits et campagnes. » → Clevr « Photos et vidéos pour vos produits, vos lieux et vos équipes. »).
+
+## Retours de Chedly appliqués (18 déc. 2026, nuit)
+
+- Positionnement : « Agence de croissance digitale · La Marsa · Depuis 2024 » (accueil, pied de page, page Agence, descriptions Google, données structurées).
+- Sous-titre de l'accueil, une phrase par ligne : « Stratégie, tournage et montage de vos reels. » / « De l'idée à la croissance. »
+- Vocabulaire : « hook » (les hooks) à la place d'« accroche » ; « stratégie de contenu » ; « campagnes ads ».
+- Bouton unique : « Demander un devis gratuit » sur toutes les pages (menu : « Demander un devis »).
+- Chaque bloc de fin de page : « Devis gratuit, réponse en moins de 24 h. »
+- Pages de services, Agence, Projets (« Nos réalisations. »), Contact, FAQ et blocs du blog réécrits selon les règles ci-dessus.
+
+Restent dans le CMS (à modifier dans le dashboard du site) : les phrases des cartes projet, les blocs de fin des études de cas, les articles, et « Vues générés » → « Vues générées ».

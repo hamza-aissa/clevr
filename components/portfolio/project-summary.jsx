@@ -15,7 +15,7 @@ export default function ProjectSummary({ project, story }) {
           </div>
           <p className={styles.headline} data-case-copy>{project.headline}</p>
           <p className={styles.heroDescription} data-case-copy>{story.intro}</p>
-          <Link className={styles.heroInquiry} href={story.inquiryHref} data-case-copy>Parlons de votre projet</Link>
+          <Link className={styles.heroInquiry} href={story.inquiryHref} data-case-copy>Demander un devis gratuit</Link>
         </div>
         <ProjectHero project={project} item={project.slug === 'landalucci' && story.hero
           ? { ...story.hero, poster: story.visual?.frames?.[0] ?? story.hero.poster }

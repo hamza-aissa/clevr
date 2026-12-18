@@ -32,8 +32,8 @@ export default function ProjectGrid({ projects }) {
         <span className={styles.ctaIcon} aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
         </span>
-        <h2>Envie d’être notre prochain projet ?</h2>
-        <p>Parlons de votre projet <span aria-hidden="true">→</span></p>
+        <h2>Votre projet ici ?</h2>
+        <p>Demander un devis gratuit <span aria-hidden="true">→</span></p>
       </ProjectCardMotion>
     </ul>
     </>
