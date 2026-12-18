@@ -69,7 +69,7 @@ function ServicePanel({ service, index }) {
         <p className="home-service-step" aria-label={`Service ${index + 1} sur ${services.length}`}>
           <span aria-hidden="true">{step}</span><i aria-hidden="true" /><small aria-hidden="true">/ {total}</small>
         </p>
-        <h3 id={`service-title-${service.id}`} tabIndex={-1}>{service.title}</h3>
+        <h3 id={`service-title-${service.id}`} tabIndex={-1} data-one-line={service.id === 'scripts-scenarios' || undefined}>{service.title}</h3>
         <p className="home-service-benefit">{service.benefit}</p>
         <p className="home-service-description">{service.description}</p>
         <ul className="home-service-deliverables" aria-label={`Ce que comprend le service ${service.title}`}>
