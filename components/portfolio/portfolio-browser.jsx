@@ -50,7 +50,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
 
   const sector = sectors.find(item => item.id === filter);
   // Clients with the most visuals first, so the page opens on finished work.
-  const clients = entries.filter(entry => entry.sector === filter).sort((a, b) => b.media.length - a.media.length);
+  const clients = entries.filter(entry => entry.sectors.includes(filter)).sort((a, b) => b.media.length - a.media.length);
 
   return <>
     <section className={styles.hero} aria-labelledby="work-title">

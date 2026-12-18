@@ -251,7 +251,7 @@ const create: Record<string, unknown>[] = [
       "ctaBody": "Devis gratuit, réponse en moins de 24 h.",
       "ctaLabel": "Demander un devis gratuit"
     },
-    "sector": "evenements"
+    "sector": ["evenements"]
   },
   {
     "slug": "asia",
@@ -347,7 +347,7 @@ const create: Record<string, unknown>[] = [
       "ctaBody": "Devis gratuit, réponse en moins de 24 h.",
       "ctaLabel": "Demander un devis gratuit"
     },
-    "sector": "evenements"
+    "sector": ["evenements"]
   }
 ]
 

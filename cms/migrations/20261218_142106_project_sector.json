@@ -919,6 +919,73 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
+    "projects_sector": {
+      "name": "projects_sector",
+      "columns": {
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "projects_sector_order_idx": {
+          "name": "projects_sector_order_idx",
+          "columns": [
+            "order"
+          ],
+          "isUnique": false
+        },
+        "projects_sector_parent_idx": {
+          "name": "projects_sector_parent_idx",
+          "columns": [
+            "parent_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "projects_sector_parent_fk": {
+          "name": "projects_sector_parent_fk",
+          "tableFrom": "projects_sector",
+          "tableTo": "projects",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
     "projects_tags": {
       "name": "projects_tags",
       "columns": {
@@ -1717,13 +1784,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": "'Contenus & campagnes'"
-        },
-        "sector": {
-          "name": "sector",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         },
         "sort_order": {
           "name": "sort_order",
@@ -3438,6 +3498,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "c094f445-d8a5-4a66-9168-fb67ad9d62bb",
+  "id": "8d185f14-784c-4f2c-b9e8-b42f63e109a0",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -267,10 +267,19 @@ export interface Project {
     | 'Partenariats & transmission'
     | 'Non listé';
   /**
-   * Le projet apparaît quand un visiteur choisit ce secteur. Vide : le secteur prévu dans le site est utilisé.
+   * Le projet apparaît quand un visiteur choisit l’un de ces secteurs. Vide : le secteur prévu dans le site est utilisé.
    */
   sector?:
-    ('startups' | 'cafes-restaurants' | 'immobilier' | 'mode' | 'commerces-services' | 'formation-experts') | null;
+    | (
+        | 'startups'
+        | 'cafes-restaurants'
+        | 'immobilier'
+        | 'mode'
+        | 'commerces-services'
+        | 'evenements'
+        | 'formation-experts'
+      )[]
+    | null;
   sortOrder?: number | null;
   tags?:
     | {

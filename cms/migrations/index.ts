@@ -2,8 +2,8 @@ import * as migration_20261216_130708_initial from './20261216_130708_initial';
 import * as migration_20261216_185753_homepage_newsletter from './20261216_185753_homepage_newsletter';
 import * as migration_20261216_185900_agency_copy from './20261216_185900_agency_copy';
 import * as migration_20261218_012910_homepage_media_settings from './20261218_012910_homepage_media_settings';
-import * as migration_20261218_111827_project_sector from './20261218_111827_project_sector';
-import * as migration_20261218_150000_new_work from './20261218_150000_new_work';
+import * as migration_20261218_142106_project_sector from './20261218_142106_project_sector';
+import * as migration_20261218_235900_new_work from './20261218_235900_new_work';
 
 export const migrations = [
   {
@@ -27,13 +27,13 @@ export const migrations = [
     name: '20261218_012910_homepage_media_settings',
   },
   {
-    up: migration_20261218_111827_project_sector.up,
-    down: migration_20261218_111827_project_sector.down,
-    name: '20261218_111827_project_sector'
+    up: migration_20261218_142106_project_sector.up,
+    down: migration_20261218_142106_project_sector.down,
+    name: '20261218_142106_project_sector'
   },
   {
-    up: migration_20261218_150000_new_work.up,
-    down: migration_20261218_150000_new_work.down,
-    name: '20261218_150000_new_work',
+    up: migration_20261218_235900_new_work.up,
+    down: migration_20261218_235900_new_work.down,
+    name: '20261218_235900_new_work',
   },
 ];
