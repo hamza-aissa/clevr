@@ -23,8 +23,7 @@
 .home-text-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding-block: 10px; font-size: 16px; font-weight: 500; }
 .home-text-link:hover { color: var(--green); }
 /* Two equal groups make the logo loop seamless at every viewport width. */
-.home-references { padding-block: clamp(64px, 8vw, 112px) 0; background: #08140f; color: #f4f1e9; }
-/* Same dark ground as the reels section below: logos and reels read as one block. */
+.home-references { padding-block: clamp(64px, 8vw, 112px); background: #fff; }
 .home-references-heading { display: flex; justify-content: center; margin-bottom: 32px; text-align: center; }
 .home-references-heading h2 { font-size: clamp(36px, 4.8vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
 .home-logo-marquee { overflow: hidden; padding-block: 22px; background: #082821 url(/content/covers/fonds/vert-bande.svg) center / cover; }
@@ -118,7 +117,6 @@
 .home-hero-content > p { max-width: 50ch; margin-top: var(--home-space-copy); font-size: var(--copy-size); line-height: 1.7; }
 .home-hero-lead > span { display: block; }
 .home-hero-content > .home-hero-lead { max-width: none; }
-.home-hero-content > .home-hero-eyebrow { max-width: none; text-wrap: balance; margin: 26px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
 .home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: 24px; }
 .home-text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 800px) {
@@ -128,8 +126,6 @@
   .home-hero-content { padding-block: 120px 100px; }
   .home-hero-content > p { font-size: var(--copy-size); max-width: 40ch; }
   .home-hero-content > .home-hero-lead { font-size: clamp(14px, 3.85vw, 18px); }
-  .home-hero-eyebrow > span:not(.home-hero-eyebrow-sep) { display: block; }
-  .home-hero-eyebrow-sep { display: none; }
   .home-hero-actions { flex-direction: column; gap: 6px; margin-top: 24px; }
 }
 
@@ -230,6 +226,10 @@
   .home-cta-bars > span { border-radius: 5px 5px 0 0; }
 }
 
+.home-kpis-title { max-width: none; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; font-size: clamp(30px, 4vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+.home-kpis-title > span:not(.home-kpis-sep) { display: block; }
+.home-kpis-sep { display: none; }
+.home-kpis-title > span:last-child { color: var(--green); }
 .home-kpis { padding-block: clamp(56px, 8vw, 96px) clamp(24px, 4vw, 48px); }
 .home-kpis dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; max-width: 960px; margin-inline: auto; }
 .home-kpis dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; gap: 10px; text-align: center; }

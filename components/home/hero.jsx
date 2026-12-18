@@ -60,7 +60,6 @@ export default function HomeHero() {
             <span className="home-title-mask"><span className="home-title-line">Votre valeur.</span></span>
             <span className="home-title-mask"><span className="home-title-line">Rendue visible.</span></span>
           </h1>
-          <p className="home-hero-eyebrow"><span>Agence de croissance digitale</span><span className="home-hero-eyebrow-sep" aria-hidden="true"> · </span><span>La Marsa · Depuis 2024</span></p>
           <p className="home-hero-lead"><span>Stratégie, tournage et montage de vos reels.</span><span>De l’idée à la croissance.</span></p>
           <div className="home-hero-actions">
             <a className="home-button" href="/contact">Demander un devis gratuit</a>

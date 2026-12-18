@@ -1,7 +1,8 @@
 import MetricCountUp from '../portfolio/metric-count-up.jsx';
 
 export default function HomeKpis({ metrics }) {
-  return <section className="home-kpis home-wrap home-section" aria-label="Clevr en chiffres">
+  return <section className="home-kpis home-wrap home-section" aria-labelledby="kpis-title">
+    <h2 id="kpis-title" className="home-kpis-title"><span>Agence de croissance digitale</span><span className="home-kpis-sep" aria-hidden="true"> · </span><span>La Marsa · Depuis 2024</span></h2>
     <dl>{metrics.map((metric, index) => <div key={index}>
       <dt>{metric.label}</dt>
       <dd><MetricCountUp value={metric.value} delay={index * .08} /></dd>
