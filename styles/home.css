@@ -199,7 +199,7 @@
 .home-collaboration .home-process-list h3 { margin-top: 0; }
 
 .home-cta { padding-block-end: 0; }
-.home-cta-panel { overflow: hidden; padding: 64px max(6%, calc((100% - 1280px) / 2)) 0; border-radius: 0; background: var(--green); color: var(--surface); }
+.home-cta-panel { overflow: hidden; padding: 64px max(6%, calc((100% - 1280px) / 2)) 0; border-radius: 0; background: #17342e; color: var(--surface); }
 .home-cta-content { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; align-items: start; }
 .home-cta-invitation h2 { max-width: 17ch; font-size: clamp(40px, 4.8vw, 68px); font-weight: 500; line-height: 1.07; letter-spacing: -.04em; text-wrap: balance; }
 .home-cta-invitation > p { max-width: 40ch; margin-block: 24px 32px; color: var(--surface-accent); font-size: var(--copy-size); line-height: var(--copy-leading); text-wrap: pretty; }
