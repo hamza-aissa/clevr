@@ -26,7 +26,7 @@
 .home-references { padding-block: clamp(64px, 8vw, 112px); background: #fff; }
 .home-references-heading { display: flex; justify-content: center; margin-bottom: 32px; text-align: center; }
 .home-references-heading h2 { font-size: clamp(36px, 4.8vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
-.home-logo-marquee { overflow: hidden; padding-block: 22px; background: #082821 url(/content/covers/fonds/vert-bande.svg) center / cover; }
+.home-logo-marquee { overflow: hidden; padding-block: 8px; background: #fff; }
 .home-logo-window { display: grid; gap: 14px; max-width: 1200px; margin-inline: auto; overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 80px, #000 calc(100% - 80px), transparent 100%); }
@@ -35,8 +35,9 @@
 .home-logo-track + .home-logo-track { animation-direction: reverse; animation-delay: -2.8s; }
 .home-logo-list { display: flex; flex: none; align-items: center; gap: 72px; padding-right: 72px; }
 .home-logo-list > a, .home-logo-list > span { display: grid; place-items: center; flex: none; width: 184px; height: 80px; }
-.home-logo-list img { width: 184px; height: 80px; object-fit: contain; opacity: .65; transition: opacity .4s cubic-bezier(.22, .61, .36, 1), transform .4s cubic-bezier(.22, .61, .36, 1), filter .4s; }
-.home-logo-list img:hover { opacity: .95; transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(255, 255, 255, .3)); }
+/* The band logos are drawn in white: on the white ground they are turned into dark silhouettes. */
+.home-logo-list img { width: 184px; height: 80px; object-fit: contain; filter: brightness(0); opacity: .7; transition: opacity .4s cubic-bezier(.22, .61, .36, 1), transform .4s cubic-bezier(.22, .61, .36, 1), filter .4s; }
+.home-logo-list img:hover { opacity: .9; transform: scale(1.08); }
 .home-logo-marquee:has(:focus-visible) .home-logo-track,
 .home-logo-marquee[data-paused="true"] .home-logo-track { animation-play-state: paused; }
 .home-section-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--home-space-columns); align-items: start; margin-bottom: var(--home-space-intro); }
@@ -52,7 +53,7 @@
 .home-project-need { font-size: var(--copy-size); line-height: var(--copy-leading); margin-top: 16px; }
 .home-project-contribution { color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); margin-top: 10px; }
 .home-hero :focus-visible, .home-project:focus-visible, .home-logo-list :focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
-.home-logo-list :focus-visible { outline-color: #fff; }
+.home-logo-list :focus-visible { outline-color: var(--green); }
 .skip-link { position: fixed; z-index: 200; top: 12px; left: 12px; transform: translateY(-160%); padding: 16px 24px; border-radius: 8px; background: var(--green); color: white; }
 .skip-link:focus { transform: none; }
 .inquiry-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
@@ -186,7 +187,7 @@
 .home-logo-marquee:has(:focus-visible) { overflow-x: auto; }
 .home-logo-marquee:has(:focus-visible) .home-logo-track { animation: none; transform: none; }
 .home-logo-marquee:has(:focus-visible) .home-logo-list[aria-hidden="true"] { display: none; }
-.home-logo-marquee { scrollbar-color: #a8b5a0 #082821; scrollbar-width: thin; }
+.home-logo-marquee { scrollbar-color: #a8b5a0 #fff; scrollbar-width: thin; }
 .home-collaboration .home-process-list h3 { margin-top: 0; }
 
 .home-cta { padding-block-end: 0; }
