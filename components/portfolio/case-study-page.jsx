@@ -17,6 +17,7 @@ export default function CaseStudyPage({ project, projects }) {
   const images = media.filter(item => item.type === 'image');
   const others = [...new Set([...pinnedCases, ...Object.keys(featuredCases)])].filter(slug => slug !== project.slug).slice(0, 2)
     .flatMap(slug => projects.find(item => item.slug === slug) ?? []);
+  const scriptVideo = study.script && media.find(item => item.src === study.script.src);
   const site = websites[project.slug];
   const inquiryHref = `/contact?project=${encodeURIComponent(project.slug)}`;
   const lead = study.title.replace(study.highlight, '');
@@ -59,6 +60,20 @@ export default function CaseStudyPage({ project, projects }) {
         </li>)}</ol>
       </div>
     </section>
+
+    {study.method && <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="case-method">
+      <div className={styles.heading}><p>{study.method.eyebrow}</p><h2 id="case-method">{study.method.title}</h2></div>
+      <dl className={styles.method}>{study.method.items.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.body}</dd></div>)}</dl>
+    </section>}
+
+    {study.script && <section className={styles.script} aria-labelledby="case-script"><div className={`${styles.wrap} ${styles.scriptGrid}`}>
+      <div>
+        <h2 id="case-script">{study.script.title}</h2>
+        <ul>{study.script.lines.map(line => <li key={line.text}><span>{line.who}</span><p>{line.text}</p></li>)}</ul>
+        <p className={styles.scriptSource}>{study.script.source}</p>
+      </div>
+      {scriptVideo && <div className={styles.scriptVideo}><MediaTile item={scriptVideo} showName={false} showLink={false} sizes="(max-width: 900px) 70vw, 340px" /></div>}
+    </div></section>}
 
     <section className={`${styles.wrap} ${styles.section}`} id="realisations" aria-labelledby="case-media">
       <div className={styles.heading}><p>Les réalisations</p><h2 id="case-media">{study.mediaTitle}</h2></div>
