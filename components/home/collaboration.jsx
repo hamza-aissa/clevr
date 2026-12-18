@@ -14,14 +14,16 @@ const steps = [
   { title: 'On crée.', copy: 'Script, tournage, montage, publication.', Icon: VideoCameraIcon },
 ];
 // Fanned "contact sheet" of three projects; the whole panel opens /work.
-const photos = [
-  { src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: '' },
-  { src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: '' },
-  { src: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg', alt: '' },
+// Default visuals, used when the CMS list "Visuels de « Voir nos créations »" is empty.
+const defaultCreations = [
+  { type: 'image', src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: '' },
+  { type: 'image', src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: '' },
+  { type: 'image', src: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg', alt: '' },
 ];
 const ease = [.16, 1, .3, 1];
 
-export default function Collaboration() {
+export default function Collaboration({ creations }) {
+  const photos = creations?.length ? creations : defaultCreations;
   const id = useId();
   const panelId = `${id}-visual`;
   const stepId = index => `${id}-step-${index}`;
@@ -56,7 +58,9 @@ export default function Collaboration() {
               {['Un objectif précis', 'Les formats choisis', 'Un devis gratuit'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{text}</div>)}
               <div className={styles.formats}><span>Film</span><span>Reels</span><span>Photo</span></div>
             </div> : <a className={styles.creations} href="/work">
-              <span className={styles.fan} aria-hidden="true">{photos.map(photo => <img key={photo.src} src={photo.src} alt={photo.alt} width="220" height="290" loading="lazy" decoding="async" />)}</span>
+              <span className={styles.fan} aria-hidden="true">{photos.map(photo => photo.type === 'video'
+                ? <video key={photo.src} src={photo.src} width="220" height="290" muted loop autoPlay playsInline preload="metadata" />
+                : <img key={photo.src} src={photo.src} alt="" width="220" height="290" loading="lazy" decoding="async" />)}</span>
               <span className={styles.creationsText}>
                 <span className={styles.creationsKicker}>Reels · Films · Photos</span>
                 <span className={styles.creationsTitle}>Voir nos créations <span aria-hidden="true">→</span></span>

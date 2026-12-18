@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 // Vertical reels, all the same size. Visible cards play muted; a tap turns the
 // sound on for that card and mutes whichever card had it before.
-const reels = [
+// Default selection, used when the CMS carousel list is empty.
+const defaultReels = [
   { src: '/content/portfolio/ishri/eni-rhouma-v2-0.mp4', label: 'Ishri' },
   { src: '/content/portfolio/landalucci/landalucci-final.mp4', label: 'Landalucci' },
   { src: '/content/portfolio/first-step/villa-8-expo-with-reem.mp4', label: 'First Step Immobilière' },
@@ -16,13 +17,15 @@ const reels = [
   { src: '/content/portfolio/idium/idium.mp4', label: 'Idium' },
   { src: '/content/portfolio/laffa/sabri-yahki.mp4', label: 'Laffa' },
 ];
-const poster = src => src.replace(/\.mp4$/, '-poster.jpg');
+// Site videos have a "-poster.jpg" next to them; uploaded videos may have none.
+const poster = src => (src.startsWith('/content/') ? src.replace(/\.mp4$/, '-poster.jpg') : undefined);
 // Endless loop: the reels are laid out three times. The view stays in the middle
 // copy; near either end it jumps by one copy width, which looks identical.
 const COPIES = 3;
-const cards = Array.from({ length: COPIES }, (_, copy) => reels.map((reel, i) => ({ ...reel, copy, index: copy * reels.length + i }))).flat();
 
-export default function VideoCarousel() {
+export default function VideoCarousel({ reels: chosen }) {
+  const reels = chosen?.length ? chosen : defaultReels;
+  const cards = useMemo(() => Array.from({ length: COPIES }, (_, copy) => reels.map((reel, i) => ({ ...reel, copy, index: copy * reels.length + i }))).flat(), [reels]);
   const scroller = useRef(null);
   const videos = useRef([]);
   const drag = useRef(null);
@@ -130,7 +133,7 @@ export default function VideoCarousel() {
             <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
               aria-label={`${reel.label} : ${audible === index ? 'couper le son' : 'activer le son'}`}
               onClick={() => toggleSound(index)}>
-              <video ref={node => { videos.current[index] = node; }} data-index={index} src={reel.src} poster={poster(reel.src)}
+              <video ref={node => { videos.current[index] = node; }} data-index={index} src={reel.src} poster={reel.poster ?? poster(reel.src)}
                 muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
               <span className="home-reel-overlay"><span className="home-reel-label">{reel.label}</span></span>
               <span className="home-reel-sound" aria-hidden="true">

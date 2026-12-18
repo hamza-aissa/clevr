@@ -14,7 +14,7 @@ import AgencyStructuredData from '../components/home/agency-structured-data.jsx'
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
-  const { metrics, articles } = await getHomepageContent();
+  const { metrics, articles, reels, creations } = await getHomepageContent();
   return (
     <>
       <AgencyStructuredData />
@@ -24,9 +24,9 @@ export default async function HomePage() {
         <HomeHero />
         <HomeKpis metrics={metrics} />
         <ClientReferences />
-        <SelectedProjects />
+        <SelectedProjects reels={reels} />
         <HomeServices />
-        <Collaboration />
+        <Collaboration creations={creations} />
         <HomeContact />
         <HomeNews articles={articles} />
         <SiteFooter />

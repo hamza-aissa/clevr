@@ -122,8 +122,19 @@ const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentair
 const Homepage: GlobalConfig = {
  slug:'homepage',label:'Page d’accueil',admin:{group:'Contenu'},access:{read:staffOrService,update:staff},
  fields:[
-  {name:'featuredArticles',label:'Les trois articles à la une',type:'group',admin:{description:'Choisissez trois articles publiés distincts, dans leur ordre d’affichage.'},fields:
+  {name:'featuredArticles',label:'Actualités : les trois articles à la une',type:'group',admin:{description:'Choisissez trois articles publiés distincts, dans leur ordre d’affichage.'},fields:
    ['one','two','three'].map((name,index)=>({name,label:'Article '+(index+1),type:'relationship' as const,relationTo:'posts' as const,filterOptions:{status:{equals:'published'}}}))},
+  {name:'reels',label:'Carrousel « Nos dernières réalisations »',type:'array',maxRows:24,
+   admin:{initCollapsed:true,description:'Les vidéos verticales du carrousel, dans leur ordre d’affichage : la première apparaît à gauche au chargement de la page. Glissez les lignes pour changer l’ordre. Liste vide : la sélection par défaut du site est utilisée.'},
+   fields:[text('label','Nom affiché sur la vidéo',true),
+    asset('src','Vidéo (chemin existant /content/…)'),
+    {name:'video',label:'Vidéo (nouveau fichier)',type:'upload',relationTo:'media',filterOptions:{mimeType:{contains:'video'}}},
+    asset('poster','Image de couverture (chemin existant, facultatif)'),
+    {name:'posterFile',label:'Image de couverture (nouveau fichier, facultatif)',type:'upload',relationTo:'media',filterOptions:{mimeType:{contains:'image'}}}]},
+  {name:'creations',label:'Visuels de « Voir nos créations »',type:'array',maxRows:3,
+   admin:{initCollapsed:true,description:'Les trois visuels en éventail, de gauche à droite : photos ou vidéos. Liste vide : les visuels par défaut du site sont utilisés.'},
+   fields:[{name:'type',label:'Type',type:'select',required:true,defaultValue:'image',options:[{label:'Photo',value:'image'},{label:'Vidéo',value:'video'}]},
+    asset('src','Fichier (chemin existant /content/…)'),upload('file','Fichier (nouveau)'),text('alt','Description')]},
   {name:'metrics',label:'Chiffres clés',type:'array',minRows:3,maxRows:3,fields:[text('value','Chiffre',true),text('label','Libellé',true)],defaultValue:[
    {value:'18',label:'Clients accompagnés'},
    {value:'+240 %',label:'Croissance obtenue avec nos clients'},
@@ -133,6 +144,10 @@ const Homepage: GlobalConfig = {
  ],hooks:{beforeValidate:[({data})=>{
   const picks=Object.values(data?.featuredArticles??{}).filter(Boolean).map(value=>typeof value==='object'&&value!==null&&'id' in value?value.id:value)
   if(new Set(picks).size!==picks.length)throw new Error('Choisissez trois articles distincts.')
+  const missing=(rows:unknown,fileKey:string)=>Array.isArray(rows)?rows.findIndex(row=>!row?.src&&!row?.[fileKey]):-1
+  const reel=missing(data?.reels,'video'),creation=missing(data?.creations,'file')
+  if(reel>=0)throw new Error('Carrousel, ligne '+(reel+1)+' : choisissez une vidéo (chemin existant ou nouveau fichier).')
+  if(creation>=0)throw new Error('Voir nos créations, ligne '+(creation+1)+' : choisissez un fichier.')
   return data
  }]}
 }
