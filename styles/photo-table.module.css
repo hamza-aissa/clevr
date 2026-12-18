@@ -1,0 +1,39 @@
+/* A table of prints, scattered on purpose. Positions are in % of the table. */
+.table { position: relative; aspect-ratio: 1280 / 900; margin: 0; padding: 0; list-style: none; }
+.table > li { --turn: 0deg; position: absolute; z-index: var(--z); left: var(--x); top: var(--y); width: var(--w); padding: 8px; border-radius: 8px; background: #fff; box-shadow: 0 2px 5px rgba(8,20,15,.12), 0 22px 44px -18px rgba(8,20,15,.42); transform: rotate(var(--turn)); transition: transform .8s cubic-bezier(.16,1,.3,1), left 1.3s cubic-bezier(.3,1,.35,1), top 1.3s cubic-bezier(.3,1,.35,1), opacity .4s, box-shadow .4s; }
+ul.table > li:has(> [data-phase]) { position: absolute; }
+ul.table > li:has(> [data-phase=open]) { background: none; box-shadow: none; transition-duration: 0s, 0s, 0s, .4s, 0s; }
+/* The print under the mouse straightens up and comes forward. */
+@media (hover: hover) { .table > li:hover:not(:has([data-phase])) { z-index: 20; transform: rotate(0deg) scale(1.07); box-shadow: 0 4px 10px rgba(8,20,15,.14), 0 40px 70px -22px rgba(8,20,15,.5); } }
+.table > li:focus-within { z-index: 20; }
+ul.table[data-piled] > li { left: 38%; top: 24%; transform: rotate(calc(var(--turn) * 2.4)) scale(.9); }
+.table > .place1 { --x: 1.5%; --y: 4%; --w: 21%; --turn: -5deg; --z: 2; }
+.table > .place2 { --x: 21%; --y: 1%; --w: 33%; --turn: 2.5deg; --z: 3; }
+.table > .place3 { --x: 50%; --y: 6%; --w: 22%; --turn: -2.5deg; --z: 4; }
+.table > .place4 { --x: 75%; --y: 1%; --w: 21%; --turn: 4.5deg; --z: 2; }
+.table > .place5 { --x: 7%; --y: 49%; --w: 20.5%; --turn: 4deg; --z: 3; }
+.table > .place6 { --x: 28%; --y: 36%; --w: 22%; --turn: -3.5deg; --z: 5; }
+.table > .place7 { --x: 45.5%; --y: 57%; --w: 33%; --turn: 2deg; --z: 4; }
+.table > .place8 { --x: 77.5%; --y: 48%; --w: 20%; --turn: -5deg; --z: 3; }
+/* Dealt one after the other. */
+.table:not([data-piled]) > .place2:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.14s, 0.14s, 0s, 0s; }
+.table:not([data-piled]) > .place3:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.21s, 0.21s, 0s, 0s; }
+.table:not([data-piled]) > .place4:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.28s, 0.28s, 0s, 0s; }
+.table:not([data-piled]) > .place5:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.35s, 0.35s, 0s, 0s; }
+.table:not([data-piled]) > .place6:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.42s, 0.42s, 0s, 0s; }
+.table:not([data-piled]) > .place7:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.49s, 0.49s, 0s, 0s; }
+.table:not([data-piled]) > .place8:not(:hover):not(:has([data-phase])) { transition-delay: 0s, 0.56s, 0.56s, 0s, 0s; }
+@media (max-width: 700px) {
+  .table { aspect-ratio: 350 / 830; }
+  .table > li { padding: 5px; border-radius: 6px; }
+  ul.table[data-piled] > li { left: 26%; top: 30%; }
+  .table > .place1 { --x: 1%; --y: 1%; --w: 47%; --turn: -4deg; }
+  .table > .place2 { --x: 34%; --y: 29.5%; --w: 64%; --turn: 3deg; }
+  .table > .place3 { --x: 52%; --y: 1%; --w: 46%; --turn: 4deg; }
+  .table > .place4 { --x: 2%; --y: 44%; --w: 46%; --turn: 3deg; }
+  .table > .place5 { --x: 50%; --y: 46%; --w: 48%; --turn: -4deg; }
+  .table > .place6 { --x: 1%; --y: 70%; --w: 45%; --turn: -3deg; }
+  .table > .place7 { --x: 35%; --y: 76%; --w: 64%; --turn: 3deg; }
+  .table > .place8 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .table > li { transition: none; } .table > li:hover:not(:has([data-phase])) { transform: rotate(0deg); } }

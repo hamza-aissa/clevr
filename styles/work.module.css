@@ -17,8 +17,7 @@
 .more:hover { background: var(--green); color: var(--surface); }
 
 .mediaGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-.mediaGridWide { --tile-ratio: 4 / 5; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.mediaGridLandscape { --tile-ratio: 16 / 10; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mediaGridLandscape { --tile-ratio: 3 / 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .photoWall { columns: 3; column-gap: 20px; margin: 0; padding: 0; list-style: none; }
 .photoWall > li { break-inside: avoid; margin-block-end: 20px; }
 
@@ -54,12 +53,10 @@
   .groupHeading { margin-block-end: 24px; }
   .groupHeading p { font-size: 16px; }
   .mediaGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .mediaGridWide { --tile-ratio: 4 / 5; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .photoWall { columns: 2; column-gap: 12px; }
   .photoWall > li { margin-block-end: 12px; }
   .clients { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .mediaGridLandscape { grid-template-columns: minmax(0, 1fr); }
-  .mediaGridWide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .clientHeading { display: block; }
   .clientHeading p, .website p { font-size: 16px; }
   .website { padding: 20px; }

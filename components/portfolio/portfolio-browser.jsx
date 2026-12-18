@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import MediaTile from './media-tile.jsx';
 import SiteWindow from './site-window.jsx';
 import CaseCard from './case-card.jsx';
+import PhotoTable from './photo-table.jsx';
 import filterStyles from '../../styles/blog.module.css';
 import styles from '../../styles/work.module.css';
 
@@ -82,7 +83,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
             </Group>}
             {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
               more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
-              <MediaGrid items={photos.slice(0, 6)} format="photo" />
+              <PhotoTable photos={photos} />
             </Group>}
             {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           </>}
@@ -111,7 +112,7 @@ function Group({ title, lead, more, children }) {
 }
 
 const isWide = item => item.width > item.height;
-const formats = { photo: styles.mediaGridWide, landscape: styles.mediaGridLandscape };
+const formats = { landscape: styles.mediaGridLandscape };
 
 function MediaGrid({ items, format, showName = true }) {
   return <ul className={`${styles.mediaGrid} ${formats[format] ?? ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
