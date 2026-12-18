@@ -44,6 +44,14 @@ export default {
             "href": "/content/portfolio/scandinave/le-scandinave.mp4",
             "label": "Télécharger la vidéo"
           }
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/scandinave/barber-pod.mp4",
+          "poster": "/content/portfolio/scandinave/barber-pod-poster.jpg",
+          "label": "Le Scandinave — Barber pod",
+          "caption": "Le Scandinave — Barber pod",
+          "alt": "Un barbier discute avec son client pendant la coupe"
         }
       ]
     },

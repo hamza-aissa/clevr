@@ -6,13 +6,13 @@ export const serviceDetails = {
     "background": "#ffffff",
     "tone": "light",
     "work": [
-      "/content/portfolio/ishri/reel-c-est-quoi-ishri-vf.mp4",
-      "/content/portfolio/first-step/comment-investir.mp4",
-      "/content/portfolio/laffa/laffa-final-product-conematique.mp4",
+      "/content/portfolio/ishri/vf-reel-1-month-2-final.mp4",
+      "/content/portfolio/archigora/reel-ads.mp4",
+      "/content/portfolio/electroshop/reel-2.mp4",
+      "/content/portfolio/darkafe/reel-5-machines-pro.mp4",
+      "/content/portfolio/first-step/choisir-son-agence.mp4",
       "/content/portfolio/landalucci/landalucci-final.mp4",
-      "/content/portfolio/laffa/pov-reel.mp4",
-      "/content/portfolio/ishri/rhouma-vf.mp4",
-      "/content/portfolio/first-step/expo.mp4"
+      "/content/portfolio/ishri/meta-pixel.mp4"
     ],
     "intro": "Avant de tourner, on choisit vos cibles, vos messages et les vidéos à faire en premier.",
     "fit": "Pour lancer une offre, clarifier votre positionnement ou relancer vos réseaux.",
@@ -65,13 +65,13 @@ export const serviceDetails = {
     "background": "#dce3de",
     "tone": "light",
     "work": [
-      "/content/portfolio/laffa/noknes-laffa-reel-3.mp4",
+      "/content/portfolio/archigora/reel-2.mp4",
+      "/content/portfolio/darkafe/reel-1-showroom.mp4",
+      "/content/portfolio/laffa/sabri-yahki.mp4",
+      "/content/portfolio/electroshop/reel-1.mp4",
       "/content/portfolio/ishri/eni-rhouma-v2-0.mp4",
-      "/content/portfolio/first-step/villa-8-expo-with-reem.mp4",
-      "/content/portfolio/laffa/pov-reel.mp4",
-      "/content/portfolio/ishri/rush-hour-versio-arab.mp4",
-      "/content/portfolio/laffa/reel-dhamir-vf.mp4",
-      "/content/portfolio/first-step/bts-pain.mp4"
+      "/content/portfolio/darkafe/reel-8-anti-calcaire.mp4",
+      "/content/portfolio/laffa/pov-reel.mp4"
     ],
     "intro": "On écrit le hook, le texte et les scènes de chaque vidéo. Prêts à tourner.",
     "fit": "Pour transformer une idée en vidéos prêtes à tourner.",
@@ -120,17 +120,17 @@ export const serviceDetails = {
     }
   },
   "tournage": {
-    "caseStudy": "first-step-immobiliere",
+    "caseStudy": "darkafe",
     "background": "#17342e",
     "tone": "dark",
     "work": [
-      "/content/portfolio/laffa/chappati-mahdia.mp4",
-      "/content/portfolio/first-step/12-milliards-video-100k-lac.mp4",
-      "/content/portfolio/remember-me/dsc00365.webp",
-      "/content/portfolio/landalucci/landalucci-final.mp4",
-      "/content/portfolio/sg-creations/dsc00481.webp",
-      "/content/portfolio/first-step/expo.mp4",
-      "/content/portfolio/porto/porto-version-final.mp4"
+      "/content/portfolio/laffa/noknes-laffa-reel-3.mp4",
+      "/content/portfolio/darkafe/reel-2-a-la-maison.mp4",
+      "/content/portfolio/remember-me/dsc00164.webp",
+      "/content/portfolio/remember-me/dsc00422.webp",
+      "/content/portfolio/asia/25-ans-intro.mp4",
+      "/content/portfolio/sg-creations/dsc00485.webp",
+      "/content/portfolio/landalucci/landalucci-final.mp4"
     ],
     "intro": "Lieux, produits, équipes : on prépare les scènes et on tourne, avec notre propre matériel.",
     "fit": "Pour montrer votre activité, lancer un produit ou nourrir vos campagnes ads.",
@@ -179,17 +179,17 @@ export const serviceDetails = {
     }
   },
   "montage": {
-    "caseStudy": "first-step-immobiliere",
+    "caseStudy": "marwen-riahi",
     "background": "#0b0d0c",
     "tone": "dark",
     "work": [
+      "/content/portfolio/asia/25-ans-intro.mp4",
+      "/content/portfolio/archigora/reel-ads.mp4",
+      "/content/portfolio/darkafe/reel-3-le-reveil.mp4",
+      "/content/portfolio/laffa/noknes-laffa-reel-3.mp4",
       "/content/portfolio/marwen/reel-psy-khiyena-v1-0.mp4",
-      "/content/portfolio/idium/idium.mp4",
-      "/content/portfolio/apex/final-apex-expo.mp4",
-      "/content/portfolio/laffa/time-break.mp4",
-      "/content/portfolio/marwen/nodhj-3atifi.mp4",
-      "/content/portfolio/ishri/vf-reel-1-month-2-final.mp4",
-      "/content/portfolio/remember-me/remember-me-teaser-v2-0.mp4"
+      "/content/portfolio/remember-me/remember-me-teaser-v2-0.mp4",
+      "/content/portfolio/darkafe/reel-7-dosettes.mp4"
     ],
     "intro": "Nos tournages ou vos rushes : on sélectionne, on rythme et on livre chaque format.",
     "fit": "Pour finaliser une vidéo ou découper une prise de parole en reels.",

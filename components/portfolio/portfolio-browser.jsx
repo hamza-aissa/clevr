@@ -5,13 +5,13 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import MediaTile from './media-tile.jsx';
 import SiteWindow from './site-window.jsx';
-import ResponsiveImage from '../ui/responsive-image.jsx';
+import CaseCard from './case-card.jsx';
 import filterStyles from '../../styles/blog.module.css';
 import styles from '../../styles/work.module.css';
 
 const ease = [.16, 1, .3, 1];
 
-export default function PortfolioBrowser({ portfolio, cases, initialFilter }) {
+export default function PortfolioBrowser({ portfolio, cases, studies, initialFilter }) {
   const { entries, videos, photos, websites, sectors } = portfolio;
   const content = useRef(null);
   const reduced = useReducedMotion();
@@ -74,24 +74,27 @@ export default function PortfolioBrowser({ portfolio, cases, initialFilter }) {
           transition={{ duration: reduced ? 0 : .42, ease }}>
           {filter === 'tout' && <>
             {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
-              <ul className={styles.cases}>{cases.map(item => <li key={item.slug}><CaseCard item={item} /></li>)}</ul>
+              <ul className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} tone={index % 2 ? 'clair' : 'vert'} /></li>)}</ul>
             </Group>}
             {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."
               more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
-              <MediaGrid items={videos.slice(0, 8)} />
+              <MediaGrid items={videos.filter(item => !isWide(item)).slice(0, 8)} />
             </Group>}
-            {photos.length > 0 && <Group title="Shooting photo." lead="Mode, produits et événements."
+            {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
               more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
-              <MediaGrid items={photos.slice(0, 6)} wide />
+              <MediaGrid items={photos.slice(0, 6)} format="photo" />
             </Group>}
             {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           </>}
-          {filter === 'videos' && <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."><MediaGrid items={videos} /></Group>}
-          {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, produits et événements."><PhotoWall items={photos} /></Group>}
+          {filter === 'videos' && <>
+            <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
+            {videos.some(isWide) && <Group title="Interviews & teasers." lead="Au format paysage."><MediaGrid items={videos.filter(isWide)} format="landscape" /></Group>}
+          </>}
+          {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, cuisine et événements."><PhotoWall items={photos} /></Group>}
           {filter === 'sites' && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           {sector && <Group title={sector.title} lead="Le travail, client par client.">
             <div className={styles.clients}>{clients.map(entry => <Client key={entry.slug} entry={entry} limit={clients.length > 1 ? 4 : Infinity}
-              featured={cases.some(item => item.slug === entry.slug)} />)}</div>
+              featured={studies.includes(entry.slug)} />)}</div>
           </Group>}
         </motion.div>
       </AnimatePresence>
@@ -107,24 +110,15 @@ function Group({ title, lead, more, children }) {
   </section>;
 }
 
-function MediaGrid({ items, wide = false, showName = true }) {
-  return <ul className={`${styles.mediaGrid} ${wide ? styles.mediaGridWide : ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
+const isWide = item => item.width > item.height;
+const formats = { photo: styles.mediaGridWide, landscape: styles.mediaGridLandscape };
+
+function MediaGrid({ items, format, showName = true }) {
+  return <ul className={`${styles.mediaGrid} ${formats[format] ?? ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
 }
 
 function PhotoWall({ items }) {
   return <ul className={styles.photoWall}>{items.map(item => <li key={item.src}><MediaTile item={item} natural sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>;
-}
-
-function CaseCard({ item }) {
-  return <Link className={styles.caseCard} href={`/work/${item.slug}`}>
-    <ResponsiveImage src={item.image} alt="" width={720} height={960} sizes="(max-width: 900px) 92vw, 33vw" loading="eager" decoding="async" />
-    <span className={styles.caseText}>
-      <span className={styles.caseKind}>{item.kind}</span>
-      <span className={styles.caseName}>{item.name}</span>
-      <span className={styles.caseBody}>{item.card}</span>
-      <span className={styles.caseAction}>Lire l’étude de cas <span aria-hidden="true">→</span></span>
-    </span>
-  </Link>;
 }
 
 function Websites({ items }) {
@@ -152,7 +146,7 @@ function Client({ entry, featured, limit }) {
       <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? 'Lire l’étude de cas' : rest > 0 ? `Tout voir (${entry.media.length})` : 'Voir le projet'} <span aria-hidden="true">→</span></Link>
     </div>
     {entry.media.length > 0
-      ? <MediaGrid items={entry.media.slice(0, limit)} showName={false} />
+      ? <MediaGrid items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />
       : <Link className={styles.pending} href={`/work/${entry.slug}`} aria-label={`${entry.name} : ${entry.status}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {entry.cover && <img src={entry.cover} alt="" width="720" height="405" loading="lazy" decoding="async" />}

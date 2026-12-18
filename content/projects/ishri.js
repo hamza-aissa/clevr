@@ -71,6 +71,14 @@ export default {
             "href": "/content/portfolio/ishri/reel-c-est-quoi-ishri-vf.mp4",
             "label": "Télécharger la vidéo"
           }
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/ishri/meta-pixel.mp4",
+          "poster": "/content/portfolio/ishri/meta-pixel-poster.jpg",
+          "label": "Ishri — le pixel Meta",
+          "caption": "Ishri — le pixel Meta",
+          "alt": "Le fondateur d’Ishri face caméra"
         }
       ],
       "more": {

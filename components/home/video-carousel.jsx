@@ -1,22 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { favoriteVideos } from '../../content/favorites.js';
 
 // Vertical reels, all the same size. Visible cards play muted; a tap turns the
 // sound on for that card and mutes whichever card had it before.
 // Default selection, used when the CMS carousel list is empty.
-const defaultReels = [
-  { src: '/content/portfolio/ishri/eni-rhouma-v2-0.mp4', label: 'Ishri' },
-  { src: '/content/portfolio/landalucci/landalucci-final.mp4', label: 'Landalucci' },
-  { src: '/content/portfolio/first-step/villa-8-expo-with-reem.mp4', label: 'First Step Immobilière' },
-  { src: '/content/portfolio/laffa/laffa-final-product-conematique.mp4', label: 'Laffa' },
-  { src: '/content/portfolio/marwen/reel-psy-khiyena-v1-0.mp4', label: 'Marwen Riahi' },
-  { src: '/content/portfolio/remember-me/remember-me-teaser-v2-0.mp4', label: 'Dexon · Remember Me' },
-  { src: '/content/portfolio/apex/final-apex-expo.mp4', label: 'Apex' },
-  { src: '/content/portfolio/porto/porto-version-final.mp4', label: 'Porto Coffee' },
-  { src: '/content/portfolio/idium/idium.mp4', label: 'Idium' },
-  { src: '/content/portfolio/laffa/sabri-yahki.mp4', label: 'Laffa' },
-];
+const labels = { darkafe: 'Darkafé', ishri: 'Ishri', asia: 'Asia', archigora: 'Archigora', laffa: 'Laffa', landalucci: 'Landalucci', electroshop: 'Electroshop', 'remember-me': 'Dexon · Remember Me' };
+const defaultReels = favoriteVideos.map(src => ({ src, label: labels[src.split('/')[3]] }));
 // Site videos have a "-poster.jpg" next to them; uploaded videos may have none.
 const poster = src => (src.startsWith('/content/') ? src.replace(/\.mp4$/, '-poster.jpg') : undefined);
 // Endless loop: the reels are laid out three times. The view stays in the middle

@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Lors d’un forum d’orientation organisé par l’Ordre des Ingénieurs Tunisiens, L’équipe Clevr a réalisé une captation vidéo au contact des établissements présents. Le rendez-vous accueillait notamment de nouveaux bacheliers, avec des stands d’écoles publiques et privées ainsi qu’une conférence.",
   "brand": {
-    "background": "url(/content/covers/fonds/vert.svg) center / cover",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/forum-orientation-oit-clair.svg",
+      "src": "/content/logos/forum-orientation-oit.svg",
       "alt": "Logo de Ordre des Ingénieurs Tunisiens"
     }
   },
@@ -104,9 +104,9 @@ export default {
     "description": "Filmer les échanges d’un forum d’orientation.",
     "status": "Captation événementielle",
     "brand": {
-      "background": "url(/content/covers/fonds/vert.svg) center / cover",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/forum-orientation-oit-clair.svg",
+        "src": "/content/logos/forum-orientation-oit.svg",
         "alt": "Logo de Ordre des Ingénieurs Tunisiens"
       }
     },

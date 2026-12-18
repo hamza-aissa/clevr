@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "L’équipe Clevr a réalisé des contenus courts pour Idium Tomorrow, un centre de langues. L’intervention portait sur les réseaux sociaux de l’établissement, dans le cadre d’un compte alors neuf. Les archives mentionnent notamment deux reels.",
   "brand": {
-    "background": "url(/content/covers/fonds/clair.svg) center / cover",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/idium.svg",
+      "src": "/content/logos/idium-clair.svg",
       "alt": "Logo de Idium Tomorrow"
     }
   },
@@ -56,9 +56,9 @@ export default {
     "description": "Des contenus courts pour un centre de langues.",
     "status": "Création de contenu",
     "brand": {
-      "background": "url(/content/covers/fonds/clair.svg) center / cover",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/idium.svg",
+        "src": "/content/logos/idium-clair.svg",
         "alt": "Logo de Idium Tomorrow"
       }
     },

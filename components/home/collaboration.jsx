@@ -16,9 +16,9 @@ const steps = [
 // Fanned "contact sheet" of three projects; the whole panel opens /work.
 // Default visuals, used when the CMS list "Visuels de « Voir nos créations »" is empty.
 const defaultCreations = [
-  { type: 'image', src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: '' },
-  { type: 'image', src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: '' },
-  { type: 'image', src: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg', alt: '' },
+  { type: 'image', src: '/content/portfolio/darkafe/reel-2-a-la-maison-poster.jpg', alt: '' },
+  { type: 'image', src: '/content/portfolio/remember-me/dsc00422.webp', alt: '' },
+  { type: 'image', src: '/content/portfolio/archigora/reel-ads-poster.jpg', alt: '' },
 ];
 const ease = [.16, 1, .3, 1];
 

@@ -82,8 +82,8 @@ export default async function ServicePage({ params }) {
         </ol>
       </section>
 
-      {study && <section className={styles.wrap} aria-label="Étude de cas"><Link className={styles.study} href={`/work/${studyProject.slug}`}>
-        <span>Étude de cas · {studyProject.name}</span><strong>{study.title}</strong><em>Lire l’étude de cas <span aria-hidden="true">→</span></em>
+      {study && <section className={styles.wrap} aria-label="Un projet lié à ce service"><Link className={styles.study} href={`/work/${studyProject.slug}`}>
+        <span>{study.label ?? 'Étude de cas'} · {studyProject.name}</span><strong>{study.title}</strong><em>{study.label ? 'Voir le projet' : 'Lire l’étude de cas'} <span aria-hidden="true">→</span></em>
       </Link></section>}
 
       <section className={`${styles.wrap} ${styles.section} ${styles.questions}`} aria-labelledby="service-faq-title">

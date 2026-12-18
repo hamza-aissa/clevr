@@ -3,7 +3,8 @@ import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { projects } from '../lib/projects.js';
 import { getPortfolio, sectors } from '../lib/portfolio.js';
-import { featuredCases } from '../content/featured-cases.js';
+import { featuredCases, pinnedCases } from '../content/featured-cases.js';
+import { favoritePhotos, favoriteVideos } from '../content/favorites.js';
 import { serviceDetails } from '../content/service-details.js';
 import { getService } from '../content/services.js';
 
@@ -33,7 +34,7 @@ test('case studies and service galleries only use existing files, projects and s
   const media = new Set(portfolio.entries.flatMap(entry => entry.media.map(item => item.src)));
   for (const [slug, study] of Object.entries(featuredCases)) {
     assert.ok(listed.some(project => project.slug === slug));
-    assert.ok(media.has(study.heroVideo) && existsSync(`public${study.image}`));
+    assert.ok(media.has(study.heroVideo ?? study.heroImage) && existsSync(`public${study.image}`), slug);
     assert.ok(study.title.endsWith(study.highlight));
     assert.ok(study.services.every(getService));
     if (study.results.length) assert.ok(study.resultsSource, `${slug}: published figures need a source`);
@@ -41,5 +42,19 @@ test('case studies and service galleries only use existing files, projects and s
   for (const [id, detail] of Object.entries(serviceDetails)) {
     for (const src of detail.work) assert.ok(media.has(src), `${id}: ${src}`);
     if (detail.caseStudy) assert.ok(featuredCases[detail.caseStudy]);
+  }
+});
+
+test('favourites exist, open the galleries in their order, and three cases are pinned', () => {
+  assert.deepEqual(portfolio.videos.slice(0, favoriteVideos.length).map(item => item.src), favoriteVideos);
+  assert.deepEqual(portfolio.photos.slice(0, favoritePhotos.length).map(item => item.src), favoritePhotos);
+  assert.equal(pinnedCases.length, 3);
+  assert.ok(pinnedCases.every(slug => featuredCases[slug]));
+});
+
+test('every image, video and cover of every project is on disk', () => {
+  for (const entry of portfolio.entries) for (const item of entry.media) {
+    assert.ok(existsSync(`public${item.src}`), item.src);
+    if (item.poster) assert.ok(existsSync(`public${item.poster}`), item.poster);
   }
 });

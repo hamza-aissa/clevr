@@ -96,6 +96,20 @@ export const projectVisuals = {
       slide('L’écriture', 'Trouver l’entrée dans le sujet.', 'Variantes d’accroche et voix off préparent plusieurs manières d’expliquer l’offre dans les reels en production.', null, ['Accroche', 'Images & voix off', 'Reel en production']),
     ],
   },
+  asia: {
+    kind: 'reels', color: '#2c2a78', tint: '#e8e8f5', word: '25 ans, une question.', title: 'Des réponses face caméra.',
+    slides: [
+      slide('Le reel', 'Une réponse après l’autre.', 'Un reel court pour les 25 ans.', '25-ans-intro.mp4'),
+      slide('Le teaser', 'Annoncer le forum.', 'Le teaser du forum à la Cité des sciences.', 'teaser-forum.mp4'),
+    ],
+  },
+  defensy: {
+    kind: 'reels', color: '#06205d', tint: '#e5eaf4', word: 'De la scène à la salle.', title: 'Un événement en images.',
+    slides: [
+      slide('Les photos', 'La scène et la salle.', 'Le reportage photo de l’événement.', 'dsc01016.webp'),
+      slide('Les interviews', 'Donner la parole.', 'Quatre interviews filmées sur place.', 'interview-2.mp4'),
+    ],
+  },
   melkart: {
     kind: 'training', color: '#3d4074', tint: '#ececf6', word: 'Apprendre. Appliquer. Ajuster.',
     title: 'Une formation pensée pour se prolonger dans la pratique.',

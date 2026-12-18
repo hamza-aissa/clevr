@@ -4,14 +4,14 @@ import styles from './about.module.css';
 const portfolio = '/content/portfolio';
 const rows = [
   [
-    ['Stratégie', `${portfolio}/ishri/reel-c-est-quoi-ishri-vf-poster.jpg`],
+    ['Stratégie', `${portfolio}/archigora/reel-ads-poster.jpg`],
     ['Scripts', `${portfolio}/laffa/noknes-laffa-reel-3-poster.jpg`],
     ['Tournage', `${portfolio}/first-step/comment-investir-poster.jpg`],
-    ['Photo', `${portfolio}/sg-creations/dsc00481.webp`],
+    ['Photo', `${portfolio}/remember-me/dsc00422.webp`],
   ],
   [
-    ['Montage', `${portfolio}/idium/idium-poster.jpg`],
-    ['Publication', `${portfolio}/porto/porto-version-final-poster.jpg`],
+    ['Montage', `${portfolio}/asia/25-ans-intro-poster.jpg`],
+    ['Publication', `${portfolio}/darkafe/reel-2-a-la-maison-poster.jpg`],
     ['Reels', `${portfolio}/laffa/chappati-mahdia-poster.jpg`],
     ['Films de marque', `${portfolio}/remember-me/dsc00365.webp`],
   ],

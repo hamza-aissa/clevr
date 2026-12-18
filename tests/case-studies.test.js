@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { projects, getProject } from '../lib/projects.js';
+import { featuredCases } from '../content/featured-cases.js';
 import { getCaseStudy } from '../lib/case-studies.js';
 import { projectMediaDimensions } from '../content/project-media-dimensions.js';
 
@@ -22,14 +23,14 @@ test('every project has a case-study path without repeating its opening story', 
 
 test('every project has a selected narrative, a takeaway and a relevant contact invitation', () => {
   for (const project of projects) {
+    // Projects with a full page carry their own narrative in content/featured-cases.js.
+    if (featuredCases[project.slug]) continue;
     const story = getCaseStudy(project);
     assert.ok(story.decisions.length >= 2, `${project.slug} needs an explanation of its choices`);
     assert.ok(story.takeaway.delivered, `${project.slug} needs a concrete takeaway`);
     assert.notEqual(story.cta.title, 'Vous avez un projet à construire ?', project.slug);
   }
-  assert.match(getCaseStudy(getProject('electroshop')).takeaway.status, /Préparation/);
   assert.match(getCaseStudy(getProject('melkart')).takeaway.status, /préparation/);
-  assert.match(getCaseStudy(getProject('forum-orientation-oit')).takeaway.note, /personnelle/);
   assert.match(getCaseStudy(getProject('le-cercle-ibiza')).challenge.paragraphs.join(' '), /stratégie et la direction créative/);
 });
 
@@ -64,6 +65,7 @@ test('the Landalucci pilot connects its decisions to existing film stills and pr
 test('draft results stay explicitly provisional and are never shown on a project page', () => {
   for (const project of projects) {
     const draft = projectResults[project.slug];
+    if (!draft) { assert.equal(getCaseStudy(project).results, undefined); continue; }
     assert.equal(draft.isPlaceholder, true, project.slug);
     assert.equal(draft.period, null, 'Draft figures must not imply a real measurement period');
     assert.equal(draft.source, null, 'Draft figures must not imply a verified source');

@@ -28,7 +28,7 @@ export const clientReferences = [
   'ishri', 'laffa', 'first-step-immobiliere', 'apex', 'sg-creations', 'marwen-riahi',
   'archigora', 'electroshop', 'le-cercle-ibiza',
   'le-scandinave', 'porto', 'forum-orientation-oit', 'landalucci', 'melkart', 'darkafe',
-  'dexon', 'idium',
+  'dexon', 'idium', 'defensy', 'asia',
 ];
 
 // Provisional figures requested for the layout; replace with validated figures in the dashboard.

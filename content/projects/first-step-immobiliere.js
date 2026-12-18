@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Pour First Step Immobilière, l’enjeu était de rapprocher la qualité des biens de la perception digitale de l’agence. Le contenu devait permettre de se projeter dans un lieu et rassurer avant une prise de contact, plutôt que se limiter à une succession de caractéristiques techniques.",
   "brand": {
-    "background": "url(/content/covers/fonds/vert.svg) center / cover",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/first-step-immobiliere-clair.svg",
+      "src": "/content/logos/first-step-immobiliere.svg",
       "alt": "Logo de First Step Immobilière"
     }
   },
@@ -71,6 +71,14 @@ export default {
             "href": "/content/portfolio/first-step/expo.mp4",
             "label": "Télécharger la vidéo"
           }
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/first-step/choisir-son-agence.mp4",
+          "poster": "/content/portfolio/first-step/choisir-son-agence-poster.jpg",
+          "label": "Bien choisir son agence",
+          "caption": "Bien choisir son agence",
+          "alt": "Une présentation devant une villa avec piscine"
         }
       ],
       "more": {
@@ -131,9 +139,9 @@ export default {
     "description": "Faire percevoir la qualité des biens à l’écran.",
     "status": "Contenus réalisés",
     "brand": {
-      "background": "url(/content/covers/fonds/vert.svg) center / cover",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/first-step-immobiliere-clair.svg",
+        "src": "/content/logos/first-step-immobiliere.svg",
         "alt": "Logo de First Step Immobilière"
       }
     },
