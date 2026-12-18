@@ -13,9 +13,11 @@ const steps = [
   { title: 'On cadre.', copy: 'Formats, devis gratuit, planning.', Icon: FrameCornersIcon },
   { title: 'On crée.', copy: 'Script, tournage, montage, publication.', Icon: VideoCameraIcon },
 ];
+// Fanned "contact sheet" of three projects; the whole panel opens /work.
 const photos = [
-  { src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: 'Une scène du film Qamraya pour Landalucci' },
-  { src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: 'Une image du contenu First Step Immobilière' },
+  { src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: '' },
+  { src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: '' },
+  { src: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg', alt: '' },
 ];
 const ease = [.16, 1, .3, 1];
 
@@ -53,10 +55,13 @@ export default function Collaboration() {
               <h3>Un cadre clair.</h3>
               {['Un objectif précis', 'Les formats choisis', 'Un devis gratuit'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{text}</div>)}
               <div className={styles.formats}><span>Film</span><span>Reels</span><span>Photo</span></div>
-            </div> : <div className={styles.deliverables}>
-              <div className={styles.deliverableImages}>{photos.map(photo => <img key={photo.src} src={photo.src} alt={photo.alt} width="220" height="260" loading="lazy" />)}</div>
-              <h3>Prêts à publier.</h3><p>Le bon contenu. Au bon format.</p>
-            </div>}
+            </div> : <a className={styles.creations} href="/work">
+              <span className={styles.fan} aria-hidden="true">{photos.map(photo => <img key={photo.src} src={photo.src} alt={photo.alt} width="220" height="290" loading="lazy" decoding="async" />)}</span>
+              <span className={styles.creationsText}>
+                <span className={styles.creationsKicker}>Reels · Films · Photos</span>
+                <span className={styles.creationsTitle}>Voir nos créations <span aria-hidden="true">→</span></span>
+              </span>
+            </a>}
           </motion.div>
         </AnimatePresence>
       </div>

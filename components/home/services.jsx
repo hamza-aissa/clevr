@@ -3,6 +3,18 @@
 import { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { services } from '../../content/services.js';
+import ServiceIllustration from './service-illustrations.jsx';
+
+// One background per panel breaks the white page as the panels stack:
+// cream, sage, deep green, black, grey-green, brand green.
+const themes = [
+  { bg: '#f4f1e9', tone: 'light' },
+  { bg: '#dce3de', tone: 'light' },
+  { bg: '#17342e', tone: 'dark' },
+  { bg: '#0b0d0c', tone: 'dark' },
+  { bg: '#9aa8a1', tone: 'light' },
+  { bg: '#174c38', tone: 'dark' },
+];
 
 export default function HomeServices() {
   return (
@@ -10,9 +22,8 @@ export default function HomeServices() {
       <div className="home-services-intro home-wrap home-section-heading">
         <h2 id="services-title">Nos services.</h2>
         <div>
-          <p className="home-services-lead">De l’idée à la publication, une seule équipe.</p>
-          <p>Un service ou les six : vous choisissez.</p>
-          <a className="home-text-link" href="/contact?service=accompagnement">Demander un devis gratuit</a>
+          <p className="home-services-lead">Un service ou les six : vous choisissez.</p>
+          <a className="home-button" href="/contact?service=accompagnement">Demander un devis gratuit</a>
         </div>
       </div>
       {services.map((service, index) => <ServicePanel key={service.id} service={service} index={index} />)}
@@ -25,7 +36,9 @@ function ServicePanel({ service, index }) {
   const arrival = useRef(null);
   const { scrollYProgress } = useScroll({ target: arrival, offset: ['start end', 'start start'] });
   const clipPath = useTransform(scrollYProgress, [0, 1], ['inset(10% 0% round 16px)', 'inset(0% 0% round 16px)']);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.06, 1]);
+  const theme = themes[index % themes.length];
+  const step = String(index + 1).padStart(2, '0');
+  const total = String(services.length).padStart(2, '0');
 
   useEffect(() => {
     const element = panel.current;
@@ -54,10 +67,13 @@ function ServicePanel({ service, index }) {
   return (
     <>
     <div className="home-service-marker" id={`service-${service.id}`} aria-hidden="true" ref={arrival} />
-    <article ref={panel} className="home-service-panel" style={{ zIndex: index + 1 }}
+    <article ref={panel} className="home-service-panel" data-tone={theme.tone} style={{ zIndex: index + 1, '--panel-bg': theme.bg }}
       aria-labelledby={`service-title-${service.id}`} onFocusCapture={revealFocusedPanel}>
       <div className="home-service-inner home-wrap">
         <div className="home-service-copy">
+          <p className="home-service-step" aria-label={`Service ${index + 1} sur ${services.length}`}>
+            <span aria-hidden="true">{step}</span><i aria-hidden="true" /><small aria-hidden="true">/ {total}</small>
+          </p>
           <h3 id={`service-title-${service.id}`} tabIndex={-1}>{service.title}</h3>
           <p className="home-service-benefit">{service.benefit}</p>
           <p className="home-service-description">{service.description}</p>
@@ -67,11 +83,10 @@ function ServicePanel({ service, index }) {
           <a className="home-button home-service-cta" href={`/contact?service=${service.id}`}>{service.cta}</a>
         </div>
         <figure className="home-service-figure">
-          <motion.div className={`home-service-art${service.art ? ' home-service-art-type' : ''}`}
+          <motion.div className={`home-service-art${service.art ? ' home-service-art-type' : ' home-service-art-illustration'}`}
             style={{ clipPath }}>
-            {service.image ? (
-              <motion.img src={service.image.src} alt={service.image.alt} loading="lazy" decoding="async"
-                width="1000" height="1200" style={{ scale, objectPosition: service.image.position }} />
+            {service.illustration ? (
+              <ServiceIllustration id={service.id} />
             ) : (
               <div className="home-service-art-words" aria-hidden="true">{service.art.words.map(word => <span key={word}>{word}</span>)}</div>
             )}

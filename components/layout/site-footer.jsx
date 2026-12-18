@@ -21,7 +21,7 @@ export default function SiteFooter() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <Link href="/" className={styles.logo} aria-label="Clevr, accueil"><BrandLogo /></Link>
-            <p>Agence de contenu vidéo à Tunis. Stratégie, tournage, montage, publication.</p>
+            <p>Agence de croissance digitale à La Marsa. Stratégie, tournage, montage, publication.</p>
             <a className={styles.social} href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -48,7 +48,7 @@ export default function SiteFooter() {
                 <li><a href="tel:+21628762120">+216 28 762 120</a></li>
                 <li><Link href="/contact">Nous écrire</Link></li>
               </ul>
-              <p>Tunis, Tunisie</p>
+              <p>La Marsa, Tunisie</p>
             </div>
           </div>
         </div>

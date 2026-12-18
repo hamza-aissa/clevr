@@ -1,7 +1,7 @@
 import { serializeStructuredData } from '../../lib/blog-seo.js';
 import { absoluteSiteUrl, getSiteOrigin } from '../../lib/site-url.js';
 
-// Lets Google show Clevr as a local agency in Tunis (name, logo, contact, Instagram).
+// Lets Google show Clevr as a local agency in La Marsa (name, logo, contact, Instagram).
 export default function AgencyStructuredData() {
   const origin = getSiteOrigin() ?? 'https://clevr-agency.com';
   const data = {
@@ -15,7 +15,7 @@ export default function AgencyStructuredData() {
     description: 'Stratégie de contenu, direction créative et production photo & vidéo pour les experts et les entreprises.',
     email: 'contact@clevr-agency.com',
     telephone: '+216 28 762 120',
-    address: { '@type': 'PostalAddress', addressLocality: 'Tunis', addressCountry: 'TN' },
+    address: { '@type': 'PostalAddress', addressLocality: 'La Marsa', addressRegion: 'Tunis', addressCountry: 'TN' },
     areaServed: 'TN',
     sameAs: ['https://www.instagram.com/clevr.agency/'],
   };

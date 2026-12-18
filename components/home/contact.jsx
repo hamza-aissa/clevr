@@ -1,4 +1,3 @@
-import SiteFooter from '../layout/site-footer.jsx';
 import AgencyNote from './agency-note.jsx';
 
 const barHeights = [28, 34, 41, 48, 57, 67, 81, 100];
@@ -23,7 +22,6 @@ export default function HomeContact() {
           </div>
         </div>
       </section>
-      <SiteFooter variant="home" />
     </>
   );
 }

@@ -9,6 +9,7 @@ import SelectedProjects from '../components/home/selected-projects.jsx';
 import HomeServices from '../components/home/services.jsx';
 import Collaboration from '../components/home/collaboration.jsx';
 import HomeContact from '../components/home/contact.jsx';
+import SiteFooter from '../components/layout/site-footer.jsx';
 import AgencyStructuredData from '../components/home/agency-structured-data.jsx';
 
 export const dynamic = "force-dynamic";
@@ -22,12 +23,13 @@ export default async function HomePage() {
       <main id="main-content" className="page-frame" data-page="home">
         <HomeHero />
         <HomeKpis metrics={metrics} />
-        <SelectedProjects />
         <ClientReferences />
+        <SelectedProjects />
         <HomeServices />
         <Collaboration />
-        <HomeNews articles={articles} />
         <HomeContact />
+        <HomeNews articles={articles} />
+        <SiteFooter />
       </main>
     </>
   );

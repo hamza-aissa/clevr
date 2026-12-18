@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useAnimate, useReducedMotion, stagger } from 'motion/react';
 
 export default function HomeHero() {
   const [scope, animate] = useAnimate();
   const reduced = useReducedMotion();
   const video = useRef(null);
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -53,29 +52,21 @@ export default function HomeHero() {
         <div className="home-hero-backdrop" aria-hidden="true">
           <video ref={video} loop muted playsInline preload="metadata"
             poster="/content/portfolio/landalucci/landalucci-final-poster.jpg"
-            src="/content/portfolio/landalucci/hero-excerpt.mp4"
-            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+            src="/content/portfolio/landalucci/hero-excerpt.mp4" />
           <div className="home-hero-shade" />
         </div>
         <div className="home-wrap home-hero-content">
-          <p className="home-hero-eyebrow">Agence de contenu vidéo · Tunis · Depuis 2024</p>
+          <p className="home-hero-eyebrow"><span>Agence de croissance digitale</span><span className="home-hero-eyebrow-sep" aria-hidden="true"> · </span><span>La Marsa · Depuis 2024</span></p>
           <h1 id="hero-title" aria-label="Votre valeur. Rendue visible.">
             <span className="home-title-mask"><span className="home-title-line">Votre valeur.</span></span>
             <span className="home-title-mask"><span className="home-title-line">Rendue visible.</span></span>
           </h1>
-          <p>Stratégie, tournage et montage de vos vidéos et reels. Une seule équipe, de l’idée à la publication.</p>
+          <p className="home-hero-lead"><span>Stratégie, tournage et montage de vos reels.</span><span>De l’idée à la croissance.</span></p>
           <div className="home-hero-actions">
             <a className="home-button" href="/contact">Demander un devis gratuit</a>
             <a className="home-text-link" href="#work">Voir nos réalisations</a>
           </div>
         </div>
-        <a className="home-hero-credit" href="/work/landalucci">Landalucci — Film Qamraya</a>
-        <button className="home-film-toggle" type="button"
-          aria-label={playing ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}
-          aria-pressed={!playing}
-          onClick={() => { if (video.current.paused) video.current.play().catch(() => {}); else video.current.pause(); }}>
-          {playing ? 'Pause vidéo' : 'Lire la vidéo'}
-        </button>
       </div>
     </section>
   );
