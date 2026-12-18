@@ -17,6 +17,10 @@ const reels = [
   { src: '/content/portfolio/laffa/sabri-yahki.mp4', label: 'Laffa' },
 ];
 const poster = src => src.replace(/\.mp4$/, '-poster.jpg');
+// Endless loop: the reels are laid out three times. The view stays in the middle
+// copy; near either end it jumps by one copy width, which looks identical.
+const COPIES = 3;
+const cards = Array.from({ length: COPIES }, (_, copy) => reels.map((reel, i) => ({ ...reel, copy, index: copy * reels.length + i }))).flat();
 
 export default function VideoCarousel() {
   const scroller = useRef(null);
@@ -24,6 +28,41 @@ export default function VideoCarousel() {
   const drag = useRef(null);
   const [audible, setAudible] = useState(null);
   const [reduced, setReduced] = useState(false);
+
+  // Width of one copy of the reels, measured between the first cards of two copies.
+  const copyWidth = () => {
+    const items = scroller.current?.querySelectorAll('.home-reels-track > li');
+    return items?.length > reels.length ? items[reels.length].offsetLeft - items[0].offsetLeft : 0;
+  };
+  function recentre() {
+    const el = scroller.current, width = copyWidth();
+    if (!el || !width) return;
+    let shift = 0;
+    if (el.scrollLeft < width * .5) shift = width;
+    else if (el.scrollLeft > width * 1.5) shift = -width;
+    if (!shift) return;
+    // The copy that lands under the eye takes over the playback position and the sound.
+    const offset = shift > 0 ? reels.length : -reels.length;
+    videos.current.forEach((video, i) => {
+      const twin = videos.current[i + offset];
+      if (!video || !twin || video.paused) return;
+      twin.currentTime = video.currentTime;
+      twin.play().catch(() => {});
+    });
+    if (audible !== null && videos.current[audible + offset]) {
+      videos.current[audible].muted = true;
+      videos.current[audible + offset].muted = false;
+      setAudible(audible + offset);
+    }
+    el.scrollLeft += shift;
+    if (drag.current) drag.current.left += shift;
+  }
+  useEffect(() => {
+    const start = () => { if (scroller.current) scroller.current.scrollLeft = copyWidth(); };
+    start();
+    window.addEventListener('resize', start);
+    return () => window.removeEventListener('resize', start);
+  }, []);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -83,11 +122,12 @@ export default function VideoCarousel() {
   }
 
   return (
-    <div ref={scroller} className="home-reels" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+    <div ref={scroller} className="home-reels" onScroll={recentre} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
       <ul className="home-reels-track">
-        {reels.map((reel, index) => (
-          <li key={reel.src}>
-            <button type="button" className="home-reel" aria-pressed={audible === index}
+        {cards.map(({ copy, index, ...reel }) => (
+          // Only the middle copy is read by screen readers and reachable with Tab.
+          <li key={index} aria-hidden={copy !== 1 || undefined}>
+            <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
               aria-label={`${reel.label} : ${audible === index ? 'couper le son' : 'activer le son'}`}
               onClick={() => toggleSound(index)}>
               <video ref={node => { videos.current[index] = node; }} data-index={index} src={reel.src} poster={poster(reel.src)}
