@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { projects } from '../lib/projects.js';
+import { justify } from '../lib/justified-rows.js';
 import { getPortfolio, sectors } from '../lib/portfolio.js';
 import { featuredCases, getStudy, pinnedCases } from '../content/featured-cases.js';
 import { favoritePhotos, favoriteVideos } from '../content/favorites.js';
@@ -65,4 +66,16 @@ test('every listed project has its own full page, and a CMS-only project still g
   const study = getStudy({ slug: 'nouveau', name: 'Nouveau', headline: 'Un titre.', summary: 'Un résumé.', tags: ['Réalisé'], cmsStory: { approachRows: [{ body: 'Une étape.' }] } });
   assert.equal(study.title, 'Un titre.');
   assert.equal(study.work.length, 1);
+});
+
+test('galleries fill every row: ten reels make two rows of five, mixed photos stay flush', () => {
+  const reels = justify(Array.from({ length: 10 }, (_, i) => ({ src: String(i), type: 'video', width: 720, height: 1280 })));
+  assert.ok(reels.every(entry => entry.desktop.gaps === 4 && Math.abs(entry.desktop.share - .2) < 1e-9));
+  const mixed = justify([1.5, .67, .67, 1.5, 1, .67, 1.5, 1.5].map((ratio, i) => ({ src: String(i), type: 'image', width: ratio * 1000, height: 1000 })));
+  for (const size of ['desktop', 'phone']) {
+    for (let i = 0; i < mixed.length;) {
+      const row = mixed.slice(i, i += mixed[i][size].gaps + 1);
+      assert.ok(Math.abs(row.reduce((sum, entry) => sum + entry[size].share, 0) - 1) < 1e-9);
+    }
+  }
 });

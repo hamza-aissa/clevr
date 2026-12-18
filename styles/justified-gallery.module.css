@@ -1,0 +1,3 @@
+.gallery { --gap: 20px; display: flex; flex-wrap: wrap; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.gallery > li { --tile-ratio: var(--ratio); flex: none; width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - .1px); }
+@media (max-width: 700px) { .gallery { --gap: 12px; } .gallery > li { width: calc((100% - var(--gaps-phone) * var(--gap)) * var(--share-phone) - .1px); } }

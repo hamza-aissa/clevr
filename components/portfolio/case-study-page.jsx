@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import JustifiedGallery from './justified-gallery.jsx';
 import MediaTile from './media-tile.jsx';
 import SiteWindow from './site-window.jsx';
 import { websites } from '../../content/websites.js';
@@ -15,12 +16,16 @@ export default function CaseStudyPage({ project, projects }) {
   const videos = media.filter(item => item.type === 'video');
   const wide = item => item.width > item.height;
   const images = media.filter(item => item.type === 'image');
+  // One group for the vertical videos, one for the photos, one for the wide videos;
+  // a lone reel or film joins the photos instead of standing by itself.
   const reels = videos.filter(item => !wide(item));
-  // A few landscape photos share the two-column grid of the landscape videos.
-  const fewLandscapes = images.length <= 6 && images.every(wide);
-  const photos = fewLandscapes ? [] : images;
-  const landscape = [...videos.filter(wide), ...(fewLandscapes ? images : [])];
-  const wall = photos.length && reels.length < 3 ? [...reels, ...photos] : photos;
+  const films = videos.filter(wide);
+  const alone = list => images.length > 0 && list.length === 1;
+  const groups = [
+    { title: 'Les vidéos.', items: alone(reels) ? [] : reels },
+    { title: 'Les photos.', items: [...(alone(reels) ? reels : []), ...images, ...(alone(films) ? films : [])] },
+    { title: reels.length ? 'Au format paysage.' : 'Les interviews.', items: alone(films) ? [] : films },
+  ].filter(group => group.items.length);
   const others = [...new Set([...pinnedCases, ...Object.keys(featuredCases)])].filter(slug => slug !== project.slug).slice(0, 2)
     .flatMap(slug => projects.find(item => item.slug === slug) ?? []);
   const scriptVideo = study.script && media.find(item => item.src === study.script.src);
@@ -92,16 +97,16 @@ export default function CaseStudyPage({ project, projects }) {
       {site
         ? <><Gallery items={videos} /><Gallery items={images} className={styles.mixed} />{images.length > 0 && <p className={styles.demo}>Captures de Nexus avec des données de démonstration.</p>}</>
         : <>
-          {/* One or two reels join the photo wall instead of leaving an empty row. */}
-          <Gallery items={wall.length && reels.length < 3 ? [] : reels} />
-          {wall.length > 0 && <ul className={styles.photos}>{wall.map(item => <li key={item.src}><MediaTile item={item} natural showName={false} showLink={false} sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>}
-          <Gallery items={landscape} className={styles.wide} />
+          {groups.map(group => <div className={styles.group} key={group.title}>
+            {groups.length > 1 && <h3>{group.title}</h3>}
+            <JustifiedGallery items={group.items} />
+          </div>)}
         </>}
     </section>}
 
     {study.services.length > 0 && <section className={`${styles.wrap} ${styles.section} ${gallery ? styles.services : ''}`} aria-labelledby="case-services">
       <div className={styles.heading}><p>Les services</p><h2 id="case-services">Utilisés pour {project.name}.</h2></div>
-      <ul className={styles.serviceList}>{study.services.map(getService).filter(Boolean).map(service => <li key={service.id}><Link href={getServiceHref(service)}>
+      <ul className={styles.serviceList} data-many={study.services.length > 4 || undefined}>{study.services.map(getService).filter(Boolean).map(service => <li key={service.id}><Link href={getServiceHref(service)}>
         <h3>{service.title}<span aria-hidden="true">→</span></h3><p>{service.benefit}</p>
       </Link></li>)}</ul>
     </section>}

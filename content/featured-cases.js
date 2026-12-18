@@ -85,7 +85,7 @@ export const featuredCases = {
     facts: [
       { label: 'Client', value: 'Ishri, plateforme e-commerce' },
       { label: 'Période', value: 'D’avril à juillet 2026' },
-      { label: 'Notre rôle', value: 'Stratégie, scripts, production, publication' },
+      { label: 'Notre rôle', value: 'De la stratégie au suivi des résultats' },
     ],
     results: [], resultsSource: '',
     startTitle: 'Des milliers de vendeurs, aucun système.',
@@ -121,7 +121,7 @@ export const featuredCases = {
       ],
     },
     mediaTitle: 'Les reels.',
-    services: ['strategie', 'scripts-scenarios', 'tournage', 'publication'],
+    services: ['strategie', 'scripts-scenarios', 'tournage', 'montage', 'publication', 'suivi-optimisation'],
     ctaTitle: 'Votre produit mérite d’être compris.',
   },
   archigora: {
@@ -335,7 +335,7 @@ export const featuredCases = {
     facts: [
       { label: 'Client', value: 'Laffa, restauration rapide' },
       { label: 'Période', value: 'Février à août 2026' },
-      { label: 'Notre rôle', value: 'Stratégie, scripts, vidéo et photo' },
+      { label: 'Notre rôle', value: 'De la stratégie au suivi des résultats' },
     ],
     results: [], resultsSource: '',
     startTitle: 'Connue dans le quartier, invisible en ligne.',
@@ -351,8 +351,8 @@ export const featuredCases = {
       { title: 'Le gérant face caméra', body: 'Sabri raconte l’enseigne avec ses propres mots.' },
       { title: 'Les photos', body: 'Une série culinaire pour le menu et les publications.' },
     ],
-    mediaTitle: 'Les vidéos et les photos.',
-    services: ['strategie', 'scripts-scenarios', 'tournage', 'montage'],
+    mediaTitle: 'Tout ce qu’on a créé pour Laffa.',
+    services: ['strategie', 'scripts-scenarios', 'tournage', 'montage', 'publication', 'suivi-optimisation'],
     ctaTitle: 'Votre cuisine mérite d’être vue.',
   },
   landalucci: {
