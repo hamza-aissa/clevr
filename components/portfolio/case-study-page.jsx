@@ -105,7 +105,7 @@ export default function CaseStudyPage({ project, projects }) {
     {others.length > 0 && <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="case-others">
       <div className={styles.othersHeading}><h2 id="case-others">Les études de cas.</h2><Link className={styles.textLink} href="/work">Toutes nos réalisations</Link></div>
       <ul className={styles.others}>{others.map((other, index) => { const item = featuredCases[other.slug]; return <li key={other.slug}>
-        <CaseCard slug={other.slug} name={other.name} kind={item.kind} text={item.title} tone={index % 2 ? 'clair' : 'vert'} action={item.label ? 'Voir le projet' : undefined} />
+        <CaseCard slug={other.slug} name={other.name} kind={item.kind} text={item.title} tone={index % 2 ? 'clair' : 'vert'} order={index} action={item.label ? 'Voir le projet' : undefined} />
       </li>; })}</ul>
     </section>}
   </>;

@@ -75,7 +75,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
           transition={{ duration: reduced ? 0 : .42, ease }}>
           {filter === 'tout' && <>
             {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
-              <ul className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} tone={index % 2 ? 'clair' : 'vert'} /></li>)}</ul>
+              <ul className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} tone={index % 2 ? 'clair' : 'vert'} order={index} /></li>)}</ul>
             </Group>}
             {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."
               more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
@@ -118,6 +118,14 @@ function MediaGrid({ items, format, showName = true }) {
   return <ul className={`${styles.mediaGrid} ${formats[format] ?? ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
 }
 
+// Vertical and horizontal pieces side by side, all the same height, none cropped.
+function MediaRow({ items }) {
+  return <ul className={styles.mediaRow}>{[...items].sort((a, b) => isWide(a) - isWide(b)).map(item => {
+    const ratio = item.width && item.height ? item.width / item.height : 9 / 16;
+    return <li key={item.src} data-wide={ratio > 1 || undefined} style={{ flexGrow: ratio }}><MediaTile item={item} natural showName={false} sizes={ratio > 1 ? '(max-width: 700px) 90vw, 60vw' : '(max-width: 700px) 46vw, 25vw'} /></li>;
+  })}</ul>;
+}
+
 function PhotoWall({ items }) {
   return <ul className={styles.photoWall}>{items.map(item => <li key={item.src}><MediaTile item={item} natural sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>;
 }
@@ -141,12 +149,14 @@ function Websites({ items }) {
 
 function Client({ entry, featured, limit }) {
   const rest = entry.media.length - limit;
+  const shown = entry.media.slice(0, limit);
+  const mixed = shown.length > 1 && shown.some(isWide) && !shown.every(isWide);
   return <article className={styles.client} data-compact={entry.media.length < 2 || undefined}>
     <div className={styles.clientHeading}>
       <div><h3>{entry.name}</h3><p>{entry.description}</p></div>
       <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? 'Lire l’étude de cas' : rest > 0 ? `Tout voir (${entry.media.length})` : 'Voir le projet'} <span aria-hidden="true">→</span></Link>
     </div>
-    {entry.media.length > 0
+    {mixed ? <MediaRow items={entry.media.slice(0, limit)} /> : entry.media.length > 0
       ? <MediaGrid items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />
       : <Link className={styles.pending} href={`/work/${entry.slug}`} aria-label={`${entry.name} : ${entry.status}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
