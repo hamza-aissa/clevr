@@ -51,6 +51,7 @@ const Projects: CollectionConfig = {
  slug:'projects',labels:{singular:'Projet',plural:'Projets'},admin:{group:'Contenu',useAsTitle:'name',defaultColumns:['name','status','group','sortOrder']},access:editorialAccess,
  fields:[slug(),status(),text('name','Nom du projet',true),text('headline','Accroche',true),textarea('summary','Résumé',true),
   {name:'group',label:'Catégorie dans la liste',type:'select',required:true,defaultValue:'Contenus & campagnes', options:['Contenus & campagnes','Stratégie & projets en cours','Solutions digitales','Formation & événementiel','Partenariats & transmission','Non listé']},
+  {name:'sector',label:'Secteur (filtre de la page Projets)',type:'select',admin:{description:'Le projet apparaît quand un visiteur choisit ce secteur. Vide : le secteur prévu dans le site est utilisé.'},options:[{label:'Startups',value:'startups'},{label:'Cafés & restaurants',value:'cafes-restaurants'},{label:'Immobilier',value:'immobilier'},{label:'Mode',value:'mode'},{label:'Commerces & services',value:'commerces-services'},{label:'Formation & experts',value:'formation-experts'}]},
   {name:'sortOrder',label:'Ordre d’affichage',type:'number',defaultValue:100},lines('tags','Informations du projet'),
   text('listingDescription','Description de la carte'),text('listingStatus','Statut sur la carte'),
   ...pathOrUpload('cover','coverUpload','Couverture'),...pathOrUpload('logo','logoUpload','Logo'),text('logoAlt','Texte alternatif du logo'),
@@ -105,12 +106,12 @@ async function canAcknowledge(req: PayloadRequest, to: string) {
  return same.totalDocs===0
 }
 const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','email','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
- text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site web'),text('service','Service'),textarea('message','Projet',true),
+ text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site ou réseaux sociaux'),text('service','Service'),textarea('message','Projet',true),
  {name:'status',type:'select',defaultValue:'new',required:true,options:['new','contacted','discussion','converted','closed'],index:true},textarea('notes','Notes internes')
 ],hooks:{beforeChange:[({operation,data})=>operation==='create'?{...data,status:'new'}:data],afterChange:[async ({doc,operation,req})=>{
  if(operation!=='create') return doc
  const recipients = (process.env.CONTACT_TO_EMAILS || 'contact@clevr-agency.com').split(',').map(s=>s.trim()).filter(Boolean)
- await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
+ await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite ou réseaux : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
  if(process.env.CONTACT_ACKNOWLEDGEMENT==='true' && await canAcknowledge(req,doc.email)) await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:ACK_SUBJECT,body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
  return doc
 }]}}

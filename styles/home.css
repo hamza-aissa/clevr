@@ -245,6 +245,11 @@
 .home-kpis dt { color: var(--muted); font-size: 16px; line-height: 1.4; max-width: 22ch; }
 .home-kpis dd { margin: 0; color: var(--green); font-size: clamp(44px, 4.6vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .home-news-card .home-project-title h3 { margin-top: 12px; }
+/* Same card and same lift as on the Actualités page. */
+.home-news-card { padding: 10px 10px 24px; border: 1px solid #1719160c; border-radius: 18px; background: var(--surface-subtle); transition: translate .45s var(--ease), box-shadow .45s var(--ease); }
+.home-news-card:hover, .home-news-card:focus-visible { translate: 0 -8px; box-shadow: 0 28px 48px -22px rgba(23,52,46,.38); }
+.home-news-card > p, .home-news-card > .home-project-title { padding-inline: 10px; }
+@media (prefers-reduced-motion: reduce) { .home-news-card { transition: none; } .home-news-card:hover, .home-news-card:focus-visible { translate: none; } }
 .home-news > .home-text-link { margin-top: 32px; color: var(--green); }
 @media (max-width: 700px) {
   .home-kpis dl { gap: 12px; }

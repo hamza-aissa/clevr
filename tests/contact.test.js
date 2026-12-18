@@ -62,3 +62,18 @@ test('service inquiries preserve the selected need and reject unknown service va
   }
   assert.equal(sent.length, 3);
 });
+
+test('the website field accepts a site without https or a social account, and stays one line', async () => {
+  const sent = [];
+  const handler = createContactHandler({ env, send: async (url, options) => {
+    sent.push(JSON.parse(options.body));
+    return Response.json({ id: 'presence' });
+  } });
+  for (const value of ['monsite.com', 'http://monsite.com', '@clevr.agency', 'Café Porto sur Facebook', 'https://www.instagram.com/clevr.agency/', ' monsite.tn ']) {
+    assert.equal((await handler(request({ ...details, businessWebsite: value }))).status, 200, value);
+    assert.ok(sent.at(-1).text.includes(`Site ou réseaux : ${value.trim()}\n`));
+  }
+  for (const value of ['javascript:alert(1)', ' data:text/html,x', 'monsite.com\r\nBcc: other', 'a'.repeat(301), {}, 12]) {
+    assert.equal((await handler(request({ ...details, businessWebsite: value }))).status, 400);
+  }
+});

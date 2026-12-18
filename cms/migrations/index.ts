@@ -2,6 +2,7 @@ import * as migration_20261216_130708_initial from './20261216_130708_initial';
 import * as migration_20261216_185753_homepage_newsletter from './20261216_185753_homepage_newsletter';
 import * as migration_20261216_185900_agency_copy from './20261216_185900_agency_copy';
 import * as migration_20261218_012910_homepage_media_settings from './20261218_012910_homepage_media_settings';
+import * as migration_20261218_111827_project_sector from './20261218_111827_project_sector';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261218_012910_homepage_media_settings.up,
     down: migration_20261218_012910_homepage_media_settings.down,
-    name: '20261218_012910_homepage_media_settings'
+    name: '20261218_012910_homepage_media_settings',
+  },
+  {
+    up: migration_20261218_111827_project_sector.up,
+    down: migration_20261218_111827_project_sector.down,
+    name: '20261218_111827_project_sector'
   },
 ];

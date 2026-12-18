@@ -6,7 +6,9 @@ import CaseStory from '../../../components/portfolio/case-story.jsx';
 import ProjectEvidence from '../../../components/portfolio/project-evidence.jsx';
 import NextProject from '../../../components/portfolio/next-project.jsx';
 import ProjectInquiry from '../../../components/portfolio/project-inquiry.jsx';
-import { getPublishedProject } from '../../../lib/cms.js';
+import CaseStudyPage from '../../../components/portfolio/case-study-page.jsx';
+import { featuredCases } from '../../../content/featured-cases.js';
+import { getPublishedProject, getPublishedProjects } from '../../../lib/cms.js';
 import { getCaseStudy } from '../../../lib/case-studies.js';
 import styles from '../../../styles/project-detail.module.css';
 import visualStyles from '../../../styles/project-visual.module.css';
@@ -22,6 +24,15 @@ export default async function WorkProjectPage({ params }) {
   const { slug } = await params;
   const project = await getPublishedProject(slug);
   if (!project) notFound();
+  if (Object.hasOwn(featuredCases, slug)) return (
+    <>
+      <SiteHeader />
+      <main id="main-content" className={`page-frame ${styles.page}`} data-page={project.pageKey}>
+        <CaseStudyPage project={project} projects={await getPublishedProjects()} />
+        <SiteFooter variant="project" />
+      </main>
+    </>
+  );
   const story = getCaseStudy(project);
   return (
     <>

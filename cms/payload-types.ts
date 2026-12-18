@@ -266,6 +266,11 @@ export interface Project {
     | 'Formation & événementiel'
     | 'Partenariats & transmission'
     | 'Non listé';
+  /**
+   * Le projet apparaît quand un visiteur choisit ce secteur. Vide : le secteur prévu dans le site est utilisé.
+   */
+  sector?:
+    ('startups' | 'cafes-restaurants' | 'immobilier' | 'mode' | 'commerces-services' | 'formation-experts') | null;
   sortOrder?: number | null;
   tags?:
     | {
@@ -399,14 +404,25 @@ export interface Comment {
   createdAt: string;
 }
 /**
+ * Écrivez à n’importe quelle adresse et suivez les messages envoyés par le site.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "emails".
  */
 export interface Email {
   id: number;
+  /**
+   * Une seule adresse par e-mail.
+   */
   to: string;
   subject: string;
+  /**
+   * Texte simple. Le message part de l’adresse de l’agence, sans signature automatique.
+   */
   body: string;
+  /**
+   * Les réponses du destinataire arriveront à cette adresse.
+   */
   replyTo?: string | null;
   status: 'pending' | 'sending' | 'sent' | 'failed';
   attempts?: number | null;
@@ -645,6 +661,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   headline?: T;
   summary?: T;
   group?: T;
+  sector?: T;
   sortOrder?: T;
   tags?:
     | T
@@ -856,6 +873,31 @@ export interface Homepage {
     three?: (number | null) | Post;
   };
   /**
+   * Les vidéos verticales du carrousel, dans leur ordre d’affichage : la première apparaît à gauche au chargement de la page. Glissez les lignes pour changer l’ordre. Liste vide : la sélection par défaut du site est utilisée.
+   */
+  reels?:
+    | {
+        label: string;
+        src?: string | null;
+        video?: (number | null) | Media;
+        poster?: string | null;
+        posterFile?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Les trois visuels en éventail, de gauche à droite : photos ou vidéos. Liste vide : les visuels par défaut du site sont utilisés.
+   */
+  creations?:
+    | {
+        type: 'image' | 'video';
+        src?: string | null;
+        file?: (number | null) | Media;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Valeurs provisoires à remplacer par vos chiffres validés avant publication.
    */
   metrics?:
@@ -879,6 +921,25 @@ export interface HomepageSelect<T extends boolean = true> {
         one?: T;
         two?: T;
         three?: T;
+      };
+  reels?:
+    | T
+    | {
+        label?: T;
+        src?: T;
+        video?: T;
+        poster?: T;
+        posterFile?: T;
+        id?: T;
+      };
+  creations?:
+    | T
+    | {
+        type?: T;
+        src?: T;
+        file?: T;
+        alt?: T;
+        id?: T;
       };
   metrics?:
     | T

@@ -16,7 +16,7 @@ export const services = [
   },
   {
     id: 'scripts-scenarios', phase: 'preparer', title: 'Scripts & scénarios',
-    benefit: 'Des scripts 100 % sur mesure, écrits pour votre marque.',
+    benefit: 'Des scripts 100 % sur mesure, écrits pour votre marque.',
     description: 'Le hook, le texte et le découpage de chaque vidéo, prêts à tourner.',
     deliverables: ['Les hooks', 'Textes et dialogues', 'Découpage des scènes'],
     cta: 'Demander un devis gratuit',

@@ -5,12 +5,24 @@
 .formPanel h2 { margin-block-end: 24px; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -.03em; }
 .context { margin-block-end: 24px; color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); }
 .context a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
-.methods { display: flex; flex-direction: column; align-items: start; gap: 4px; grid-column: 1; padding-block-start: 24px; border-block-start: 1px solid var(--line-dark); }
-.methods a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.6; color: var(--green); overflow-wrap: anywhere; }
-.methods a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.details { grid-column: 1; }
+.details h2 { margin-block-end: 16px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
+.details ul { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--line-dark); }
+.details li { border-block-end: 1px solid var(--line-dark); }
+.details li > a { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 18px; align-items: center; padding-block: 18px; transition: padding-inline-start .35s var(--ease); }
+.details li > a:hover { padding-inline-start: 8px; }
+.details li > a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 12px; }
+.icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface-accent); color: var(--green); transition: background .25s, color .25s; }
+.details li > a:hover .icon { background: var(--green); color: var(--surface); }
+.details li > a > span:last-child > :not(:global(.sr-only)) { display: block; }
+.details small { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.details strong { font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.details strong + span { margin-block-start: 2px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.delay { display: flex; align-items: center; gap: 10px; margin-block-start: 20px; color: var(--green); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.delay > svg { flex: none; }
 @media (max-width: 900px) {
   .intro { grid-template-columns: minmax(0,1fr); gap: 32px; padding-block: 128px 48px; }
-  .formPanel, .methods { grid-column: auto; grid-row: auto; }
+  .formPanel, .details { grid-column: auto; grid-row: auto; }
   .copy > p { max-width: 60ch; }
 }
 @media (max-width: 600px) {
