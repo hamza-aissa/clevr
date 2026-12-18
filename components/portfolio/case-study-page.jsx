@@ -21,7 +21,8 @@ export default function CaseStudyPage({ project, projects }) {
   const reels = videos.filter(item => !wide(item));
   const films = videos.filter(wide);
   const alone = list => images.length > 0 && list.length === 1;
-  const groups = [
+  // Few videos and no photo: everything fits on one row.
+  const groups = !images.length && videos.length < 4 ? [{ title: 'Les vidéos.', items: [...reels, ...films] }] : [
     { title: 'Les vidéos.', items: alone(reels) ? [] : reels },
     { title: 'Les photos.', items: [...(alone(reels) ? reels : []), ...images, ...(alone(films) ? films : [])] },
     { title: reels.length ? 'Au format paysage.' : 'Les interviews.', items: alone(films) ? [] : films },
