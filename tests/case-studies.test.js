@@ -36,9 +36,9 @@ test('every project has a selected narrative, a takeaway and a relevant contact 
 
 test('Nexus retains every screen with distinct descriptions after curation', () => {
   const section = getProject('le-scandinave').sections.find(section => section.heading === 'L’application Nexus.');
-  const screens = [...section.items, ...section.more.items];
-  assert.equal(section.items.length, 2);
+  const screens = section.items;
   assert.equal(screens.length, 5);
+  assert.match(screens[0].src, /tableau-de-bord/);
   assert.equal(new Set(screens.map(item => item.src)).size, 5);
   assert.equal(new Set(screens.map(item => item.alt)).size, 5);
   assert.equal(new Set(screens.map(item => item.caption)).size, 5);

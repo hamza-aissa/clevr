@@ -63,10 +63,10 @@ export const projectVisuals = {
     kind: 'screens', color: '#174c38', tint: '#dcece4', word: 'Du salon à l’application.',
     title: 'Une interface se comprend par ce qu’elle permet de faire.',
     slides: [
-      slide('Les services', 'Choisir ce qui a été réalisé.', 'La sélection des services du salon se fait dans une vue dédiée, au sein du parcours de revenu.', 'img-0344.webp'),
-      slide('Les dépenses', 'Renseigner une dépense.', 'Le formulaire réunit le montant, la catégorie et la date de la dépense.', 'img-0345.webp'),
-      slide('Les revenus', 'Enregistrer un revenu.', 'Le choix du service, le paiement et la date structurent la saisie.', 'img-0343.webp'),
-      slide('Les crédits', 'Relier un crédit à un client.', 'La vue Kridi associe le service, le client et la date dans un même formulaire.', 'img-0346.webp'),
+      slide('Le tableau de bord', 'Voir la journée d’un coup d’œil.', 'Revenu net, espèces et carte, par salon et par personne.', 'tableau-de-bord.webp'),
+      slide('Les finances', 'Comprendre le mois.', 'Revenu, profit net, marge et ticket moyen sur une même page.', 'finances.webp'),
+      slide('L’ajout', 'Saisir en quelques secondes.', 'Un revenu, une dépense ou un crédit, au pavé numérique.', 'ajouter.webp'),
+      slide('Les enregistrements', 'Retrouver chaque opération.', 'La liste de la semaine, filtrée par personne.', 'enregistrements.webp'),
     ],
   },
   archigora: {

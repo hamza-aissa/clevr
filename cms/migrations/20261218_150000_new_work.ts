@@ -7,6 +7,48 @@ type Item = { type: string; src: string; poster?: string; caption?: string; alt?
 type Section = { heading: string; items: Item[] }
 type Update = { slug: string; sections: Section[]; previousStatus?: string; text?: Record<string, unknown> }
 
+// The Nexus screens are replaced as a whole: new captures, in a chosen order.
+const nexusScreens: Section = {
+  "heading": "L’application Nexus.",
+  "items": [
+    {
+      "type": "image",
+      "src": "/content/portfolio/nexus/tableau-de-bord.webp",
+      "alt": "Le tableau de bord de Nexus : revenu net du jour, espèces et carte",
+      "caption": "Le tableau de bord",
+      "label": "Le tableau de bord"
+    },
+    {
+      "type": "image",
+      "src": "/content/portfolio/nexus/finances.webp",
+      "alt": "La page Insight de Nexus : revenu, profit net, marge et ticket moyen",
+      "caption": "Les finances",
+      "label": "Les finances"
+    },
+    {
+      "type": "image",
+      "src": "/content/portfolio/nexus/ajouter.webp",
+      "alt": "Le formulaire de Nexus pour ajouter un revenu, une dépense ou un crédit",
+      "caption": "Ajouter une transaction",
+      "label": "Ajouter une transaction"
+    },
+    {
+      "type": "image",
+      "src": "/content/portfolio/nexus/enregistrements.webp",
+      "alt": "La liste des enregistrements de la semaine dans Nexus",
+      "caption": "Les enregistrements",
+      "label": "Les enregistrements"
+    },
+    {
+      "type": "image",
+      "src": "/content/portfolio/nexus/evolution.webp",
+      "alt": "Les graphiques de Nexus : chiffre d’affaires et dépenses par catégorie",
+      "caption": "L’évolution du chiffre d’affaires",
+      "label": "L’évolution du chiffre d’affaires"
+    }
+  ]
+}
+
 const create: Record<string, unknown>[] = [
   {
     "slug": "defensy",
@@ -826,6 +868,12 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       const index = sections.findIndex((section: any) => section.heading === heading)
       if (index < 0) sections.push({ type: 'deliverables', heading, items: missing })
       else sections[index] = { ...sections[index], items: [...(sections[index].items ?? []), ...missing] }
+    }
+    if (update.slug === 'le-scandinave') {
+      const index = sections.findIndex((section: any) => section.heading === nexusScreens.heading)
+      const section = { type: 'deliverables', heading: nexusScreens.heading, paragraphs: index < 0 ? [] : sections[index].paragraphs, items: nexusScreens.items }
+      if (index < 0) sections.push(section)
+      else sections[index] = section
     }
     const text = update.text && project.listingStatus === update.previousStatus ? update.text : {}
     await payload.update({ collection: 'projects', id: project.id, data: { ...text, sections } as never, req })

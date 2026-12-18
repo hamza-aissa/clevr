@@ -1,4 +1,9 @@
 export const projectMediaDimensions = {
+  "/content/portfolio/nexus/tableau-de-bord.webp": { "width": 654, "height": 1336 },
+  "/content/portfolio/nexus/finances.webp": { "width": 654, "height": 1336 },
+  "/content/portfolio/nexus/ajouter.webp": { "width": 654, "height": 1336 },
+  "/content/portfolio/nexus/enregistrements.webp": { "width": 654, "height": 1336 },
+  "/content/portfolio/nexus/evolution.webp": { "width": 654, "height": 1336 },
   "/content/portfolio/archigora/reel-2-poster.jpg": { "width": 720, "height": 1280 },
   "/content/portfolio/archigora/reel-ads-poster.jpg": { "width": 720, "height": 1280 },
   "/content/portfolio/asia/25-ans-complet-poster.jpg": { "width": 720, "height": 1280 },
@@ -76,26 +81,6 @@ export const projectMediaDimensions = {
   "/content/portfolio/apex/final-apex-expo-poster.jpg": {
     "width": 720,
     "height": 1280
-  },
-  "/content/portfolio/nexus/img-0342.webp": {
-    "width": 830,
-    "height": 1800
-  },
-  "/content/portfolio/nexus/img-0343.webp": {
-    "width": 830,
-    "height": 1800
-  },
-  "/content/portfolio/nexus/img-0344.webp": {
-    "width": 830,
-    "height": 1800
-  },
-  "/content/portfolio/nexus/img-0345.webp": {
-    "width": 830,
-    "height": 1800
-  },
-  "/content/portfolio/nexus/img-0346.webp": {
-    "width": 830,
-    "height": 1800
   },
   "/content/portfolio/first-step/12-milliards-video-100k-lac-poster.jpg": {
     "width": 720,

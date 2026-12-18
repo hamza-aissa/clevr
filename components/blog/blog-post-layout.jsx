@@ -7,7 +7,7 @@ import BlogHero from './blog-hero.jsx';
 import BlogAuthor from './blog-author.jsx';
 import { formatBlogDate, getTopicId } from '../../lib/blog.js';
 import styles from '../../styles/blog.module.css';
-import ResponsiveImage from '../ui/responsive-image.jsx';
+import ArticleCover from './article-cover.jsx';
 
 export default function BlogPostLayout({ posts }) {
   const [filter, setFilter] = useState({ category: 'all', tag: '' });
@@ -63,11 +63,7 @@ export default function BlogPostLayout({ posts }) {
             initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }}
             transition={{ duration: reduced ? 0 : .35, delay: index * .04, ease: [.16, 1, .3, 1] }}>
             <Link className={styles.cardLink} href={`/blog/${post.slug}`} aria-labelledby={`${id}-${post.slug}`}>
-              <span className={styles.cardImage} style={{ background: post.imageBackground }}>
-                <ResponsiveImage src={post.image} alt={post.imageAlt} width={640} height={426} loading="lazy" decoding="async"
-                  sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 420px"
-                  style={{ objectFit: post.imageFit, objectPosition: post.imagePosition, padding: post.imageFit === 'contain' ? '48px' : undefined }} />
-              </span>
+              <span className={styles.cardImage}><ArticleCover post={post} eager={index < 3} sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 420px" /></span>
               <div className={styles.cardContent}>
                 <span className={styles.cardMeta}><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time><span aria-hidden="true">·</span><span>{post.readingMinutes} min de lecture</span></span>
                 <span className={styles.cardCategory}>{post.category}</span>

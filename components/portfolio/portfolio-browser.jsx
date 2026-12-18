@@ -140,7 +140,7 @@ function Websites({ items }) {
       </div>
       {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
       {screens.length > 0 && <>
-        <p className={styles.screensTitle}>Son application de gestion, Nexus.</p>
+        <p className={styles.screensTitle}>Son application de gestion, Nexus. <span>Données de démonstration.</span></p>
         <ul className={styles.screens}>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 30vw, 220px" /></li>)}</ul>
       </>}
     </article>;

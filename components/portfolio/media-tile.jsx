@@ -180,7 +180,7 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
 
   const playing = phase !== 'closed' || preview;
   return (
-    <div className={styles.tile} ref={tile} data-phase={phase === 'closed' ? undefined : phase} data-named={showName || undefined}
+    <div className={styles.tile} ref={tile} data-phase={phase === 'closed' ? undefined : phase} data-named={showName || undefined} data-phone={item.src.includes('/nexus/') || undefined}
       style={natural ? { aspectRatio: item.width && item.height ? `${item.width} / ${item.height}` : '4 / 5' } : undefined}
       onPointerEnter={enter} onPointerLeave={leave}>
       <div className={styles.stage} style={box ?? undefined} role={open ? 'group' : undefined} aria-label={open ? item.project : undefined}>

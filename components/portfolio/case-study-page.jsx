@@ -79,7 +79,7 @@ export default function CaseStudyPage({ project, projects }) {
       <div className={styles.heading}><p>Les réalisations</p><h2 id="case-media">{study.mediaTitle}</h2></div>
       {site && <div className={styles.site}><SiteWindow site={site} name={project.name} /><p>{site.description}</p></div>}
       {site
-        ? <><Gallery items={videos} /><Gallery items={images} className={styles.mixed} /></>
+        ? <><Gallery items={videos} /><Gallery items={images} className={styles.mixed} />{images.length > 0 && <p className={styles.demo}>Captures de Nexus avec des données de démonstration.</p>}</>
         : <>
           <Gallery items={videos.filter(item => !wide(item))} />
           {images.length > 0 && <ul className={styles.photos}>{images.map(item => <li key={item.src}><MediaTile item={item} natural showName={false} showLink={false} sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>}
