@@ -245,6 +245,10 @@
 .home-kpis dt { color: var(--muted); font-size: 16px; line-height: 1.4; max-width: 22ch; }
 .home-kpis dd { margin: 0; color: var(--green); font-size: clamp(44px, 4.6vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .home-news-card .home-project-title h3 { margin-top: 12px; }
+/* Client logo on the green or white Clevr background. */
+.home-news-cover { display: grid; place-items: center; background-position: center; background-size: cover; }
+.home-news-cover[data-tone=clair] { box-shadow: inset 0 0 0 1px rgba(23,25,22,.08); }
+.home-news-card .home-news-cover > img { width: 62%; height: 46%; object-fit: contain; object-position: center; filter: none; }
 /* Same card and same lift as on the Actualités page. */
 .home-news-card { padding: 10px 10px 24px; border: 1px solid #1719160c; border-radius: 18px; background: var(--surface-subtle); transition: translate .45s var(--ease), box-shadow .45s var(--ease); }
 .home-news-card:hover, .home-news-card:focus-visible { translate: 0 -8px; box-shadow: 0 28px 48px -22px rgba(23,52,46,.38); }
