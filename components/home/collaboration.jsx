@@ -9,24 +9,28 @@ import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
 import styles from '../../styles/collaboration.module.css';
 
 const steps = [
-  { title: 'On échange.', copy: 'Votre activité, vos objectifs, votre besoin.', Icon: ChatsCircleIcon },
-  { title: 'On cadre.', copy: 'Les formats, le périmètre, la direction.', Icon: FrameCornersIcon },
-  { title: 'On crée.', copy: 'Des contenus pensés pour vos canaux.', Icon: VideoCameraIcon },
+  { title: 'On écoute.', copy: 'Votre activité, vos clients, vos objectifs.', Icon: ChatsCircleIcon },
+  { title: 'On cadre.', copy: 'Formats, devis gratuit, planning.', Icon: FrameCornersIcon },
+  { title: 'On crée.', copy: 'Script, tournage, montage, publication.', Icon: VideoCameraIcon },
 ];
-const photos = [
-  { src: '/content/portfolio/landalucci/case-study/qamraya-scene.jpg', alt: 'Une scène du film Qamraya pour Landalucci' },
-  { src: '/content/portfolio/first-step/bts-pain-poster.jpg', alt: 'Une image du contenu First Step Immobilière' },
+// Fanned "contact sheet" of three projects; the whole panel opens /work.
+// Default visuals, used when the CMS list "Visuels de « Voir nos créations »" is empty.
+const defaultCreations = [
+  { type: 'image', src: '/content/portfolio/darkafe/reel-2-a-la-maison-poster.jpg', alt: '' },
+  { type: 'image', src: '/content/portfolio/remember-me/dsc00422.webp', alt: '' },
+  { type: 'image', src: '/content/portfolio/archigora/reel-ads-poster.jpg', alt: '' },
 ];
 const ease = [.16, 1, .3, 1];
 
-export default function Collaboration() {
+export default function Collaboration({ creations }) {
+  const photos = creations?.length ? creations : defaultCreations;
   const id = useId();
   const panelId = `${id}-visual`;
   const stepId = index => `${id}-step-${index}`;
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
   return <section className="home-section home-wrap" aria-labelledby={`${id}-title`}>
-    <h2 id={`${id}-title`} className={styles.heading}>Un projet ensemble.<br />Un cadre clair.</h2>
+    <h2 id={`${id}-title`} className={styles.heading}>Comment nous<br />travaillons.</h2>
     <div className={styles.workspace}>
       <div className={styles.tabs} role="tablist" aria-orientation="vertical" aria-label="Les étapes de notre collaboration">
         {steps.map(({ title, copy, Icon }, i) => <button key={title} id={stepId(i)} type="button" role="tab" tabIndex={active === i ? 0 : -1} aria-selected={active === i} aria-controls={panelId} onClick={() => setActive(i)} onKeyDown={event => {
@@ -48,16 +52,20 @@ export default function Collaboration() {
               <ChatsCircleIcon size={52} weight="duotone" aria-hidden="true" />
               <div className={styles.question}>Qu’aimeriez-vous<br />faire comprendre ?</div>
               <div className={styles.answer}>Notre savoir-faire.<br />Et ce qui nous rend différents.</div>
-              <p>Tout commence par vous écouter.</p>
             </div> : active === 1 ? <div className={styles.brief}>
               <FrameCornersIcon size={40} weight="duotone" aria-hidden="true" />
-              <h3>Une direction partagée.</h3>
-              {['Un objectif précis', 'Des formats adaptés', 'Un périmètre défini ensemble'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{text}</div>)}
+              <h3>Un cadre clair.</h3>
+              {['Un objectif précis', 'Les formats choisis', 'Un devis gratuit'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{text}</div>)}
               <div className={styles.formats}><span>Film</span><span>Reels</span><span>Photo</span></div>
-            </div> : <div className={styles.deliverables}>
-              <div className={styles.deliverableImages}>{photos.map(photo => <img key={photo.src} src={photo.src} alt={photo.alt} width="220" height="260" loading="lazy" />)}</div>
-              <h3>Prêts à prendre leur place.</h3><p>Le bon contenu. Au bon format.</p>
-            </div>}
+            </div> : <a className={styles.creations} href="/work">
+              <span className={styles.fan} aria-hidden="true">{photos.map(photo => photo.type === 'video'
+                ? <video key={photo.src} src={photo.src} width="220" height="290" muted loop autoPlay playsInline preload="metadata" />
+                : <img key={photo.src} src={photo.src} alt="" width="220" height="290" loading="lazy" decoding="async" />)}</span>
+              <span className={styles.creationsText}>
+                <span className={styles.creationsKicker}>Reels · Films · Photos</span>
+                <span className={styles.creationsTitle}>Voir nos créations <span aria-hidden="true">→</span></span>
+              </span>
+            </a>}
           </motion.div>
         </AnimatePresence>
       </div>

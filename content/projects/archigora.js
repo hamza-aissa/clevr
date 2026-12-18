@@ -6,13 +6,13 @@ export default {
     "description": "Une marketplace, deux publics à réunir. Stratégie · Scripting · Vidéo"
   },
   "name": "Archigora",
-  "headline": "Une marketplace, deux publics à réunir.",
+  "headline": "Une marketplace qui parle aux futurs architectes.",
   "tags": [
-    "Production en cours",
+    "Premiers reels réalisés",
     "Depuis octobre 2026",
     "Stratégie · Scripting · Vidéo"
   ],
-  "summary": "Archigora met en relation des étudiants en architecture préqualifiés avec des agences, pour des micro-missions rémunérées. Le défi de communication consiste à expliquer ce fonctionnement sans le rendre abstrait, en tenant compte de deux publics différents.",
+  "summary": "Archigora met en relation des étudiants en architecture et des agences, autour de missions courtes et rémunérées. Clevr a écrit, tourné et monté ses premiers reels.",
   "brand": {
     "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
@@ -21,8 +21,8 @@ export default {
     }
   },
   "paragraphs": [
-    "Archigora met en relation des étudiants en architecture préqualifiés avec des agences, pour des micro-missions rémunérées. Le défi de communication consiste à expliquer ce fonctionnement sans le rendre abstrait, en tenant compte de deux publics différents.",
-    "Clevr travaille sur la compréhension de l’offre, la marque et la stratégie de contenu, puis sur leur traduction en vidéos courtes. Les documents distinguent le point de vue des étudiants de celui des agences. Cette double lecture guide l’écriture : chaque contenu doit rendre l’offre compréhensible pour le public auquel il s’adresse. Un dossier de scripts pour quatre vidéos a été préparé. La production reste en cours, avec une partie des vidéos en montage."
+    "Archigora met en relation des étudiants en architecture et des agences, autour de missions courtes et rémunérées. Clevr a écrit, tourné et monté ses premiers reels.",
+    "Les scripts partent de ce que vivent les étudiants : la théorie apprise à l’école et l’expérience que demande le métier."
   ],
   "sections": [
     {
@@ -30,6 +30,29 @@ export default {
       "heading": "Le cadre de la mission.",
       "paragraphs": [
         "Archigora, anciennement Archinest."
+      ]
+    },
+    {
+      "type": "deliverables",
+      "heading": "Les vidéos.",
+      "paragraphs": [],
+      "items": [
+        {
+          "type": "video",
+          "src": "/content/portfolio/archigora/reel-ads.mp4",
+          "poster": "/content/portfolio/archigora/reel-ads-poster.jpg",
+          "label": "Archigora — la publicité",
+          "caption": "Archigora — la publicité",
+          "alt": "Une jeune femme face caméra, sur fond bleu"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/archigora/reel-2.mp4",
+          "poster": "/content/portfolio/archigora/reel-2-poster.jpg",
+          "label": "Archigora — théorie ou pratique ?",
+          "caption": "Archigora — théorie ou pratique ?",
+          "alt": "Une jeune femme explique Archigora face caméra"
+        }
       ]
     }
   ],
@@ -39,8 +62,8 @@ export default {
   },
   "listing": {
     "name": "Archigora",
-    "description": "Une marketplace, deux publics à réunir.",
-    "status": "Production en cours",
+    "description": "Deux reels pour expliquer la plateforme et lancer la liste d’attente.",
+    "status": "Premiers reels réalisés",
     "brand": {
       "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {

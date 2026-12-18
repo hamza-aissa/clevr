@@ -1,7 +1,9 @@
+import { projectResults } from '../content/project-results.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { projects, getProject } from '../lib/projects.js';
+import { featuredCases } from '../content/featured-cases.js';
 import { getCaseStudy } from '../lib/case-studies.js';
 import { projectMediaDimensions } from '../content/project-media-dimensions.js';
 
@@ -21,22 +23,22 @@ test('every project has a case-study path without repeating its opening story', 
 
 test('every project has a selected narrative, a takeaway and a relevant contact invitation', () => {
   for (const project of projects) {
+    // Projects with a full page carry their own narrative in content/featured-cases.js.
+    if (featuredCases[project.slug]) continue;
     const story = getCaseStudy(project);
     assert.ok(story.decisions.length >= 2, `${project.slug} needs an explanation of its choices`);
     assert.ok(story.takeaway.delivered, `${project.slug} needs a concrete takeaway`);
     assert.notEqual(story.cta.title, 'Vous avez un projet à construire ?', project.slug);
   }
-  assert.match(getCaseStudy(getProject('electroshop')).takeaway.status, /Préparation/);
   assert.match(getCaseStudy(getProject('melkart')).takeaway.status, /préparation/);
-  assert.match(getCaseStudy(getProject('forum-orientation-oit')).takeaway.note, /personnelle/);
   assert.match(getCaseStudy(getProject('le-cercle-ibiza')).challenge.paragraphs.join(' '), /stratégie et la direction créative/);
 });
 
 test('Nexus retains every screen with distinct descriptions after curation', () => {
   const section = getProject('le-scandinave').sections.find(section => section.heading === 'L’application Nexus.');
-  const screens = [...section.items, ...section.more.items];
-  assert.equal(section.items.length, 2);
+  const screens = section.items;
   assert.equal(screens.length, 5);
+  assert.match(screens[0].src, /tableau-de-bord/);
   assert.equal(new Set(screens.map(item => item.src)).size, 5);
   assert.equal(new Set(screens.map(item => item.alt)).size, 5);
   assert.equal(new Set(screens.map(item => item.caption)).size, 5);
@@ -60,16 +62,20 @@ test('the Landalucci pilot connects its decisions to existing film stills and pr
   assert.match(story.takeaway.note, /ne sont pas documentés/);
 });
 
-test('draft results stay explicitly provisional and match each project’s work', () => {
+test('draft results stay explicitly provisional and are never shown on a project page', () => {
   for (const project of projects) {
-    const { results } = getCaseStudy(project);
-    assert.equal(results.isPlaceholder, true, project.slug);
-    assert.equal(results.period, null, 'Draft figures must not imply a real measurement period');
-    assert.equal(results.source, null, 'Draft figures must not imply a verified source');
-    assert.equal(results.metrics.length, 3, project.slug);
-    for (const metric of results.metrics) assert.ok(metric.value && metric.label && metric.detail);
+    const draft = projectResults[project.slug];
+    if (!draft) { assert.equal(getCaseStudy(project).results, undefined); continue; }
+    assert.equal(draft.isPlaceholder, true, project.slug);
+    assert.equal(draft.period, null, 'Draft figures must not imply a real measurement period');
+    assert.equal(draft.source, null, 'Draft figures must not imply a verified source');
+    assert.equal(draft.metrics.length, 3, project.slug);
+    for (const metric of draft.metrics) assert.ok(metric.value && metric.label && metric.detail);
+    const story = getCaseStudy(project);
+    assert.equal(story.results, undefined, `${project.slug}: invented figures must stay hidden`);
+    assert.equal(story.resultEvidence, null, `${project.slug}: example dashboards must stay hidden`);
   }
-  assert.match(getCaseStudy(getProject('le-scandinave')).results.metrics[0].label, /semaine/);
-  assert.match(getCaseStudy(getProject('melkart')).results.metrics[0].label, /formés/);
-  assert.match(getCaseStudy(getProject('landalucci')).results.metrics[0].label, /Vues/);
+  assert.match(projectResults['le-scandinave'].metrics[0].label, /semaine/);
+  assert.match(projectResults.melkart.metrics[0].label, /formés/);
+  assert.match(projectResults.landalucci.metrics[0].label, /Vues/);
 });

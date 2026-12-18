@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { timingSafeEqual } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
-import { buildConfig, type Access, type CollectionConfig, type GlobalConfig, type Field } from 'payload'
+import { buildConfig, type Access, type CollectionConfig, type GlobalConfig, type Field, type PayloadRequest, type Where } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -51,6 +51,7 @@ const Projects: CollectionConfig = {
  slug:'projects',labels:{singular:'Projet',plural:'Projets'},admin:{group:'Contenu',useAsTitle:'name',defaultColumns:['name','status','group','sortOrder']},access:editorialAccess,
  fields:[slug(),status(),text('name','Nom du projet',true),text('headline','Accroche',true),textarea('summary','Résumé',true),
   {name:'group',label:'Catégorie dans la liste',type:'select',required:true,defaultValue:'Contenus & campagnes', options:['Contenus & campagnes','Stratégie & projets en cours','Solutions digitales','Formation & événementiel','Partenariats & transmission','Non listé']},
+  {name:'sector',label:'Secteurs (filtres de la page Projets)',type:'select',hasMany:true,admin:{description:'Le projet apparaît quand un visiteur choisit l’un de ces secteurs. Vide : le secteur prévu dans le site est utilisé.'},options:[{label:'Startups',value:'startups'},{label:'Cafés & restaurants',value:'cafes-restaurants'},{label:'Immobilier',value:'immobilier'},{label:'Mode',value:'mode'},{label:'Commerces & services',value:'commerces-services'},{label:'Événements',value:'evenements'},{label:'Formation & experts',value:'formation-experts'}]},
   {name:'sortOrder',label:'Ordre d’affichage',type:'number',defaultValue:100},lines('tags','Informations du projet'),
   text('listingDescription','Description de la carte'),text('listingStatus','Statut sur la carte'),
   ...pathOrUpload('cover','coverUpload','Couverture'),...pathOrUpload('logo','logoUpload','Logo'),text('logoAlt','Texte alternatif du logo'),
@@ -68,19 +69,50 @@ const Projects: CollectionConfig = {
   {name:'original',type:'json',admin:{hidden:true},access:{create:()=>false,update:()=>false}}
  ]
 }
-const Emails: CollectionConfig = {slug:'emails',labels:{singular:'Email',plural:'Emails'},admin:{group:'Activité',useAsTitle:'subject',defaultColumns:['subject','status','to','attempts','createdAt']},access:{read:staff,create:()=>false,update:staff,delete:staff},fields:[
- text('to','Destinataire',true),text('subject','Objet',true),textarea('body','Message',true),text('replyTo','Répondre à'),
- {name:'status',type:'select',required:true,defaultValue:'pending',options:['pending','sending','sent','failed'],index:true},
- {name:'attempts',type:'number',defaultValue:0}, {name:'nextAttemptAt',type:'date'}, {name:'sentAt',type:'date'},textarea('lastError','Dernière erreur')
+const emailAddress = (value: unknown) => typeof value==='string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+// Message fields are written once: afterwards the record is the history of what was sent.
+const emailField = (name:string,label:string,options:{type?:'text'|'textarea';required?:boolean;address?:boolean;description?:string;defaultValue?:string}={}): Field => ({
+ name,label,type:options.type??'text',required:options.required??false,maxLength:options.type==='textarea'?12000:500,...(options.defaultValue?{defaultValue:()=>options.defaultValue}:{}),
+ access:{update:()=>false},admin:{description:options.description},
+ ...(options.address?{
+  validate:(value:unknown)=>(!value&&!options.required)||emailAddress(value)||'Saisissez une seule adresse e-mail valide.',
+  hooks:{beforeValidate:[({value}:{value?:unknown})=>typeof value==='string'?value.trim():value]}
+ }:{})
+} as Field)
+const Emails: CollectionConfig = {slug:'emails',labels:{singular:'E-mail',plural:'E-mails'},
+ admin:{group:'Activité',useAsTitle:'subject',defaultColumns:['subject','status','to','attempts','createdAt'],description:'Écrivez à n’importe quelle adresse et suivez les messages envoyés par le site.',components:{edit:{SaveButton:'./components/SendEmailButton#default'}}},
+ access:{read:staff,create:staff,update:staff,delete:staff},disableDuplicate:true,
+ hooks:{beforeChange:[({data,operation})=>operation==='create'?{...data,status:'pending',attempts:0,nextAttemptAt:null,sentAt:null,lastError:''}:data]},
+ fields:[
+ {name:'delivery',type:'ui',admin:{components:{Field:'./components/EmailDelivery#default'}}},
+ emailField('to','Destinataire',{required:true,address:true,description:'Une seule adresse par e-mail.'}),
+ emailField('subject','Objet',{required:true}),
+ emailField('body','Message',{type:'textarea',required:true,description:'Texte simple. Le message part de l’adresse de l’agence, sans signature automatique.'}),
+ emailField('replyTo','Répondre à',{address:true,defaultValue:'contact@clevr-agency.com',description:'Les réponses du destinataire arriveront à cette adresse.'}),
+ // Delivery state is managed by the worker and shown by the EmailDelivery component. It is hidden with
+ // CSS because an admin condition would make the column optional and require a migration.
+ {name:'status',label:'Statut',type:'select',required:true,defaultValue:'pending',options:[{label:'En attente',value:'pending'},{label:'Envoi en cours',value:'sending'},{label:'Envoyé',value:'sent'},{label:'Échec',value:'failed'}],index:true,admin:{className:'clevr-internal'}},
+ {name:'attempts',label:'Essais',type:'number',defaultValue:0,admin:{className:'clevr-internal'}}, {name:'nextAttemptAt',type:'date',admin:{className:'clevr-internal'}}, {name:'sentAt',label:'Envoyé le',type:'date',admin:{className:'clevr-internal'}},
+ {name:'lastError',label:'Dernière erreur',type:'textarea',maxLength:12000,admin:{className:'clevr-internal'}}
 ]}
+const ACK_SUBJECT = 'Votre demande a bien été reçue — Clevr'
+// Anyone can type somebody else's address in the form: send at most one acknowledgement per
+// address per day, and 30 per day overall, so the site cannot be used to flood third parties.
+async function canAcknowledge(req: PayloadRequest, to: string) {
+ const recent: Where[] = [{subject:{equals:ACK_SUBJECT}},{createdAt:{greater_than:new Date(Date.now()-86400000).toISOString()}}]
+ const total=await req.payload.count({collection:'emails',req,where:{and:recent}})
+ if(total.totalDocs>=30) return false
+ const same=await req.payload.count({collection:'emails',req,where:{and:[...recent,{to:{equals:to}}]}})
+ return same.totalDocs===0
+}
 const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','email','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
- text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site web'),text('service','Service'),textarea('message','Projet',true),
+ text('name','Nom',true),{name:'email',type:'email',required:true},text('businessWebsite','Site ou réseaux sociaux'),text('service','Service'),textarea('message','Projet',true),
  {name:'status',type:'select',defaultValue:'new',required:true,options:['new','contacted','discussion','converted','closed'],index:true},textarea('notes','Notes internes')
 ],hooks:{beforeChange:[({operation,data})=>operation==='create'?{...data,status:'new'}:data],afterChange:[async ({doc,operation,req})=>{
  if(operation!=='create') return doc
  const recipients = (process.env.CONTACT_TO_EMAILS || 'contact@clevr-agency.com').split(',').map(s=>s.trim()).filter(Boolean)
- await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
- if(process.env.CONTACT_ACKNOWLEDGEMENT==='true') await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:'Votre demande a bien été reçue — Clevr',body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
+ await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nService : ${doc.service||'À définir'}\nSite ou réseaux : ${doc.businessWebsite||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
+ if(process.env.CONTACT_ACKNOWLEDGEMENT==='true' && await canAcknowledge(req,doc.email)) await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:ACK_SUBJECT,body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
  return doc
 }]}}
 const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentaire',plural:'Commentaires'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','postSlug','status','createdAt']},access:{read:staffOrService,create:staffOrService,update:staff,delete:staff},fields:[
@@ -91,8 +123,19 @@ const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentair
 const Homepage: GlobalConfig = {
  slug:'homepage',label:'Page d’accueil',admin:{group:'Contenu'},access:{read:staffOrService,update:staff},
  fields:[
-  {name:'featuredArticles',label:'Les trois articles à la une',type:'group',admin:{description:'Choisissez trois articles publiés distincts, dans leur ordre d’affichage.'},fields:
+  {name:'featuredArticles',label:'Actualités : les trois articles à la une',type:'group',admin:{description:'Choisissez trois articles publiés distincts, dans leur ordre d’affichage.'},fields:
    ['one','two','three'].map((name,index)=>({name,label:'Article '+(index+1),type:'relationship' as const,relationTo:'posts' as const,filterOptions:{status:{equals:'published'}}}))},
+  {name:'reels',label:'Carrousel « Nos dernières réalisations »',type:'array',maxRows:24,
+   admin:{initCollapsed:true,description:'Les vidéos verticales du carrousel, dans leur ordre d’affichage : la première apparaît à gauche au chargement de la page. Glissez les lignes pour changer l’ordre. Liste vide : la sélection par défaut du site est utilisée.'},
+   fields:[text('label','Nom affiché sur la vidéo',true),
+    asset('src','Vidéo (chemin existant /content/…)'),
+    {name:'video',label:'Vidéo (nouveau fichier)',type:'upload',relationTo:'media',filterOptions:{mimeType:{contains:'video'}}},
+    asset('poster','Image de couverture (chemin existant, facultatif)'),
+    {name:'posterFile',label:'Image de couverture (nouveau fichier, facultatif)',type:'upload',relationTo:'media',filterOptions:{mimeType:{contains:'image'}}}]},
+  {name:'creations',label:'Visuels de « Voir nos créations »',type:'array',maxRows:3,
+   admin:{initCollapsed:true,description:'Les trois visuels en éventail, de gauche à droite : photos ou vidéos. Liste vide : les visuels par défaut du site sont utilisés.'},
+   fields:[{name:'type',label:'Type',type:'select',required:true,defaultValue:'image',options:[{label:'Photo',value:'image'},{label:'Vidéo',value:'video'}]},
+    asset('src','Fichier (chemin existant /content/…)'),upload('file','Fichier (nouveau)'),text('alt','Description')]},
   {name:'metrics',label:'Chiffres clés',type:'array',minRows:3,maxRows:3,fields:[text('value','Chiffre',true),text('label','Libellé',true)],defaultValue:[
    {value:'18',label:'Clients accompagnés'},
    {value:'+240 %',label:'Croissance obtenue avec nos clients'},
@@ -102,6 +145,10 @@ const Homepage: GlobalConfig = {
  ],hooks:{beforeValidate:[({data})=>{
   const picks=Object.values(data?.featuredArticles??{}).filter(Boolean).map(value=>typeof value==='object'&&value!==null&&'id' in value?value.id:value)
   if(new Set(picks).size!==picks.length)throw new Error('Choisissez trois articles distincts.')
+  const missing=(rows:unknown,fileKey:string)=>Array.isArray(rows)?rows.findIndex(row=>!row?.src&&!row?.[fileKey]):-1
+  const reel=missing(data?.reels,'video'),creation=missing(data?.creations,'file')
+  if(reel>=0)throw new Error('Carrousel, ligne '+(reel+1)+' : choisissez une vidéo (chemin existant ou nouveau fichier).')
+  if(creation>=0)throw new Error('Voir nos créations, ligne '+(creation+1)+' : choisissez un fichier.')
   return data
  }]}
 }

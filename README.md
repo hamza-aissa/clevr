@@ -153,11 +153,25 @@ will remain safely stored. Turn on `CONTACT_ACKNOWLEDGEMENT=true` to queue
 an optional confirmation email to the prospect. No real emails are sent by
 the automated tests.
 
-To retry a failed job in the admin, first check delivery with the provider,
-then set status to `pending`, reset attempts to zero and clear or update the
-next-attempt date. In particular, a crash during an SMTP send leaves uncertain
+Administrators can also write to any address from the dashboard ("Écrire un
+e-mail"). The message joins the same queue, is sent from `CONTACT_FROM_EMAIL`,
+and cannot be edited once queued.
+
+To retry a failed job, first check delivery with the provider, then open the
+record in the admin and choose "Réessayer l’envoi". In particular, a crash during an SMTP send leaves uncertain
 delivery, so the worker marks interrupted records failed instead of blindly
 resending. Run exactly one worker replica.
+
+### Form abuse protection
+
+Contact, comment and newsletter submissions need a signed token from
+`/api/form-token` (requested by the browser when a visitor starts a form) and
+are limited per visitor and per hour (5, 10 and 5; see `lib/form-guard.js`).
+Counters are in memory, so run a single web process. The visitor address comes
+from `CF-Connecting-IP`, otherwise the last `X-Forwarded-For` entry: keep the
+site reachable only through the trusted proxy. The CMS sends at most one
+acknowledgement per address and 30 in total per 24 hours; every inquiry is still
+saved and notified to the team.
 
 ### Persistent storage and checks
 

@@ -1,0 +1,8 @@
+.cover { display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background-position: center; background-size: cover; }
+.cover[data-tone=vert] { --art-accent: #8fd0a8; --art-soft: rgba(255,255,255,.09); --art-ground: #08271f; background-color: #08271f; color: #fff; }
+.cover[data-tone=clair] { --art-accent: #2f7d5b; --art-soft: rgba(8,40,33,.075); --art-ground: #f3f4f3; background-color: #f1f1f1; box-shadow: inset 0 0 0 1px rgba(23,25,22,.08); color: #082821; }
+.cover > svg { width: 64%; height: auto; max-height: 76%; transition: transform .8s var(--ease); }
+.cover > .logo { width: 60%; height: 46%; object-fit: contain; filter: none; transition: transform .8s var(--ease); }
+.cover > .photo { width: 100%; height: 100%; object-fit: cover; }
+a:hover .cover > svg, a:hover .cover > .logo { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .cover > svg, .cover > .logo { transition: none; } a:hover .cover > svg, a:hover .cover > .logo { transform: none; } }

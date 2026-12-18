@@ -106,6 +106,96 @@ export default {
           "alt": "Dexon — photographie du produit Remember Me",
           "loading": "lazy",
           "decoding": "async"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00422.webp",
+          "alt": "Deux t-shirts Remember Me de dos, face au coucher du soleil",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00164.webp",
+          "alt": "Un t-shirt Remember Me noir, éclairé en rouge dans un parking",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00348.webp",
+          "alt": "Le t-shirt blanc de face, le noir de dos, au soleil couchant",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00405.webp",
+          "alt": "Un couple en t-shirts Remember Me, en fin de journée",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00391.webp",
+          "alt": "Un couple marche en t-shirts Remember Me",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00440.webp",
+          "alt": "Une jeune femme sourit en t-shirt blanc Remember Me",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00392.webp",
+          "alt": "Un homme en t-shirt noir sur fond de ciel bleu",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00397.webp",
+          "alt": "Un couple regarde au loin, en fin de journée",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00429.webp",
+          "alt": "Une jeune femme en t-shirt blanc regarde l’objectif",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00401.webp",
+          "alt": "Le t-shirt blanc vu de près",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00374.webp",
+          "alt": "Le dos du t-shirt noir dans une rue",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00387.webp",
+          "alt": "Un couple de dos sur une route",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00406.webp",
+          "alt": "Un couple debout sur un chemin",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00407.webp",
+          "alt": "Un couple dans les herbes hautes",
+          "caption": "Dexon — photographie du produit Remember Me"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/remember-me/dsc00419.webp",
+          "alt": "Le dos du t-shirt blanc au coucher du soleil",
+          "caption": "Dexon — photographie du produit Remember Me"
         }
       ]
     },

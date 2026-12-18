@@ -3,40 +3,112 @@ export default {
   "pageKey": "darkafe",
   "metadata": {
     "title": "Darkafé | Clevr Agency",
-    "description": "L’univers du café, au plus près de ses usages. Conception · Scripting · Reels"
+    "description": "Huit reels pour Darkafé : scènes de vie, machines et conseils, réalisés par Clevr Agency."
   },
   "name": "Darkafé",
-  "headline": "L’univers du café, au plus près de ses usages.",
+  "headline": "Le café, de la machine à la tasse.",
   "tags": [
-    "Production et montage en cours",
+    "Reels réalisés",
     "Depuis octobre 2026",
-    "Conception · Scripting · Reels"
+    "Conception · Scripts · Tournage · Montage"
   ],
-  "summary": "Pour Darkafé, le travail créatif consiste à expliquer l’offre et à rendre l’univers du café concret par la vidéo. Clevr intervient sur la conception des contenus, l’écriture et la production de reels, en reliant les produits à leurs usages.",
+  "summary": "Darkafé vend du café, des machines et des accessoires. Clevr conçoit, écrit, tourne et monte ses reels : des scènes de vie et des explications simples, un sujet par vidéo.",
   "brand": {
-    "background": "url(/content/covers/fonds/clair.svg) center / cover",
+    "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
-      "src": "/content/logos/darkafe.svg",
+      "src": "/content/logos/darkafe-clair.svg",
       "alt": "Logo de Darkafé"
     }
   },
   "paragraphs": [
-    "Pour Darkafé, le travail créatif consiste à expliquer l’offre et à rendre l’univers du café concret par la vidéo. Clevr intervient sur la conception des contenus, l’écriture et la production de reels, en reliant les produits à leurs usages.",
-    "Le premier reel a fait l’objet de variantes d’accroche, tandis qu’un autre s’appuie sur une voix off. Les premiers montages restent en finalisation et un troisième reel est en production, avec un travail de montage et d’étalonnage. D’autres axes sont préparés autour du showroom et du café à la maison. Ils ouvrent deux contextes éditoriaux complémentaires : la découverte de l’offre sur place et les usages domestiques du café."
+    "Darkafé vend du café, des machines et des accessoires. Clevr conçoit, écrit, tourne et monte ses reels : des scènes de vie et des explications simples, un sujet par vidéo.",
+    "La série alterne deux registres : des petites histoires au showroom et à la maison, et des conseils face caméra sur les machines, les dosettes et l’entretien."
   ],
-  "sections": [],
+  "sections": [
+    {
+      "type": "deliverables",
+      "heading": "Les vidéos.",
+      "paragraphs": [],
+      "items": [
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-1-showroom.mp4",
+          "poster": "/content/portfolio/darkafe/reel-1-showroom-poster.jpg",
+          "label": "Darkafé — le showroom",
+          "caption": "Darkafé — le showroom",
+          "alt": "Une cliente au téléphone dans le showroom Darkafé"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-2-a-la-maison.mp4",
+          "poster": "/content/portfolio/darkafe/reel-2-a-la-maison-poster.jpg",
+          "label": "Darkafé — à la maison",
+          "caption": "Darkafé — à la maison",
+          "alt": "Une femme sourit avec sa machine et son sac Darkafé"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-3-le-reveil.mp4",
+          "poster": "/content/portfolio/darkafe/reel-3-le-reveil-poster.jpg",
+          "label": "Darkafé — le réveil",
+          "caption": "Darkafé — le réveil",
+          "alt": "Un café coule dans une tasse rouge"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-5-machines-pro.mp4",
+          "poster": "/content/portfolio/darkafe/reel-5-machines-pro-poster.jpg",
+          "label": "Darkafé — les machines professionnelles",
+          "caption": "Darkafé — les machines professionnelles",
+          "alt": "Le présentateur derrière une machine à café professionnelle"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-8-anti-calcaire.mp4",
+          "poster": "/content/portfolio/darkafe/reel-8-anti-calcaire-poster.jpg",
+          "label": "Darkafé — le kit anti-calcaire",
+          "caption": "Darkafé — le kit anti-calcaire",
+          "alt": "Le présentateur explique l’entretien d’une machine rouge"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-7-dosettes.mp4",
+          "poster": "/content/portfolio/darkafe/reel-7-dosettes-poster.jpg",
+          "label": "Darkafé — les dosettes",
+          "caption": "Darkafé — les dosettes",
+          "alt": "Le présentateur dans la boutique Darkafé"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-6-saeco-royal.mp4",
+          "poster": "/content/portfolio/darkafe/reel-6-saeco-royal-poster.jpg",
+          "label": "Darkafé — capsules ou grains ?",
+          "caption": "Darkafé — capsules ou grains ?",
+          "alt": "Le présentateur compare deux machines à café"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/darkafe/reel-4-distributeurs.mp4",
+          "poster": "/content/portfolio/darkafe/reel-4-distributeurs-poster.jpg",
+          "label": "Darkafé — les distributeurs",
+          "caption": "Darkafé — les distributeurs",
+          "alt": "Le présentateur devant des distributeurs de boissons chaudes"
+        }
+      ]
+    }
+  ],
   "next": {
     "href": "/work/archigora",
     "name": "Archigora"
   },
   "listing": {
     "name": "Darkafé",
-    "description": "L’univers du café, au plus près de ses usages.",
-    "status": "Production et montage en cours",
+    "description": "Huit reels, des machines professionnelles au café du matin.",
+    "status": "Reels réalisés",
     "brand": {
-      "background": "url(/content/covers/fonds/clair.svg) center / cover",
+      "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {
-        "src": "/content/logos/darkafe.svg",
+        "src": "/content/logos/darkafe-clair.svg",
         "alt": "Logo de Darkafé"
       }
     },

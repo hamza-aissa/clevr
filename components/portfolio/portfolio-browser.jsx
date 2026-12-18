@@ -1,0 +1,167 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useId, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import MediaTile from './media-tile.jsx';
+import SiteWindow from './site-window.jsx';
+import CaseCard from './case-card.jsx';
+import PhotoTable from './photo-table.jsx';
+import filterStyles from '../../styles/blog.module.css';
+import styles from '../../styles/work.module.css';
+
+const ease = [.16, 1, .3, 1];
+
+export default function PortfolioBrowser({ portfolio, cases, studies, initialFilter }) {
+  const { entries, videos, photos, websites, sectors } = portfolio;
+  const content = useRef(null);
+  const reduced = useReducedMotion();
+  const id = useId();
+  const filters = [
+    { id: 'tout', label: 'Tout' },
+    ...(videos.length ? [{ id: 'videos', label: 'Vidéos' }] : []),
+    ...(photos.length ? [{ id: 'photos', label: 'Shooting photo' }] : []),
+    ...(websites.length ? [{ id: 'sites', label: 'Sites & applications' }] : []),
+    ...sectors,
+  ];
+  const known = filters.map(item => item.id).join(' ');
+  // Rendered by the server with the requested filter, so a direct link never shows “Tout” first.
+  const [filter, setFilter] = useState(known.split(' ').includes(initialFilter) ? initialFilter : 'tout');
+
+  // The choice lives in the address (?filtre=videos), so it can be shared and linked to.
+  useEffect(() => {
+    const sync = () => {
+      const wanted = new URLSearchParams(window.location.search).get('filtre');
+      setFilter(known.split(' ').includes(wanted) ? wanted : 'tout');
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    return () => window.removeEventListener('popstate', sync);
+  }, [known]);
+
+  function select(next, scroll = false) {
+    setFilter(next);
+    const url = new URL(window.location.href);
+    if (next === 'tout') url.searchParams.delete('filtre');
+    else url.searchParams.set('filtre', next);
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}`);
+    if (scroll) content.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  const sector = sectors.find(item => item.id === filter);
+  // Clients with the most visuals first, so the page opens on finished work.
+  const clients = entries.filter(entry => entry.sectors.includes(filter)).sort((a, b) => b.media.length - a.media.length);
+
+  return <>
+    <section className={styles.hero} aria-labelledby="work-title">
+      <div className={styles.wrap}>
+        <h1 id="work-title">Nos réalisations.</h1>
+        <p>Choisissez ce que vous cherchez : un format ou votre secteur.</p>
+        <div className={`${filterStyles.filters} ${styles.filters}`} role="group" aria-label="Filtrer les réalisations">
+          {filters.map(item => {
+            const selected = filter === item.id;
+            return <button key={item.id} type="button" aria-pressed={selected} onClick={() => select(item.id)}>
+              {selected && <motion.span className={filterStyles.filterSurface} layoutId={`${id}-filter`} transition={{ duration: reduced ? 0 : .3, ease }} />}
+              <span>{item.label}</span>
+            </button>;
+          })}
+        </div>
+      </div>
+    </section>
+
+    <div className={`${styles.wrap} ${styles.results}`} ref={content}>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={filter} initial={{ opacity: 0, y: reduced ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8, transition: { duration: reduced ? 0 : .14 } }}
+          transition={{ duration: reduced ? 0 : .42, ease }}>
+          {filter === 'tout' && <>
+            {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
+              <ul className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} tone={index % 2 ? 'clair' : 'vert'} order={index} /></li>)}</ul>
+            </Group>}
+            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."
+              more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
+              <MediaGrid items={videos.filter(item => !isWide(item)).slice(0, 8)} />
+            </Group>}
+            {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
+              more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
+              <PhotoTable photos={photos} />
+            </Group>}
+            {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
+          </>}
+          {filter === 'videos' && <>
+            <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
+            {videos.some(isWide) && <Group title="Interviews & teasers." lead="Au format paysage."><MediaGrid items={videos.filter(isWide)} format="landscape" /></Group>}
+          </>}
+          {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, cuisine et événements."><PhotoWall items={photos} /></Group>}
+          {filter === 'sites' && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
+          {sector && <Group title={sector.title} lead="Le travail, client par client.">
+            <div className={styles.clients}>{clients.map(entry => <Client key={entry.slug} entry={entry} limit={clients.length > 1 ? 4 : Infinity}
+              featured={studies.includes(entry.slug)} />)}</div>
+          </Group>}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  </>;
+}
+
+function Group({ title, lead, more, children }) {
+  return <section className={styles.group}>
+    <div className={styles.groupHeading}><h2>{title}</h2><p>{lead}</p></div>
+    {children}
+    {more && <button type="button" className={styles.more} onClick={more.onClick}>{more.label}</button>}
+  </section>;
+}
+
+const isWide = item => item.width > item.height;
+const formats = { landscape: styles.mediaGridLandscape };
+
+function MediaGrid({ items, format, showName = true }) {
+  return <ul className={`${styles.mediaGrid} ${formats[format] ?? ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
+}
+
+// Vertical and horizontal pieces side by side, all the same height, none cropped.
+function MediaRow({ items }) {
+  return <ul className={styles.mediaRow}>{[...items].sort((a, b) => isWide(a) - isWide(b)).map(item => {
+    const ratio = item.width && item.height ? item.width / item.height : 9 / 16;
+    return <li key={item.src} data-wide={ratio > 1 || undefined} style={{ flexGrow: ratio }}><MediaTile item={item} natural showName={false} sizes={ratio > 1 ? '(max-width: 700px) 90vw, 60vw' : '(max-width: 700px) 46vw, 25vw'} /></li>;
+  })}</ul>;
+}
+
+function PhotoWall({ items }) {
+  return <ul className={styles.photoWall}>{items.map(item => <li key={item.src}><MediaTile item={item} natural sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>;
+}
+
+function Websites({ items }) {
+  return <div className={styles.clients}>{items.map(entry => {
+    const screens = entry.media.filter(item => item.type === 'image');
+    return <article className={styles.website} key={entry.slug}>
+      <div className={styles.websiteHeading}>
+        <div><h3>{entry.name}</h3><p>{entry.site?.description ?? entry.status}</p></div>
+        <Link className={styles.clientLink} href={`/work/${entry.slug}`}>Voir le projet <span aria-hidden="true">→</span></Link>
+      </div>
+      {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
+      {screens.length > 0 && <>
+        <p className={styles.screensTitle}>Son application de gestion, Nexus. <span>Données de démonstration.</span></p>
+        <ul className={styles.screens}>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 30vw, 220px" /></li>)}</ul>
+      </>}
+    </article>;
+  })}</div>;
+}
+
+function Client({ entry, featured, limit }) {
+  const rest = entry.media.length - limit;
+  const shown = entry.media.slice(0, limit);
+  const mixed = shown.length > 1 && shown.some(isWide) && !shown.every(isWide);
+  return <article className={styles.client} data-compact={entry.media.length < 2 || undefined}>
+    <div className={styles.clientHeading}>
+      <div><h3>{entry.name}</h3><p>{entry.description}</p></div>
+      <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? 'Lire l’étude de cas' : rest > 0 ? `Tout voir (${entry.media.length})` : 'Voir le projet'} <span aria-hidden="true">→</span></Link>
+    </div>
+    {mixed ? <MediaRow items={entry.media.slice(0, limit)} /> : entry.media.length > 0
+      ? <MediaGrid items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />
+      : <Link className={styles.pending} href={`/work/${entry.slug}`} aria-label={`${entry.name} : ${entry.status}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {entry.cover && <img src={entry.cover} alt="" width="720" height="405" loading="lazy" decoding="async" />}
+          <span>{entry.status}</span>
+        </Link>}
+  </article>;
+}

@@ -10,7 +10,7 @@ const copies = [0, 1, 2, 3];
 export default async function ClientReferences() {
   const projects = await getPublishedProjects();
   return (
-    <section className="home-references" aria-label="Quelques clients de Clevr">
+    <section className="home-references" aria-labelledby="references-title">
       <LogoMarquee>
         {rows.map((slugs, row) => (
           <div className="home-logo-track" key={row}>
@@ -23,9 +23,8 @@ export default async function ClientReferences() {
                     if (!project && slug !== "dexon") return null;
                     const name = project?.name || 'Dexon';
                     const logo = <img src={`/content/logos/bandeau/${slug}.svg`} alt={duplicate ? '' : name} width="360" height="156" loading="lazy" decoding="async" />;
-                    return project ? (
-                      <a key={slug} href={`/work/${slug}`} aria-label={`Voir le projet ${name}`} tabIndex={duplicate ? -1 : undefined}>{logo}</a>
-                    ) : <span key={slug}>{logo}</span>;
+                    // Logos are shown for recognition only: they do not link to the project pages.
+                    return <span key={slug}>{logo}</span>;
                   })}
                 </div>
               );

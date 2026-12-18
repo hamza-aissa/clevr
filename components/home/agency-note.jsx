@@ -1,10 +1,10 @@
 export default function AgencyNote() {
   return (
     <div className="home-cta-agency">
-      <h3>Une relation directe.<br />Une implication de bout en bout.</h3>
-      <p>Clevr relie la stratégie, le tournage et le montage. Une équipe impliquée, des compétences réunies selon votre projet.</p>
-      <p>Nous partons de votre réalité pour créer des contenus qui lui ressemblent.</p>
-      <a className="home-text-link" href="/about">Rencontrer Clevr</a>
+      <h3>Pourquoi nous choisir ?</h3>
+      <p>Équipe efficace, accompagnement complet de l’idée à la publication.</p>
+      <p>Un seul interlocuteur. Devis gratuit. Réponse en moins de 24 h.</p>
+      <a className="home-text-link" href="/about">Qui sommes-nous ?</a>
     </div>
   );
 }

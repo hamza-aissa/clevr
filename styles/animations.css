@@ -428,13 +428,11 @@ body.is-ready .motion-toggle {
 /* ── Shared image treatment ── */
 /* Preserve the existing transition, opacity, or static filter used by this element. */
 .home-news-card img {
-  filter: saturate(.55);
-  transition: transform 1.2s var(--ease),filter .8s;
+  transition: transform 1.2s var(--ease);
 }
 /* Preserve the existing hover transform/filter response and its transition timing. */
 .home-news-card:hover img {
   transform: scale(1.04);
-  filter: saturate(.9);
 }
 /* ── Contact interactions ── */
 /* Preserve the existing transition, opacity, or static filter used by this element. */

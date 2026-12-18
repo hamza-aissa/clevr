@@ -99,7 +99,7 @@ export default function SiteHeader() {
               href={href} key={href} onClick={closeNavigation}>{label}</Link>
           ))}
         </nav>
-        <Link className={`nav-cta ${styles.cta}`} href="/contact" onClick={closeNavigation}>Parlons-nous</Link>
+        <Link className={`nav-cta ${styles.cta}`} href="/contact" onClick={closeNavigation}>Demander un devis</Link>
       </div>
     </header>
   );

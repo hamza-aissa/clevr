@@ -1,0 +1,66 @@
+.tile { position: relative; width: 100%; min-width: 0; aspect-ratio: var(--tile-ratio, 9 / 16); transition: translate .35s var(--ease); }
+/* The stage fills its tile, then grows out of it when the visual is open. */
+.stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #17342e; color: #fff;
+  transition: left .48s cubic-bezier(.22,1,.36,1), top .48s cubic-bezier(.22,1,.36,1), width .48s cubic-bezier(.22,1,.36,1), height .48s cubic-bezier(.22,1,.36,1), box-shadow .48s var(--ease); }
+.stage > img, .video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.video { opacity: 0; transition: opacity .3s; }
+.video[data-visible] { opacity: 1; }
+.tile[data-named]:not([data-phase=open]) .stage::after { content: ''; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(transparent, rgba(8,20,15,.72)); pointer-events: none; }
+.tile:not([data-phase]):hover { translate: 0 -4px; }
+.tile:not([data-phase]):hover .stage { box-shadow: 0 18px 36px -14px rgba(23,52,46,.45); }
+.trigger { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: none; color: inherit; cursor: pointer; }
+.trigger[hidden] { display: none; }
+.trigger:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.play { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(8,20,15,.55); backdrop-filter: blur(6px); transition: background .3s, color .3s, box-shadow .3s, scale .3s var(--ease); }
+/* The play button lights up under the mouse. */
+.trigger:hover .play, .trigger:focus-visible .play { background: #d9ffe8; color: #0d3b2a; box-shadow: 0 0 0 5px rgba(184,255,212,.28), 0 0 22px 5px rgba(150,255,196,.75), 0 0 56px 14px rgba(120,255,180,.4); scale: 1.12; }
+@media (hover: hover) { .trigger:hover .play { animation: play-glow 1.5s .3s ease-in-out infinite alternate; } }
+@keyframes play-glow { to { box-shadow: 0 0 0 8px rgba(184,255,212,.2), 0 0 32px 9px rgba(150,255,196,.9), 0 0 76px 22px rgba(120,255,180,.5); } }
+.name { position: absolute; left: 14px; right: 14px; bottom: 12px; font-size: 14px; font-weight: 600; line-height: 1.3; text-align: left; }
+
+/* Phone mock-ups stand on their own, without a card around them. */
+.tile[data-phone] .stage { overflow: visible; border-radius: 0; background: none; box-shadow: none !important; }
+.tile[data-phone] .stage > img { object-fit: contain; filter: drop-shadow(0 18px 22px rgba(8,20,15,.3)); }
+.tile[data-phone] .bar { display: none; }
+
+/* Open: above its neighbours, which fade back. */
+.tile[data-phase] { z-index: 30; }
+.tile[data-phase=open] .stage { box-shadow: 0 40px 90px -24px rgba(8,20,15,.6); }
+li:has(> .tile[data-phase]) { position: relative; z-index: 30; }
+li:has(> .tile[data-phase=open]) { transform: none; }
+ul > li:has(> .tile) { transition: opacity .4s, transform .6s var(--ease); }
+ul:has(> li > .tile[data-phase=open]) > li:not(:has(> .tile[data-phase=open])) { opacity: .28; }
+
+.surface { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.surface:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 16px; }
+.bigPlay { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 72px; height: 72px; padding-inline-start: 4px; border-radius: 50%; background: rgba(8,20,15,.55); backdrop-filter: blur(8px); transform: translate(-50%, -50%); }
+.control { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(8,20,15,.5); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .2s; }
+.control:hover { background: rgba(8,20,15,.8); }
+.control:focus-visible, .caption a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.close { position: absolute; z-index: 3; top: 14px; right: 14px; }
+.bar { position: absolute; z-index: 2; inset: auto 0 0; padding: 56px 16px 12px; background: linear-gradient(transparent, rgba(8,20,15,.78)); pointer-events: none; }
+.close, .bar { animation: tile-controls .3s .18s ease both; }
+@keyframes tile-controls { from { opacity: 0; } }
+.bar button, .bar a, .bar input { pointer-events: auto; }
+.row { display: flex; align-items: center; gap: 8px; }
+.caption { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 14px; line-height: 1.4; }
+.caption strong { font-size: 17px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caption a { align-self: flex-start; padding-block: 4px; color: #cfe6d7; text-decoration: underline; text-underline-offset: 4px; }
+.progress { --played: 0%; display: block; width: 100%; height: 28px; margin: 4px 0 0; background: none; cursor: pointer; appearance: none; }
+.progress::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--played), rgba(255,255,255,.32) var(--played)); }
+.progress::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,.32); }
+.progress::-moz-range-progress { height: 4px; border-radius: 4px; background: #fff; }
+.progress::-webkit-slider-thumb { width: 14px; height: 14px; margin-block-start: -5px; border: 0; border-radius: 50%; background: #fff; appearance: none; }
+.progress::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.progress:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; }
+@media (max-width: 700px) {
+  .stage { border-radius: 12px; }
+  .play { top: 8px; right: 8px; width: 30px; height: 30px; }
+  .name { left: 10px; right: 10px; bottom: 9px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile, .stage, .video, ul > li:has(> .tile) { transition: none; }
+  .tile:not([data-phase]):hover { translate: none; }
+  .close, .bar { animation: none; }
+  .trigger:hover .play { animation: none; scale: none; }
+}

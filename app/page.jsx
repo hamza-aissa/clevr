@@ -9,23 +9,27 @@ import SelectedProjects from '../components/home/selected-projects.jsx';
 import HomeServices from '../components/home/services.jsx';
 import Collaboration from '../components/home/collaboration.jsx';
 import HomeContact from '../components/home/contact.jsx';
+import SiteFooter from '../components/layout/site-footer.jsx';
+import AgencyStructuredData from '../components/home/agency-structured-data.jsx';
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
-  const { metrics, articles } = await getHomepageContent();
+  const { metrics, articles, reels, creations } = await getHomepageContent();
   return (
     <>
+      <AgencyStructuredData />
       <SplashLoader />
       <SiteHeader />
       <main id="main-content" className="page-frame" data-page="home">
         <HomeHero />
         <HomeKpis metrics={metrics} />
-        <SelectedProjects />
         <ClientReferences />
+        <SelectedProjects reels={reels} />
         <HomeServices />
-        <Collaboration />
-        <HomeNews articles={articles} />
+        <Collaboration creations={creations} />
         <HomeContact />
+        <HomeNews articles={articles} />
+        <SiteFooter />
       </main>
     </>
   );

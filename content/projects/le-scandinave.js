@@ -44,6 +44,14 @@ export default {
             "href": "/content/portfolio/scandinave/le-scandinave.mp4",
             "label": "Télécharger la vidéo"
           }
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/scandinave/barber-pod.mp4",
+          "poster": "/content/portfolio/scandinave/barber-pod-poster.jpg",
+          "label": "Le Scandinave — Barber pod",
+          "caption": "Le Scandinave — Barber pod",
+          "alt": "Un barbier discute avec son client pendant la coupe"
         }
       ]
     },
@@ -54,50 +62,35 @@ export default {
       "items": [
         {
           "type": "image",
-          "src": "/content/portfolio/nexus/img-0344.webp",
-          "caption": "Choisir les services du salon",
-          "alt": "Nexus : sélection des services Haircut, Beard, Prothèse et Brushing dans une fenêtre dédiée.",
-          "loading": "lazy",
-          "decoding": "async"
+          "src": "/content/portfolio/nexus/tableau-de-bord.webp",
+          "alt": "Le tableau de bord de Nexus : revenu net du jour, espèces et carte",
+          "caption": "Le tableau de bord"
         },
         {
           "type": "image",
-          "src": "/content/portfolio/nexus/img-0345.webp",
-          "caption": "Enregistrer une dépense",
-          "alt": "Nexus : formulaire de dépense avec montant, catégorie et date.",
-          "loading": "lazy",
-          "decoding": "async"
+          "src": "/content/portfolio/nexus/finances.webp",
+          "alt": "La page Insight de Nexus : revenu, profit net, marge et ticket moyen",
+          "caption": "Les finances"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/nexus/ajouter.webp",
+          "alt": "Le formulaire de Nexus pour ajouter un revenu, une dépense ou un crédit",
+          "caption": "Ajouter une transaction"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/nexus/enregistrements.webp",
+          "alt": "La liste des enregistrements de la semaine dans Nexus",
+          "caption": "Les enregistrements"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/nexus/evolution.webp",
+          "alt": "Les graphiques de Nexus : chiffre d’affaires et dépenses par catégorie",
+          "caption": "L’évolution du chiffre d’affaires"
         }
-      ],
-      "more": {
-        "label": "Voir les 3 autres écrans",
-        "items": [
-          {
-            "type": "image",
-            "src": "/content/portfolio/nexus/img-0342.webp",
-            "caption": "Saisir le montant d’un revenu",
-            "alt": "Nexus : saisie d’un montant en dinars avec le clavier numérique.",
-            "loading": "lazy",
-            "decoding": "async"
-          },
-          {
-            "type": "image",
-            "src": "/content/portfolio/nexus/img-0343.webp",
-            "caption": "Renseigner un revenu et sa date",
-            "alt": "Nexus : formulaire de revenu avec service requis, paiement et date.",
-            "loading": "lazy",
-            "decoding": "async"
-          },
-          {
-            "type": "image",
-            "src": "/content/portfolio/nexus/img-0346.webp",
-            "caption": "Associer un crédit à un client",
-            "alt": "Nexus : onglet Kridi avec service, client et date.",
-            "loading": "lazy",
-            "decoding": "async"
-          }
-        ]
-      }
+      ]
     },
     {
       "type": "result",

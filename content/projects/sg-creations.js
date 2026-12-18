@@ -53,6 +53,66 @@ export default {
           "alt": "SG Creations — photographie",
           "loading": "lazy",
           "decoding": "async"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00485.webp",
+          "alt": "Deux hommes en chemises blanches au bord de la mer",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00516.webp",
+          "alt": "Un homme en chemise rose",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00506.webp",
+          "alt": "Une chemise kaki, manche relevée",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00519.webp",
+          "alt": "Une chemise bleu clair vue de près",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00532.webp",
+          "alt": "Un homme en chemise blanche et lunettes de soleil",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00503.webp",
+          "alt": "Une chemise kaki portée avec un pantalon blanc",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00499.webp",
+          "alt": "Le col d’une chemise blanche",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00512.webp",
+          "alt": "Les boutons d’une chemise rose",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00525.webp",
+          "alt": "Une chemise bleu clair, manche ajustée",
+          "caption": "SG Creations — photographie"
+        },
+        {
+          "type": "image",
+          "src": "/content/portfolio/sg-creations/dsc00484.webp",
+          "alt": "Deux silhouettes en chemises blanches",
+          "caption": "SG Creations — photographie"
         }
       ]
     }

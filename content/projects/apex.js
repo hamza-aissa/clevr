@@ -14,9 +14,9 @@ export default {
   ],
   "summary": "Apex est un centre de préparation aux entretiens et aux carrières Cabin Crew. Le travail retrouvé porte sur le diagnostic de l’activité et la définition d’une stratégie de communication : préciser le positionnement du centre et présenter un accompagnement autour de la confiance, de la posture et des attentes des recruteurs.",
   "brand": {
-    "background": "url(/content/covers/fonds/vert.svg) center / cover",
+    "background": "url(/content/covers/fonds/clair.svg) center / cover",
     "logo": {
-      "src": "/content/logos/apex-clair.svg",
+      "src": "/content/logos/apex.svg",
       "alt": "Logo de Apex Luxury Recruitment"
     }
   },
@@ -64,9 +64,9 @@ export default {
     "description": "La préparation Cabin Crew, mise en images.",
     "status": "Conception stratégique et vidéo",
     "brand": {
-      "background": "url(/content/covers/fonds/vert.svg) center / cover",
+      "background": "url(/content/covers/fonds/clair.svg) center / cover",
       "logo": {
-        "src": "/content/logos/apex-clair.svg",
+        "src": "/content/logos/apex.svg",
         "alt": "Logo de Apex Luxury Recruitment"
       }
     },

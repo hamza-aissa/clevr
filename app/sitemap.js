@@ -1,3 +1,4 @@
+import { getArticleShareImage } from '../content/article-covers.js';
 import { getPublishedBlogPosts, getPublishedProjects } from '../lib/cms.js';
 import { services } from '../content/services.js';
 import { absoluteSiteUrl, getSiteOrigin } from '../lib/site-url.js';
@@ -13,7 +14,7 @@ export default async function sitemap() {
     ...blogPosts.map(post => ({
       url: absoluteSiteUrl(`/blog/${post.slug}`, origin),
       lastModified: post.updatedAt ?? post.publishedAt,
-      images: [absoluteSiteUrl(post.image, origin)],
+      images: [absoluteSiteUrl(getArticleShareImage(post), origin)],
     })),
   ];
 }

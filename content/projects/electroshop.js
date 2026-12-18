@@ -6,13 +6,13 @@ export default {
     "description": "Le conseil en showroom au cœur de la communication. Stratégie · Concepts · Scripting"
   },
   "name": "Electroshop",
-  "headline": "Le conseil en showroom au cœur de la communication.",
+  "headline": "Donner envie de passer au showroom.",
   "tags": [
-    "Préparation du tournage",
-    "Octobre–novembre 2026",
-    "Stratégie · Concepts · Scripting"
+    "Trois reels réalisés",
+    "Depuis octobre 2026",
+    "Stratégie · Scripts · Tournage · Montage"
   ],
-  "summary": "Electroshop dispose d’un showroom d’électroménager à La Marsa. Le défi de communication est de montrer sa qualité sans donner l’impression d’une offre inaccessible. L’axe retenu repose sur le service et le conseil, plutôt que sur une guerre des prix.",
+  "summary": "Electroshop est un showroom d’électroménager à La Marsa. Clevr a préparé la stratégie et réalisé trois reels qui mettent le conseil en avant.",
   "brand": {
     "background": "url(/content/covers/fonds/vert.svg) center / cover",
     "logo": {
@@ -21,18 +21,50 @@ export default {
     }
   },
   "paragraphs": [
-    "Electroshop dispose d’un showroom d’électroménager à La Marsa. Le défi de communication est de montrer sa qualité sans donner l’impression d’une offre inaccessible. L’axe retenu repose sur le service et le conseil, plutôt que sur une guerre des prix.",
-    "Clevr a préparé une stratégie et quatre scripts de reels qui organisent présentation de l’enseigne, pédagogie, humour et démonstration produit. La prise de parole du dirigeant doit rendre les produits, leurs usages et les conseils plus concrets. L’objectif est d’encourager les appels et les visites physiques au showroom. Le travail documenté porte sur les concepts, les scénarios et la préparation du tournage ; les vidéos finales ne sont pas encore présentées comme livrées."
+    "Electroshop est un showroom d’électroménager à La Marsa. Clevr a préparé la stratégie et réalisé trois reels qui mettent le conseil en avant.",
+    "Deux petites histoires présentent l’enseigne, un troisième reel montre comment entretenir son four."
   ],
-  "sections": [],
+  "sections": [
+    {
+      "type": "deliverables",
+      "heading": "Les vidéos.",
+      "paragraphs": [],
+      "items": [
+        {
+          "type": "video",
+          "src": "/content/portfolio/electroshop/reel-1.mp4",
+          "poster": "/content/portfolio/electroshop/reel-1-poster.jpg",
+          "label": "Electroshop — la présentation",
+          "caption": "Electroshop — la présentation",
+          "alt": "Une femme assise dans un fauteuil, dans un reel Electroshop"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/electroshop/reel-2.mp4",
+          "poster": "/content/portfolio/electroshop/reel-2-poster.jpg",
+          "label": "Electroshop — la visite",
+          "caption": "Electroshop — la visite",
+          "alt": "Une cliente en chemise jaune découvre le showroom"
+        },
+        {
+          "type": "video",
+          "src": "/content/portfolio/electroshop/reel-3-nettoyage.mp4",
+          "poster": "/content/portfolio/electroshop/reel-3-nettoyage-poster.jpg",
+          "label": "Electroshop — le nettoyage du four",
+          "caption": "Electroshop — le nettoyage du four",
+          "alt": "Un conseil face caméra dans le showroom Electroshop"
+        }
+      ]
+    }
+  ],
   "next": {
     "href": "/work/le-cercle-ibiza",
     "name": "Le Cercle Ibiza"
   },
   "listing": {
     "name": "Electroshop",
-    "description": "Le conseil en showroom au cœur de la communication.",
-    "status": "Préparation du tournage",
+    "description": "Trois reels, entre humour et conseils.",
+    "status": "Trois reels réalisés",
     "brand": {
       "background": "url(/content/covers/fonds/vert.svg) center / cover",
       "logo": {

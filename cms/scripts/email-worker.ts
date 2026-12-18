@@ -7,12 +7,13 @@ const host=process.env.SMTP_HOST, user=process.env.SMTP_USER, pass=process.env.S
 const sender=process.env.CONTACT_FROM_EMAIL
 const apiKey=process.env.RESEND_API_KEY
 const smtp=host && user && pass ? nodemailer.createTransport({host, port:Number(process.env.SMTP_PORT||587), secure:Number(process.env.SMTP_PORT||587)===465,requireTLS:Number(process.env.SMTP_PORT||587)!==465,auth:{user,pass},connectionTimeout:10000,socketTimeout:20000}) : null
+// SQLite reuses the id of a deleted record: the creation date keeps every idempotency key unique.
 async function send(job:any) {
  if(!sender) throw new Error('Sender not configured')
  const message={from:sender,to:job.to,subject:job.subject,text:job.body,replyTo:job.replyTo||undefined}
  if(smtp) { const info=await smtp.sendMail(message); if(!info.accepted?.length)throw new Error('Recipient not accepted');return }
  if(apiKey) {
-   const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'clevr-email-'+job.id},body:JSON.stringify({from:sender,to:[job.to],subject:job.subject,text:job.body,reply_to:job.replyTo||undefined}),signal:AbortSignal.timeout(15000)})
+   const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'clevr-email-'+job.id+'-'+Date.parse(job.createdAt)},body:JSON.stringify({from:sender,to:[job.to],subject:job.subject,text:job.body,reply_to:job.replyTo||undefined}),signal:AbortSignal.timeout(15000)})
    if(!result.ok||!(await result.json()).id)throw new Error('Email provider rejected request')
    return
  }

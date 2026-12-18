@@ -4,22 +4,22 @@ export const featuredProjects = [
     slug: 'ishri',
     image: '/content/portfolio/ishri/eni-rhouma-v2-0-poster.jpg',
     alt: 'Le fondateur d’Ishri dans un reel de présentation',
-    need: 'Rendre une plateforme e-commerce concrète pour les vendeurs tunisiens.',
-    contribution: 'Positionnement, storytelling, scripts et production.',
+    need: 'Des reels qui expliquent Ishri aux vendeurs tunisiens.',
+    contribution: 'Stratégie · Scripts · Tournage · Montage',
   },
   {
     slug: 'first-step-immobiliere',
     image: '/content/portfolio/first-step/expo-poster.jpg',
     alt: 'Présentation vidéo d’un bien immobilier à Gammarth',
-    need: 'Faire percevoir la qualité des biens avant la première visite.',
-    contribution: 'Stratégie éditoriale, scénarios, vidéo et photographie.',
+    need: 'Des vidéos qui font visiter les biens avant la visite.',
+    contribution: 'Scripts · Vidéo · Photo',
   },
   {
     slug: 'landalucci',
     image: '/content/portfolio/landalucci/landalucci-final-poster.jpg',
     alt: 'Une scène du film de marque Qamraya pour Landalucci',
-    need: 'Donner un univers à Qamraya, au-delà de la présentation d’un pantalon.',
-    contribution: 'Stratégie, direction créative et production du film.',
+    need: 'Un film de marque pour lancer Qamraya.',
+    contribution: 'Direction créative · Tournage · Montage',
   },
 ];
 
@@ -28,7 +28,7 @@ export const clientReferences = [
   'ishri', 'laffa', 'first-step-immobiliere', 'apex', 'sg-creations', 'marwen-riahi',
   'archigora', 'electroshop', 'le-cercle-ibiza',
   'le-scandinave', 'porto', 'forum-orientation-oit', 'landalucci', 'melkart', 'darkafe',
-  'dexon', 'idium',
+  'dexon', 'idium', 'defensy', 'asia',
 ];
 
 // Provisional figures requested for the layout; replace with validated figures in the dashboard.

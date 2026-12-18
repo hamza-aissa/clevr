@@ -1,6 +1,8 @@
 import { cmsEnabled, cmsRequest, getPublishedBlogPost } from '../../../lib/cms.js';
+import { createFormGuard } from '../../../lib/form-guard.js';
 import { getSiteOrigin } from '../../../lib/site-url.js';
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
+const guard=createFormGuard('comments');
 const validSlug=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)&&s.length<=160;
 export async function GET(request) {
   const slug=new URL(request.url).searchParams.get('postSlug');
@@ -24,6 +26,7 @@ export async function POST(request) {
     raw+=decoder.decode();const data=JSON.parse(raw);
     const {postSlug,name,message,website}=data??{};
     if(website||!validSlug(postSlug)||typeof name!=='string'||!name.trim()||name.length>80||typeof message!=='string'||!message.trim()||message.length>2000)return reply({error:'Invalid fields'},400);
+    const refused=guard(request,data);if(refused)return refused;
     if(!await getPublishedBlogPost(postSlug))return reply({error:'Unknown article'},404);
     await cmsRequest('/api/comments',{method:'POST',body:JSON.stringify({postSlug,name:name.trim(),message:message.trim()})});
     return reply({ok:true,status:'pending'},202);

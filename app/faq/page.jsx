@@ -6,7 +6,7 @@ import styles from './faq.module.css';
 
 export const metadata = {
   title: 'Questions fréquentes | Clevr Agency',
-  description: 'Services, préparation, budget et diffusion : les réponses à vos questions pour commencer un projet avec Clevr Agency.',
+  description: 'Services, devis gratuit, délais : les réponses à vos questions avant de commencer avec Clevr Agency.',
 };
 
 export default function FaqPage() {
@@ -15,8 +15,8 @@ export default function FaqPage() {
       <SiteHeader />
       <main id="main-content" className={`page-frame ${styles.page}`} data-page="faq">
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="faq-title">
-          <h1 id="faq-title">Des questions ?<br />Parlons-en.</h1>
-          <p>Un service précis ou un projet de bout en bout : voici quelques réponses pour préparer notre premier échange.</p>
+          <h1 id="faq-title">Questions<br />fréquentes.</h1>
+          <p>Tout ce qu’il faut savoir avant de commencer.</p>
         </section>
         <div className={`${styles.wrap} ${styles.questions}`}>
           {faqGroups.map(group => (
@@ -36,9 +36,9 @@ export default function FaqPage() {
             </section>
           ))}
         </div>
-        <PageCta id="faq-contact-title" variant="email" title="Votre question mérite un échange."
-          body="Un point à éclaircir avant de commencer ? Écrivez-nous directement ou présentez-nous votre projet."
-          action="Présenter mon projet" />
+        <PageCta id="faq-contact-title" variant="email" title="Une autre question ?"
+          body="Écrivez-nous, on vous répond en moins de 24 h."
+          action="Demander un devis gratuit" />
         <SiteFooter />
       </main>
     </>
