@@ -4476,22 +4476,7 @@
             "type": "deliverables",
             "heading": "Le contenu social.",
             "paragraphs": [],
-            "items": [
-              {
-                "type": "video",
-                "src": "/content/portfolio/scandinave/le-scandinave.mp4",
-                "caption": "Le Scandinave — contenu social",
-                "label": "Le Scandinave — contenu social",
-                "poster": "/content/portfolio/scandinave/le-scandinave-poster.jpg",
-                "aspectRatio": "720 / 1280",
-                "fallback": "Votre navigateur ne prend pas en charge la lecture vidéo.",
-                "mimeType": "video/mp4",
-                "download": {
-                  "href": "/content/portfolio/scandinave/le-scandinave.mp4",
-                  "label": "Télécharger la vidéo"
-                }
-              }
-            ]
+            "items": []
           },
           {
             "type": "deliverables",
@@ -4612,15 +4597,7 @@
           "type": "deliverables",
           "heading": "Le contenu social.",
           "paragraphs": [],
-          "items": [
-            {
-              "type": "video",
-              "src": "/content/portfolio/scandinave/le-scandinave.mp4",
-              "poster": "/content/portfolio/scandinave/le-scandinave-poster.jpg",
-              "caption": "Le Scandinave — contenu social",
-              "label": "Le Scandinave — contenu social"
-            }
-          ]
+          "items": []
         },
         {
           "type": "deliverables",

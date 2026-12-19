@@ -36,7 +36,7 @@ test('case studies and service galleries only use existing files, projects and s
   const media = new Set(portfolio.entries.flatMap(entry => entry.media.map(item => item.src)));
   for (const [slug, study] of Object.entries(featuredCases)) {
     assert.ok(listed.some(project => project.slug === slug));
-    if (study.image) assert.ok(media.has(study.heroVideo ?? study.heroImage) && existsSync(`public${study.image}`), slug);
+    if (study.image) assert.ok((study.heroPhoto ? existsSync(`public${study.heroPhoto.src}`) : media.has(study.heroVideo ?? study.heroImage)) && existsSync(`public${study.image}`), slug);
     assert.ok(study.title.endsWith(study.highlight));
     assert.ok(study.services.every(getService));
     if (study.results.length) assert.ok(study.resultsSource, `${slug}: published figures need a source`);

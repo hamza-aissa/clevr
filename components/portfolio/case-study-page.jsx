@@ -13,8 +13,8 @@ import styles from '../../styles/case-study.module.css';
 
 export default function CaseStudyPage({ project, projects }) {
   const study = getStudy(project);
-  const media = getProjectMedia(project);
-  const hero = media.find(item => item.src === (study.heroVideo ?? study.heroImage)) ?? media.find(item => item.type === 'video') ?? media[0];
+  const media = getProjectMedia(project).filter(item => !study.withoutVideos || item.type !== 'video');
+  const hero = study.heroPhoto ? { type: 'image', project: project.name, ...study.heroPhoto } : media.find(item => item.src === (study.heroVideo ?? study.heroImage)) ?? media.find(item => item.type === 'video') ?? media[0];
   const videos = media.filter(item => item.type === 'video');
   const wide = item => item.width > item.height;
   const images = media.filter(item => item.type === 'image');
@@ -62,7 +62,7 @@ export default function CaseStudyPage({ project, projects }) {
     {study.results.length > 0 && <section className={styles.outcome} aria-labelledby="case-results"><div className={styles.wrap}>
       <div className={styles.heading}><p>{study.resultsEyebrow ?? 'Les résultats'}</p><h2 id="case-results">{study.resultsTitle ?? 'Ce que ça a donné.'}</h2>
         {study.resultsText && <p className={styles.outcomeText}>{study.resultsText}</p>}</div>
-      <dl className={styles.results}>{study.results.map((result, index) => <div key={result.label}><dt>{result.label}</dt><dd><MetricCountUp value={result.value} delay={index * .1} /></dd></div>)}</dl>
+      <dl className={styles.results} style={{ '--columns': Math.min(3, study.results.length) }}>{study.results.map((result, index) => <div key={result.label}><dt>{result.label}</dt><dd><MetricCountUp value={result.value} delay={index * .1} /></dd></div>)}</dl>
       {study.views && <ViewBars {...study.views} />}
       {study.resultsSource && <p className={styles.source}>{study.resultsSource}</p>}
     </div></section>}

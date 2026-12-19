@@ -33,20 +33,6 @@ export default {
       "items": [
         {
           "type": "video",
-          "src": "/content/portfolio/scandinave/le-scandinave.mp4",
-          "caption": "Le Scandinave — contenu social",
-          "label": "Le Scandinave — contenu social",
-          "poster": "/content/portfolio/scandinave/le-scandinave-poster.jpg",
-          "aspectRatio": "720 / 1280",
-          "fallback": "Votre navigateur ne prend pas en charge la lecture vidéo.",
-          "mimeType": "video/mp4",
-          "download": {
-            "href": "/content/portfolio/scandinave/le-scandinave.mp4",
-            "label": "Télécharger la vidéo"
-          }
-        },
-        {
-          "type": "video",
           "src": "/content/portfolio/scandinave/barber-pod.mp4",
           "poster": "/content/portfolio/scandinave/barber-pod-poster.jpg",
           "label": "Le Scandinave — Barber pod",

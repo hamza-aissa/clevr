@@ -108,8 +108,8 @@ export const featuredCases = {
     resultsText: 'Les vendeurs ont compris l’idée, puis ils ont ouvert leur boutique.',
     results: [
       { value: '+202', label: 'boutiques créées sur Ishri' },
-      { value: '+600', label: 'abonnés en deux mois, 100 % organique' },
-      { value: '+1,2K', label: 'abonnés gagnés sur Instagram' },
+      // 600 Instagram + 1 200 Facebook + 333 TikTok: only the total is shown.
+      { value: '+2,1K', label: 'abonnés gagnés sur Instagram, Facebook et TikTok' },
     ],
     views: {
       title: 'Quatre reels, en nombre de vues.',
@@ -223,8 +223,10 @@ export const featuredCases = {
     proof: '2 salons ouverts',
     card: 'Un site, une marque personnelle et une application sur mesure.',
     intro: 'Le Scandinave est notre plus ancien client. Avec lui, on n’a jamais travaillé comme une simple agence de tournage ou de montage, plutôt comme des associés. L’objectif : que son salon devienne le plus connu de Tunisie, à travers le nom de son fondateur.',
-    image: '/content/portfolio/scandinave/le-scandinave-poster.jpg',
-    heroVideo: '/content/portfolio/scandinave/barber-pod.mp4',
+    image: '/content/portfolio/scandinave/au-salon.jpg',
+    // No video on this page (Chedly, 19 December 2026): a photo opens it.
+    withoutVideos: true,
+    heroPhoto: { src: '/content/portfolio/scandinave/au-salon.jpg', alt: 'Un barbier du Scandinave pendant une coupe', width: 1080, height: 1920 },
     facts: [
       { label: 'Client', value: 'Oussema Ferjani, Le Scandinave' },
       { label: 'Période', value: 'Depuis 2024' },
@@ -260,7 +262,7 @@ export const featuredCases = {
         { label: 'Nexus', body: 'Depuis juin 2026 : une application pensée pour le téléphone. Revenus, dépenses, crédits clients, avances et paie. Chaque employé ne voit que ses propres chiffres. Elle évolue encore avec le salon.' },
       ],
     },
-    mediaTitle: 'Le site, les vidéos et l’application.',
+    mediaTitle: 'Le site et l’application.',
     services: ['strategie', 'tournage', 'montage'],
     ctaTitle: 'Votre commerce est le prochain ?',
   },

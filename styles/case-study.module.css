@@ -27,7 +27,7 @@
 .outcome { padding-block: 104px; background: #08140f; color: #f4f1e9; }
 .outcome .heading > p:first-child { color: #a9d4b8; }
 .outcome .heading > .outcomeText { max-width: 50ch; margin-block-start: 18px; color: rgba(244,241,233,.76); font-size: var(--copy-size); font-weight: 400; line-height: 1.6; text-wrap: pretty; }
-.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; }
+.results { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 32px; margin: 0; }
 .results > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 14px; padding-block-start: 24px; border-block-start: 1px solid rgba(244,241,233,.24); }
 .results dd { margin: 0; font-size: clamp(56px, 7.4vw, 112px); font-weight: 700; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .results dt { color: rgba(244,241,233,.76); font-size: 18px; line-height: 1.45; }

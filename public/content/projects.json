@@ -961,19 +961,7 @@
       "Cette référence réunit un apport éditorial et une participation à la création de contenus pour un commerce local. Le travail s’inscrit dans une contribution partagée avec d’autres créateurs. Il a compté dans la compréhension des enjeux de communication d’un établissement de proximité et dans la construction de l’approche du fondateur."
     ],
     "note": "Contribution partagée avec d’autres créateurs. La croissance globale du compte n’est pas attribuée à Clevr.",
-    "media": [
-      {
-        "group": "scandinave",
-        "kind": "video",
-        "src": "content/portfolio/scandinave/le-scandinave.mp4",
-        "width": 720,
-        "height": 1280,
-        "duration": 109.711429,
-        "poster": "content/portfolio/scandinave/le-scandinave-poster.jpg",
-        "bytes": 18429526,
-        "caption": "Le Scandinave — contenu social"
-      }
-    ],
+    "media": [],
     "logo": {
       "src": "content/logos/le-scandinave-contenu.png",
       "background": "#17342e",

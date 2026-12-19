@@ -202,10 +202,6 @@ export const projectMediaDimensions = {
     "width": 1400,
     "height": 990
   },
-  "/content/portfolio/scandinave/le-scandinave-poster.jpg": {
-    "width": 720,
-    "height": 1280
-  },
   "/content/portfolio/marwen/nodhj-3atifi-poster.jpg": {
     "width": 720,
     "height": 1280

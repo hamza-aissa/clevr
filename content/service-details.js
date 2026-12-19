@@ -244,7 +244,7 @@ export const serviceDetails = {
     "work": [
       "/content/portfolio/ishri/vf-reel-1-month-2-final.mp4",
       "/content/portfolio/porto/porto-version-final.mp4",
-      "/content/portfolio/scandinave/le-scandinave.mp4",
+      "/content/portfolio/scandinave/barber-pod.mp4",
       "/content/portfolio/ishri/reel-4-vf.mp4",
       "/content/portfolio/marwen/enti-lghalet-wena-dima-shih.mp4",
       "/content/portfolio/ishri/eni-rhouma-v2-0.mp4",
