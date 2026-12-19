@@ -20,8 +20,10 @@ export default function FilterBar({ items, selected, onSelect, label, className 
     const element = bar.current;
     const update = () => {
       const reach = element.scrollWidth - element.clientWidth;
-      element.toggleAttribute('data-before', element.scrollLeft > 4);
-      element.toggleAttribute('data-after', element.scrollLeft < reach - 4);
+      for (const node of [element, element.parentElement]) {
+        node.toggleAttribute('data-before', element.scrollLeft > 4);
+        node.toggleAttribute('data-after', element.scrollLeft < reach - 4);
+      }
     };
     const stop = () => glide.current?.stop();
     update();
@@ -53,7 +55,18 @@ export default function FilterBar({ items, selected, onSelect, label, className 
     else glide.current = animate(element.scrollLeft, target, { duration: .55, ease, onUpdate: move });
   }, [selected, reduced]);
 
-  return <motion.div ref={bar} layoutScroll className={`${styles.bar} ${className}`} role="group" aria-label={label}>
+  // The arrows only exist on phones: they say that the line goes on, and move it along.
+  function advance(direction) {
+    const element = bar.current;
+    const reach = element.scrollWidth - element.clientWidth;
+    const target = Math.max(0, Math.min(reach, element.scrollLeft + direction * element.clientWidth * .65));
+    glide.current?.stop();
+    if (reduced) element.scrollLeft = target;
+    else glide.current = animate(element.scrollLeft, target, { duration: .6, ease, onUpdate: value => { element.scrollLeft = value; } });
+  }
+
+  return <div className={`${styles.frame} ${className}`}>
+  <motion.div ref={bar} layoutScroll className={styles.bar} role="group" aria-label={label}>
     {items.map(item => {
       const active = item.id === selected;
       return <button key={item.id} type="button" aria-pressed={active} onClick={() => onSelect(item.id)}>
@@ -61,5 +74,10 @@ export default function FilterBar({ items, selected, onSelect, label, className 
         <span>{item.label}</span>
       </button>;
     })}
-  </motion.div>;
+  </motion.div>
+    {/* Keyboard and screen readers already reach every filter. */}
+    {[-1, 1].map(direction => <button key={direction} type="button" className={styles.arrow} data-direction={direction < 0 ? 'before' : 'after'} tabIndex={-1} aria-hidden="true" onClick={() => advance(direction)}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={direction < 0 ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'} /></svg>
+    </button>)}
+  </div>;
 }

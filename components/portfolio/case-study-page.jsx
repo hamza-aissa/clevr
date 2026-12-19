@@ -100,7 +100,7 @@ export default function CaseStudyPage({ project, projects }) {
       <div className={styles.heading}><p>Les réalisations</p><h2 id="case-media">{study.mediaTitle}</h2></div>
       {site && <div className={styles.site}><SiteWindow site={site} name={project.name} /><p>{site.description}</p></div>}
       {site
-        ? <><Gallery items={videos} /><Gallery items={images} className={styles.mixed} />{images.length > 0 && <p className={styles.demo}>Captures de Nexus avec des données de démonstration.</p>}</>
+        ? <><Gallery items={videos} /><Gallery items={images} className={styles.mixed} start={1} />{images.length > 0 && <p className={styles.demo}>Captures de Nexus avec des données de démonstration.</p>}</>
         : <>
           {groups.map(group => <div className={styles.group} key={group.title}>
             {groups.length > 1 && <h3>{group.title}</h3>}
@@ -133,9 +133,9 @@ export default function CaseStudyPage({ project, projects }) {
   </>;
 }
 
-function Gallery({ items, className = '' }) {
+function Gallery({ items, className = '', start }) {
   if (!items.length) return null;
-  return <div className={styles.gallery}><Rail className={`${styles.media} ${className}`} data-rail-media>{items.map(item => <li key={item.src} style={item.width && item.height ? { '--ratio': item.width / item.height } : undefined}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 74vw, 33vw" /></li>)}</Rail></div>;
+  return <div className={styles.gallery}><Rail className={`${styles.media} ${className}`} start={start} data-rail-media>{items.map(item => <li key={item.src} style={item.width && item.height ? { '--ratio': item.width / item.height } : undefined}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 74vw, 33vw" /></li>)}</Rail></div>;
 }
 
 // One bar per video, drawn to the same scale from zero, with its figure beside it.

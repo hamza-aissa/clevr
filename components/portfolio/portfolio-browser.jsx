@@ -71,7 +71,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
             </Group>}
             {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo se lance sur place, avec le son."
               more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
-              <MediaGrid rail items={videos.filter(item => !isWide(item)).slice(0, 8)} />
+              <MediaGrid rail start={3} items={videos.filter(item => !isWide(item)).slice(0, 8)} />
             </Group>}
             {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
               more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
@@ -107,9 +107,9 @@ const isWide = item => item.width > item.height;
 const formats = { landscape: styles.mediaGridLandscape };
 
 // `rail`: a carousel on phones. The complete lists (filters) stay in two columns there.
-function MediaGrid({ items, format, showName = true, rail = false }) {
+function MediaGrid({ items, format, showName = true, rail = false, start }) {
   const List = rail ? Rail : 'ul';
-  return <List className={`${styles.mediaGrid} ${formats[format] ?? ''}`} {...(rail && { 'data-rail-media': '' })}>{items.map(item => <li key={item.src} style={rail && format === 'landscape' ? { '--ratio': 1.5 } : undefined}>
+  return <List className={`${styles.mediaGrid} ${formats[format] ?? ''}`} {...(rail && { 'data-rail-media': '', start })}>{items.map(item => <li key={item.src} style={rail && format === 'landscape' ? { '--ratio': 1.5 } : undefined}>
     <MediaTile item={item} showName={showName} {...(rail && { sizes: '(max-width: 800px) 74vw, 25vw' })} /></li>)}</List>;
 }
 
@@ -136,7 +136,7 @@ function Websites({ items }) {
       {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
       {screens.length > 0 && <>
         <p className={styles.screensTitle}>Son application de gestion, Nexus. <span>Données de démonstration.</span></p>
-        <Rail className={styles.screens} data-rail-media>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 56vw, 220px" /></li>)}</Rail>
+        <Rail className={styles.screens} start={1} data-rail-media>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 56vw, 220px" /></li>)}</Rail>
       </>}
     </article>;
   })}</div>;

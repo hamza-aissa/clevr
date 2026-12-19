@@ -44,7 +44,7 @@ function Card({ slug, name, kind, text, proof, tone = 'vert', action = 'Lire lâ€
   return <motion.div ref={element} className={styles.frame} data-case-card initial={{ opacity: 0, y: 28 }} animate={entrance}>
     {/* Hidden before the entrance: stay visible without JavaScript. */}
     <noscript><style>{'[data-case-card],[data-case-card] *{opacity:1!important;transform:none!important;clip-path:none!important}'}</style></noscript>
-    <MotionLink className={styles.card} href={`/work/${slug}`} data-tone={tone} style={{ backgroundImage: `url(/content/covers/fonds/${tone}.svg)` }}
+    <MotionLink className={styles.card} draggable={false} href={`/work/${slug}`} data-tone={tone} style={{ backgroundImage: `url(/content/covers/fonds/${tone}.svg)` }}
       initial={{ clipPath: veiled }} animate={reveal} onFocus={() => { entrance.set({ opacity: 1, y: 0 }); reveal.set({ clipPath: unveiled }); artwork.set({ scale: 1 }); }}>
       <motion.span className={styles.logo} initial={{ scale: 1.35 }} animate={artwork}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

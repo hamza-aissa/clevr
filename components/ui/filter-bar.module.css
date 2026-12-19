@@ -1,4 +1,6 @@
-.bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.frame { margin-top: 40px; }
+.arrow { display: none; }
+.bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 .bar button { font-weight: 600; isolation: isolate; position: relative; min-height: 44px; padding: 11px 20px; border: 1px solid var(--line-dark); border-radius: 999px; background: var(--surface); color: var(--text-primary); font-family: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; transition: color .2s, border-color .2s; }
 .bar button > span:last-child { position: relative; z-index: 1; }
 .bar button[aria-pressed=true] { color: var(--surface); border-color: var(--green); }
@@ -7,13 +9,21 @@
 .bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 @media (max-width: 800px) {
   /* Repeated class: stronger than the margins given by each page. */
-  .bar.bar.bar { position: relative; flex-wrap: nowrap; justify-content: safe center; gap: 6px; width: 100vw; max-width: none; margin: 24px calc(50% - 50vw) 0; padding: 6px 20px;
-    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    --before: 0px; --after: 0px; mask-image: linear-gradient(90deg, transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent); }
-  .bar.bar.bar[data-before] { --before: 44px; }
-  .bar.bar.bar[data-after] { --after: 44px; }
+  .frame.frame.frame { position: relative; width: 100vw; max-width: none; margin: 24px calc(50% - 50vw) 0; }
+  .bar { position: relative; flex-wrap: nowrap; justify-content: safe center; gap: 6px; padding: 6px 20px;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    --before: 0px; --after: 0px; mask-image: linear-gradient(90deg, transparent calc(var(--before) * .5), #000 var(--before), #000 calc(100% - var(--after)), transparent calc(100% - var(--after) * .5)); }
+  .bar[data-before] { --before: 84px; }
+  .bar[data-after] { --after: 84px; }
   .bar::-webkit-scrollbar { display: none; }
   .bar button { flex: none; padding: 10px 18px; font-size: 15px; white-space: nowrap; }
   .bar button:active { scale: .96; }
+  .arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: var(--green); color: var(--surface);
+    box-shadow: 0 6px 18px -6px rgba(23,52,46,.6); opacity: 0; scale: .6; pointer-events: none; cursor: pointer; transition: opacity .25s, scale .35s var(--ease); }
+  .arrow[data-direction=after] { right: 12px; }
+  .arrow[data-direction=before] { left: 12px; background: var(--surface); color: var(--green); box-shadow: inset 0 0 0 1px var(--line-dark), 0 6px 18px -8px rgba(23,52,46,.4); }
+  .frame[data-after] > .arrow[data-direction=after], .frame[data-before] > .arrow[data-direction=before] { opacity: 1; scale: 1; pointer-events: auto; }
+  .arrow[data-direction=after] > svg { animation: filter-nudge 1.6s ease-in-out infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .bar button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar button, .arrow { transition: none; } .arrow.arrow > svg { animation: none; } }
+@keyframes filter-nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }

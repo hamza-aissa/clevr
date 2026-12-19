@@ -1,14 +1,24 @@
 'use client';
 
-import { Children, useEffect, useRef } from 'react';
+import { Children, useEffect, useLayoutEffect, useRef } from 'react';
 
 // A row of cards. On a computer it is the plain list, laid out by its own class.
 // On a phone (800px and below) it becomes a carousel to swipe, the next card showing
 // on the edge, with a thin position bar underneath. Styles: styles/rail.css.
-export default function Rail({ as: List = 'ul', className, label, children, ...rest }) {
+// `start`: position of the card shown first on a phone (0 = the first one).
+export default function Rail({ as: List = 'ul', className, label, start = 0, children, ...rest }) {
   const list = useRef(null);
   const bar = useRef(null);
   const many = Children.toArray(children).length > 1;
+
+  // Before the first paint, so the row never appears to jump.
+  useLayoutEffect(() => {
+    const element = list.current;
+    const card = element?.children[start];
+    if (!start || !card || element.scrollWidth <= element.clientWidth) return;
+    const place = card.getBoundingClientRect(), frame = element.getBoundingClientRect();
+    element.scrollLeft += place.left - frame.left - (frame.width - place.width) / 2;
+  }, [start]);
 
   useEffect(() => {
     const element = list.current;

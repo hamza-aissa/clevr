@@ -20,77 +20,125 @@ export default function VideoCarousel({ reels: chosen }) {
   const scroller = useRef(null);
   const videos = useRef([]);
   const drag = useRef(null);
+  const sound = useRef(null); // same value as `audible`, readable inside the observers
+  const still = useRef(false); // reduced motion
+  const settle = useRef(null);
+  const finger = useRef(false);
   const [audible, setAudible] = useState(null);
-  const [reduced, setReduced] = useState(false);
+
+  // Phones can only decode a few videos at once: a card gets its file when it comes
+  // close and gives it back when it leaves. Its photo stays underneath until a real
+  // frame is on screen, so the card is never black.
+  function load(video) {
+    if (video.getAttribute('src')) return;
+    video.src = video.dataset.src;
+  }
+  function unload(video) {
+    if (!video.getAttribute('src')) return;
+    video.pause();
+    video.removeAttribute('data-ready');
+    video.removeAttribute('src');
+    video.load();
+  }
+  function start(video) {
+    if (still.current && Number(video.dataset.index) !== sound.current) return;
+    load(video);
+    video.play().catch(() => {});
+  }
+  function show(event) {
+    const video = event.currentTarget;
+    if (video.currentTime > 0 && !video.paused) video.setAttribute('data-ready', '');
+  }
 
   // Width of one copy of the reels, measured between the first cards of two copies.
   const copyWidth = () => {
     const items = scroller.current?.querySelectorAll('.home-reels-track > li');
     return items?.length > reels.length ? items[reels.length].offsetLeft - items[0].offsetLeft : 0;
   };
-  function recentre() {
+  function recentre(low = .5, high = 1.5) {
     const el = scroller.current, width = copyWidth();
     if (!el || !width) return;
     let shift = 0;
-    if (el.scrollLeft < width * .5) shift = width;
-    else if (el.scrollLeft > width * 1.5) shift = -width;
+    if (el.scrollLeft < width * low) shift = width;
+    else if (el.scrollLeft > width * high) shift = -width;
     if (!shift) return;
     // The copy that lands under the eye takes over the playback position and the sound.
     const offset = shift > 0 ? reels.length : -reels.length;
     videos.current.forEach((video, i) => {
       const twin = videos.current[i + offset];
       if (!video || !twin || video.paused) return;
+      load(twin);
       twin.currentTime = video.currentTime;
       twin.play().catch(() => {});
     });
-    if (audible !== null && videos.current[audible + offset]) {
-      videos.current[audible].muted = true;
-      videos.current[audible + offset].muted = false;
-      setAudible(audible + offset);
+    if (sound.current !== null && videos.current[sound.current + offset]) {
+      videos.current[sound.current].muted = true;
+      sound.current += offset;
+      videos.current[sound.current].muted = false;
+      setAudible(sound.current);
     }
     el.scrollLeft += shift;
     if (drag.current) drag.current.left += shift;
   }
+  function onScroll() {
+    if (!window.matchMedia('(pointer: coarse)').matches) { recentre(); return; }
+    // Touch: moving the row during the swipe would break its momentum.
+    // Wait until it has stopped, and only act close to an end.
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => { if (!finger.current) recentre(.35, 1.9); }, 180);
+  }
+
   useEffect(() => {
-    const start = () => { if (scroller.current) scroller.current.scrollLeft = copyWidth(); };
-    start();
-    window.addEventListener('resize', start);
-    return () => window.removeEventListener('resize', start);
+    const el = scroller.current;
+    let width = el.clientWidth;
+    el.scrollLeft = copyWidth();
+    let period = copyWidth();
+    // Phones also fire "resize" when the address bar folds: only a new width counts,
+    // and the row keeps its place.
+    const onResize = () => {
+      if (el.clientWidth === width) return;
+      const place = period ? el.scrollLeft / period : 1;
+      width = el.clientWidth;
+      period = copyWidth();
+      el.scrollLeft = place * period;
+    };
+    window.addEventListener('resize', onResize);
+    return () => { window.removeEventListener('resize', onResize); clearTimeout(settle.current); };
   }, []);
 
   useEffect(() => {
+    const all = videos.current.filter(Boolean);
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(query.matches);
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-
-  // Play the cards that are on screen, pause the others (saves bandwidth).
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const video = entry.target;
-        const index = Number(video.dataset.index);
-        if (entry.isIntersecting) {
-          if (!reduced || index === audible) video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      }
-    }, { root: scroller.current, threshold: .5 });
-    videos.current.forEach(video => video && observer.observe(video));
-    return () => observer.disconnect();
-  }, [reduced, audible]);
+    const near = new Set(), visible = new Set();
+    let awake = false;
+    const refresh = video => {
+      if (awake && near.has(video)) load(video); else unload(video);
+      if (visible.has(video)) start(video); else video.pause();
+    };
+    const onMotion = () => {
+      still.current = query.matches;
+      all.forEach(video => { if (still.current && Number(video.dataset.index) !== sound.current) video.pause(); else refresh(video); });
+    };
+    still.current = query.matches;
+    const keep = set => entries => entries.forEach(entry => { set[entry.isIntersecting ? 'add' : 'delete'](entry.target); refresh(entry.target); });
+    const nearby = new IntersectionObserver(keep(near), { root: scroller.current, rootMargin: '0px 60% 0px 60%' });
+    const onScreen = new IntersectionObserver(keep(visible), { threshold: .5 });
+    const section = new IntersectionObserver(([entry]) => { awake = entry.isIntersecting; all.forEach(refresh); }, { rootMargin: '300px 0px' });
+    all.forEach(video => { nearby.observe(video); onScreen.observe(video); });
+    section.observe(scroller.current);
+    query.addEventListener('change', onMotion);
+    return () => { nearby.disconnect(); onScreen.disconnect(); section.disconnect(); query.removeEventListener('change', onMotion); };
+  }, [cards]);
 
   function toggleSound(index) {
     if (drag.current?.moved) return;
     const next = audible === index ? null : index;
+    sound.current = next;
     videos.current.forEach((video, i) => {
       if (!video) return;
       video.muted = i !== next;
-      if (i === next) video.play().catch(() => {});
-      else if (reduced) video.pause();
+      if (i === next) { load(video); video.play().catch(() => {}); }
+      else if (still.current) video.pause();
     });
     setAudible(next);
   }
@@ -116,7 +164,9 @@ export default function VideoCarousel({ reels: chosen }) {
   }
 
   return (
-    <div ref={scroller} className="home-reels" onScroll={recentre} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+    <div className="home-reels-stage"><div ref={scroller} className="home-reels" onScroll={onScroll}
+      onTouchStart={() => { finger.current = true; }} onTouchEnd={() => { finger.current = false; onScroll(); }} onTouchCancel={() => { finger.current = false; onScroll(); }}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
       <ul className="home-reels-track">
         {cards.map(({ copy, index, ...reel }) => (
           // Only the middle copy is read by screen readers and reachable with Tab.
@@ -124,8 +174,9 @@ export default function VideoCarousel({ reels: chosen }) {
             <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
               aria-label={`${reel.label} : ${audible === index ? 'couper le son' : 'activer le son'}`}
               onClick={() => toggleSound(index)}>
-              <video ref={node => { videos.current[index] = node; }} data-index={index} src={reel.src} poster={reel.poster ?? poster(reel.src)}
-                muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
+              {(reel.poster ?? poster(reel.src)) && <img src={reel.poster ?? poster(reel.src)} alt="" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
+              <video ref={node => { videos.current[index] = node; }} data-index={index} data-src={reel.src} onTimeUpdate={show}
+                muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
               <span className="home-reel-overlay"><span className="home-reel-label">{reel.label}</span></span>
               <span className="home-reel-sound" aria-hidden="true">
                 {audible === index
@@ -136,6 +187,6 @@ export default function VideoCarousel({ reels: chosen }) {
           </li>
         ))}
       </ul>
-    </div>
+    </div></div>
   );
 }

@@ -276,7 +276,7 @@
 .home-reels-all:focus-visible { outline: 2px solid #f4f1e9; outline-offset: 4px; }
 @keyframes reels-pulse { 0% { box-shadow: 0 0 0 0 rgba(169, 212, 184, .45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(169, 212, 184, 0); } }
 @keyframes reels-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
-.home-reels { overflow-x: auto; overflow-y: visible; width: 100%; padding: 2rem 0; cursor: grab; user-select: none; scrollbar-width: none;
+.home-reels { overflow-x: auto; overflow-y: hidden; width: 100%; padding: 2rem 0; cursor: grab; user-select: none; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); }
 .home-reels::-webkit-scrollbar { display: none; }
@@ -288,12 +288,26 @@
 .home-reel:hover, .home-reel[aria-pressed="true"] { transform: scale(1.04); border-color: rgba(var(--reel-accent), .7);
   box-shadow: 0 24px 72px rgba(var(--reel-accent), .35), 0 0 60px rgba(var(--reel-accent), .2), 0 0 0 1px rgba(var(--reel-accent), .3); }
 .home-reel:focus-visible { outline: 3px solid rgb(var(--reel-accent)); outline-offset: 4px; }
-.home-reel video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; background: #000; pointer-events: none; }
+.home-reel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* Transparent until a real frame is playing: the photo underneath shows meanwhile. */
+.home-reel video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.home-reel video[data-ready] { opacity: 1; }
+.home-reel { -webkit-touch-callout: none; }
 .home-reel-overlay { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; padding: 2rem 1.2rem 1.2rem; background: linear-gradient(to top, rgba(0, 0, 0, .75) 0%, transparent 100%); pointer-events: none; }
 .home-reel-label { font-size: .8rem; font-weight: 600; color: rgba(255, 255, 255, .9); text-transform: uppercase; letter-spacing: .08em; }
 .home-reel-sound { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
   background: rgba(0, 0, 0, .45); color: #fff; backdrop-filter: blur(6px); transition: background .3s, color .3s; }
 .home-reel[aria-pressed="true"] .home-reel-sound { background: rgb(var(--reel-accent)); color: #08140f; }
+@media (max-width: 800px) {
+  /* Plain shades on the edges: masking a row of videos makes phones stutter. */
+  .home-reels-stage { position: relative; }
+  .home-reels { -webkit-mask-image: none; mask-image: none; overscroll-behavior-x: contain; }
+  .home-reels-stage::before, .home-reels-stage::after { content: ''; position: absolute; z-index: 4; inset-block: 0; left: 0; width: 7%; background: linear-gradient(90deg, #08140f, rgba(8, 20, 15, 0)); pointer-events: none; }
+  .home-reels-stage::after { right: 0; left: auto; transform: scaleX(-1); }
+}
+@media (hover: none) {
+  .home-reel:hover:not([aria-pressed="true"]) { transform: none; }
+}
 @media (max-width: 768px) {
   .home-reel { width: clamp(140px, 42vw, 200px); border-width: 2px; border-radius: 20px; }
 }
