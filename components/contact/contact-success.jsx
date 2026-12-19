@@ -32,7 +32,9 @@ export default function ContactSuccess({ name, href, saved, onClose }) {
         <p id="contact-success-body">{t('Merci {name}. WhatsApp s’ouvre avec votre message : appuyez sur envoyer.', { name })}</p>
         <p role="status" aria-live="polite">{saved ? t('Votre numéro est bien noté : on vous répond ou on vous appelle en moins de 24 h.') : saved === false ? t('Pensez à appuyer sur envoyer dans WhatsApp, sinon votre message ne nous parviendra pas.') : ''}</p>
         <div className={styles.actions}>
-          <a className="home-button" href={href} target="_blank" rel="noreferrer" autoFocus><WhatsappLogoIcon size={24} aria-hidden="true" />{t('Ouvrir WhatsApp')}</a>
+          {/* A button, not a link: the address holds the visitor's name and number, and audience
+              tools record the links that are clicked. */}
+          <button className="home-button" type="button" onClick={() => { const tab = window.open(href, '_blank'); if (tab) tab.opener = null; }} autoFocus><WhatsappLogoIcon size={24} aria-hidden="true" />{t('Ouvrir WhatsApp')}</button>
           <button className={styles.link} type="button" onClick={() => dialog.current?.close()}>{t('Fermer')}</button>
         </div>
       </div>

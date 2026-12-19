@@ -47,10 +47,12 @@ function startTools() {
 }
 
 function removeCookies() {
-  const parent = window.location.hostname.split('.').slice(-2).join('.');
+  // Google writes them on the widest domain it can: try every level of the address.
+  const labels = window.location.hostname.split('.');
+  const domains = ['', ...labels.slice(1).map((_, index) => `; domain=.${labels.slice(index).join('.')}`)];
   for (const part of document.cookie.split(';')) {
     const name = part.split('=')[0].trim();
-    if (/^(_ga|_gid|_fbp|_fbc)/.test(name)) for (const domain of ['', `; domain=.${parent}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    if (/^(_ga|_gid|_fbp|_fbc)/.test(name)) for (const domain of domains) document.cookie = `${name}=; path=/; max-age=0${domain}`;
   }
 }
 
@@ -68,6 +70,7 @@ function Banner() {
   useEffect(() => {
     const saved = readChoice();
     setChoice(saved);
+    if (saved === 'no') removeCookies(); // the tools may have written one while the page was closing
     const show = () => setOpen(true);
     window.addEventListener(OPEN, show);
     // Not over the opening animation.

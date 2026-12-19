@@ -1,7 +1,7 @@
 // Audience tools. These identifiers are public: they are sent to every visitor's browser.
 // Both empty: no banner, no tracking cookie, and the legal pages say so.
 export const tracking = {
-  ga4: '', // Google Analytics, "G-XXXXXXXXXX"
+  ga4: 'G-RD47BKQ85Y', // Google Analytics, "G-XXXXXXXXXX"
   metaPixel: '', // Meta (Facebook and Instagram ads), digits only
 };
 
