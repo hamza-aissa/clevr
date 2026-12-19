@@ -11,8 +11,13 @@ const siteDescription =
 const shareImage = { url: '/og-image.jpg', width: 1200, height: 630, alt: 'Clevr Agency — Votre valeur. Rendue visible.' };
 
 export const metadata = {
+  applicationName: 'Clevr Agency',
+  // Phone numbers are already links: iPhones must not restyle other figures.
+  formatDetection: { telephone: false },
+  // Filled only if Search Console is verified with a tag instead of the DNS.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   metadataBase: new URL(getSiteOrigin() ?? 'https://clevr-agency.com'),
-  title: 'Clevr Agency | Stratégie de contenu et production vidéo',
+  title: 'Clevr Agency | Agence de croissance digitale à La Marsa',
   description: siteDescription,
   openGraph: { type: 'website', siteName: 'Clevr Agency', locale: 'fr_FR', images: [shareImage] },
   twitter: { card: 'summary_large_image', images: [shareImage] },
@@ -29,12 +34,6 @@ export default function RootLayout({ children }) {
       <head>
         {/* The opening animation plays once per visit: later pages hide it before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('clevr-splash'))document.documentElement.classList.add('splash-seen')}catch(e){}" }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@1,800&family=Inter:wght@400;500;600;700;900&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body>
         <a className="skip-link" href="#main-content">Aller au contenu</a>

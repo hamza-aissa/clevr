@@ -8,7 +8,7 @@ export default async function sitemap() {
   const [blogPosts, projects] = await Promise.all([getPublishedBlogPosts(), getPublishedProjects()]);
   const origin = getSiteOrigin();
   if (!origin) return [];
-  const pages = ['/', '/about', '/work', '/contact', '/faq', '/blog', '/confidentialite', ...services.map(service => `/services/${service.id}`), ...projects.map(project => `/work/${project.slug}`)];
+  const pages = ['/', '/about', '/work', '/contact', '/faq', '/blog', '/mentions-legales', '/confidentialite', '/cookies', ...services.map(service => `/services/${service.id}`), ...projects.map(project => `/work/${project.slug}`)];
   return [
     ...pages.map(path => ({ url: absoluteSiteUrl(path, origin) })),
     ...blogPosts.map(post => ({

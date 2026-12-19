@@ -1,3 +1,4 @@
+import { getPageMetadata } from '../../lib/page-seo.js';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
@@ -7,11 +8,11 @@ import { getPublishedProjects, getListedProjects } from '../../lib/cms.js';
 import { getPortfolio } from '../../lib/portfolio.js';
 import styles from '../../styles/work.module.css';
 
-export const metadata = {
+export const metadata = getPageMetadata({
+  path: '/work',
   title: 'Nos réalisations : vidéos, photos et sites | Clevr Agency',
   description: 'Reels, shootings photo, sites et études de cas : le travail de Clevr Agency pour les startups, les cafés, l’immobilier, la mode et les commerces en Tunisie.',
-  alternates: { canonical: '/work' },
-};
+});
 
 export const dynamic = "force-dynamic";
 export default async function WorkPage({ searchParams }) {

@@ -1,3 +1,4 @@
+import { getPageMetadata } from '../lib/page-seo.js';
 import HomeKpis from '../components/home/kpis.jsx';
 import HomeNews from '../components/home/news.jsx';
 import { getHomepageContent } from '../lib/cms.js';
@@ -12,7 +13,11 @@ import HomeContact from '../components/home/contact.jsx';
 import SiteFooter from '../components/layout/site-footer.jsx';
 import AgencyStructuredData from '../components/home/agency-structured-data.jsx';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = getPageMetadata({
+  path: '/',
+  title: 'Clevr Agency | Agence de croissance digitale à La Marsa',
+  description: 'Clevr Agency, agence de croissance digitale à La Marsa : stratégie, tournage et montage de vos reels. Devis gratuit, réponse en moins de 24 h.',
+});
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const { metrics, articles, reels, creations } = await getHomepageContent();

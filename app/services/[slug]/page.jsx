@@ -11,7 +11,9 @@ import { featuredCases } from '../../../content/featured-cases.js';
 import { getPublishedProjects, getListedProjects } from '../../../lib/cms.js';
 import { getProjectMedia } from '../../../lib/portfolio.js';
 import styles from '../../../components/services/service-page.module.css';
-import { absoluteSiteUrl } from '../../../lib/site-url.js';
+import { getPageMetadata, getServiceShareImage, serviceTitles } from '../../../lib/page-seo.js';
+import { getServiceGraph } from '../../../lib/structured-data.js';
+import StructuredData from '../../../components/ui/structured-data.jsx';
 
 export const dynamicParams = false;
 export const dynamic = 'force-dynamic';
@@ -21,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = getService(slug);
-  return service ? { title: `${service.title} | Services Clevr Agency`, description: serviceDetails[service.id].intro, alternates: { canonical: absoluteSiteUrl(getServiceHref(service)) } } : {};
+  return service ? getPageMetadata({ path: getServiceHref(service), title: serviceTitles[service.id], description: `${serviceDetails[service.id].intro} Devis gratuit, réponse en moins de 24 h.`, image: getServiceShareImage(service.id), imageAlt: `${service.title}, un service de Clevr Agency` }) : {};
 }
 
 export default async function ServicePage({ params }) {
@@ -43,6 +45,7 @@ export default async function ServicePage({ params }) {
   const next = services[(position + 1) % services.length];
 
   return <>
+    <StructuredData data={getServiceGraph(service, detail.intro, getServiceHref(service))} />
     <SiteHeader />
     <main id="main-content" className={`page-frame ${styles.page}`} data-page="service">
       <header className={styles.hero} data-tone={detail.tone} style={{ background: detail.background }}>

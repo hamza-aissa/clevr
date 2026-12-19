@@ -1,14 +1,15 @@
+import { getPageMetadata } from '../../lib/page-seo.js';
 import PageCta from '../../components/ui/page-cta.jsx';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import { faqGroups } from '../../content/faq.js';
 import styles from './faq.module.css';
 
-export const metadata = {
+export const metadata = getPageMetadata({
+  path: '/faq',
   title: 'Questions fréquentes | Clevr Agency',
   description: 'Services, devis gratuit, délais : les réponses à vos questions avant de commencer avec Clevr Agency.',
-  alternates: { canonical: '/faq' },
-};
+});
 
 export default function FaqPage() {
   return (

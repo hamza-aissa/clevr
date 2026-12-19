@@ -30,8 +30,9 @@
 .contact > p { margin-block-start: 16px; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted-dark); }
 .footer a:hover { color: var(--sage); text-decoration: underline; text-underline-offset: 5px; }
 .footer a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; border-radius: 4px; }
-.bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-block-start: 48px; padding-block-start: 24px; border-block-start: 1px solid #ffffff2e; }
-.bottom a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; }
+.bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 24px; padding-block: 20px; border-block-start: 1px solid #ffffff2e; }
+.bottom nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 .bottom p, .bottom a { font-size: 14px; line-height: 1.6; color: var(--muted-dark); }
 .signature { position: relative; width: min(980px, 100%); margin-inline: auto; margin-block-start: 48px; padding-block-start: 12px; user-select: none; background: radial-gradient(ellipse at 50% 100%, #a8b5a059, transparent 65%); }
 
@@ -48,7 +49,7 @@
   .panel { padding-block-start: 32px; padding-inline: 24px; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   .contact { grid-column: 1 / -1; }
-  .bottom { margin-block-start: 32px; flex-direction: column; gap: 8px; }
+  .bottom { flex-direction: column; align-items: flex-start; }
   .signature { margin-block-start: 32px; }
 }
 

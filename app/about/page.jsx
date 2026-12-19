@@ -1,3 +1,4 @@
+import { getPageMetadata } from '../../lib/page-seo.js';
 import SiteHeader from '../../components/layout/site-header.jsx';
 import SiteFooter from '../../components/layout/site-footer.jsx';
 import AboutHero from '../../components/about/hero.jsx';
@@ -6,11 +7,11 @@ import AboutBand from '../../components/about/band.jsx';
 import AgencyValues from '../../components/about/values.jsx';
 import PageCta from '../../components/ui/page-cta.jsx';
 
-export const metadata = {
-  title: 'À propos de Clevr Agency',
+export const metadata = getPageMetadata({
+  path: '/about',
+  title: 'L’agence, à La Marsa depuis 2024 | Clevr Agency',
   description: 'Clevr Agency, agence de croissance digitale à La Marsa depuis 2024 : stratégie, tournage et montage de vos reels.',
-  alternates: { canonical: '/about' },
-};
+});
 
 export default function AboutPage() {
   return (

@@ -1,6 +1,7 @@
 import { services as serviceOffers } from '../../content/services.js';
 import NewsletterForm from '../newsletter/newsletter-form.jsx';
 import Link from 'next/link';
+import { legalLinks } from '../../content/legal.js';
 import styles from './site-footer.module.css';
 import BrandLogo from '../ui/brand-logo.jsx';
 
@@ -57,12 +58,12 @@ export default function SiteFooter() {
           <div><h2 id="newsletter-title">Nos conseils vidéo, par email.</h2><p>Idées de contenus et coulisses de nos tournages.</p></div>
           <NewsletterForm />
         </section>
-        <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} Clevr Agency</p>
-          <Link href="/confidentialite">Confidentialité</Link>
-          <p>Tous droits réservés.</p>
-        </div>
         <div className={styles.signature} aria-hidden="true"><BrandLogo outlined /></div>
+        {/* Last line of every page: copyright and legal pages. */}
+        <div className={styles.bottom}>
+          <p>© {new Date().getFullYear()} Clevr Agency. Tous droits réservés.</p>
+          <nav aria-label="Pages légales">{legalLinks.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+        </div>
       </div>
     </footer>
   );

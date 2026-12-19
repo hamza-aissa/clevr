@@ -1,0 +1,72 @@
+// Legal pages. They describe what the site really does: update them with the forms,
+// the hosting or any audience tool, then change the date.
+export const legalUpdated = '19 décembre 2026';
+
+export const legalLinks = [
+  ['/mentions-legales', 'Mentions légales'],
+  ['/confidentialite', 'Confidentialité'],
+  ['/cookies', 'Cookies'],
+];
+
+const email = { label: 'contact@clevr-agency.com', href: 'mailto:contact@clevr-agency.com' };
+const phone = { label: '+216 28 762 120', href: 'tel:+21628762120' };
+
+export const legalPages = {
+  '/mentions-legales': {
+    title: 'Mentions légales',
+    description: 'Qui est derrière le site de Clevr Agency : éditeur, matricule fiscal, hébergement et droits sur les contenus.',
+    lead: 'Qui est derrière ce site, en clair.',
+    sections: [
+      { title: 'L’éditeur', facts: [
+        ['Nom commercial', 'Clevr Growth Agency (Clevr Agency)'],
+        ['Responsable', 'Chedli Omrane, auto-entrepreneur'],
+        ['Matricule fiscal', '1991248T'],
+        ['Adresse', '05 Rue Ibn Eroumi, La Marsa, Tunisie'],
+        ['Téléphone', phone],
+        ['Email', email],
+      ] },
+      { title: 'La publication', paragraphs: ['Chedli Omrane est responsable de ce qu’on publie ici.'] },
+      { title: 'L’hébergement', paragraphs: ['On héberge le site nous-mêmes, sur notre serveur en Tunisie. Cloudflare, Inc. (États-Unis) le distribue et le protège.'] },
+      { title: 'Nos contenus', paragraphs: [
+        'Les textes, les vidéos, les photos et le design de ce site sont à Clevr ou à ses clients. Les logos restent à leurs marques.',
+        'Vous voulez en reprendre un ? Demandez-nous d’abord. Partager un lien, c’est toujours oui.',
+      ] },
+      { title: 'Les projets de nos clients', paragraphs: ['On montre le travail qu’on a fait. Vous êtes concerné et vous voulez retirer une image ou une vidéo ? Écrivez-nous, on s’en occupe.'] },
+      { title: 'Une erreur, un lien cassé ?', paragraphs: ['On vérifie ce qu’on publie, mais on peut se tromper. Dites-le-nous, on corrige. Pour les sites vers lesquels on renvoie, ce sont leurs règles qui s’appliquent.'], contact: true },
+    ],
+  },
+  '/confidentialite': {
+    title: 'Confidentialité',
+    description: 'Ce que Clevr Agency fait des informations que vous envoyez sur ce site, et comment les faire corriger ou supprimer.',
+    lead: 'Vous nous confiez vos coordonnées. Voilà ce qu’on en fait, et ce qu’on n’en fait pas.',
+    sections: [
+      { title: 'Ce que vous nous envoyez', items: [
+        'Le formulaire : votre nom, votre email, votre message. Le reste est facultatif.',
+        'La newsletter : votre email et la date de votre accord.',
+        'Un commentaire : votre nom et votre message, visibles par tous après validation.',
+        'Un appel ou un WhatsApp : votre numéro et ce que vous nous dites.',
+      ] },
+      { title: 'À quoi ça sert', paragraphs: ['À vous répondre, à préparer votre devis et à vous envoyer nos conseils si vous les avez demandés. C’est tout. On ne vend rien à personne.'] },
+      { title: 'Qui y a accès', paragraphs: [
+        'L’équipe Clevr. Vos informations sont sur notre serveur, en Tunisie, avec une copie de sauvegarde chiffrée chez Google.',
+        'Cloudflare fait passer les visites et Resend envoie nos emails. Ces services peuvent traiter des données hors de Tunisie, comme votre adresse IP.',
+      ] },
+      { title: 'Combien de temps', paragraphs: ['La newsletter : jusqu’à votre désabonnement. Le reste : tant qu’on en a besoin pour vous répondre ou travailler ensemble.'] },
+      { title: 'Vos droits', paragraphs: ['Vous voulez voir, corriger ou supprimer vos informations ? Un email suffit. La loi tunisienne (loi organique n° 2004-63) vous protège, et l’INPDP est l’autorité à contacter en cas de problème.'], contact: true },
+    ],
+  },
+  '/cookies': {
+    title: 'Cookies',
+    description: 'Le site de Clevr Agency n’utilise ni cookie publicitaire ni outil de suivi. Ce que votre navigateur retient, et comment l’effacer.',
+    lead: 'Pas de pub, pas de suivi. Donc pas de bandeau à fermer.',
+    sections: [
+      { title: 'Ce que votre navigateur retient', paragraphs: ['Deux petites choses, qui restent chez vous :'], items: [
+        'L’animation d’ouverture a déjà été jouée. Effacé quand vous fermez l’onglet.',
+        'Les articles que vous enregistrez. Gardé jusqu’à ce que vous les retiriez.',
+      ] },
+      { title: 'La sécurité', paragraphs: ['Cloudflare protège le site. Il peut poser un cookie technique pour reconnaître les robots. Il ne sert pas à la publicité.'] },
+      { title: 'Tout effacer', paragraphs: ['Dans les réglages de votre navigateur, supprimez les données de clevr-agency.com. Le site marchera toujours.'] },
+      { title: 'Si ça change', paragraphs: ['Si on ajoute un jour un outil qui dépose des cookies de suivi, on vous demandera votre accord avant.'], contact: true },
+    ],
+  },
+};
