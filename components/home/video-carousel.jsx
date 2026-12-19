@@ -118,10 +118,25 @@ export default function VideoCarousel({ reels: chosen }) {
     const all = videos.current.filter(Boolean);
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const near = new Set(), visible = new Set();
-    let awake = false;
+    let awake = false, timer = 0;
+    // Preparing several videos in the same instant makes a phone miss images while scrolling:
+    // they are taken one by one, the card on screen first, well before the row is reached.
+    const waiting = new Set();
+    const prepare = () => {
+      timer = 0;
+      const video = [...waiting].find(item => visible.has(item)) ?? [...waiting][0];
+      if (!video) return;
+      waiting.delete(video);
+      load(video);
+      if (visible.has(video)) start(video);
+      if (waiting.size) timer = setTimeout(prepare, 260);
+    };
     const refresh = video => {
-      if (awake && near.has(video)) load(video); else unload(video);
-      if (visible.has(video)) start(video); else video.pause();
+      if (!awake || !near.has(video)) { waiting.delete(video); unload(video); return; }
+      if (!video.getAttribute('src')) {
+        waiting.add(video);
+        timer ||= setTimeout(prepare, 60);
+      } else if (visible.has(video)) start(video); else video.pause();
     };
     const onMotion = () => {
       still.current = query.matches;
@@ -131,11 +146,11 @@ export default function VideoCarousel({ reels: chosen }) {
     const keep = set => entries => entries.forEach(entry => { set[entry.isIntersecting ? 'add' : 'delete'](entry.target); refresh(entry.target); });
     const nearby = new IntersectionObserver(keep(near), { root: scroller.current, rootMargin: '0px 60% 0px 60%' });
     const onScreen = new IntersectionObserver(keep(visible), { threshold: .5 });
-    const section = new IntersectionObserver(([entry]) => { awake = entry.isIntersecting; all.forEach(refresh); }, { rootMargin: '300px 0px' });
+    const section = new IntersectionObserver(([entry]) => { awake = entry.isIntersecting; all.forEach(refresh); }, { rootMargin: '700px 0px' });
     all.forEach(video => { nearby.observe(video); onScreen.observe(video); });
     section.observe(scroller.current);
     query.addEventListener('change', onMotion);
-    return () => { nearby.disconnect(); onScreen.disconnect(); section.disconnect(); query.removeEventListener('change', onMotion); };
+    return () => { clearTimeout(timer); nearby.disconnect(); onScreen.disconnect(); section.disconnect(); query.removeEventListener('change', onMotion); };
   }, [cards]);
 
   function toggleSound(index) {

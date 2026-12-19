@@ -34,6 +34,8 @@ export default function RootDocument({ locale, fonts, children }) {
     // The script below adds a class before React starts: the difference is expected.
     <html lang={locale} dir={directions[locale]} className={fonts} suppressHydrationWarning>
       <head>
+        {/* The logo is drawn by CSS: without this line it would only be requested after the styles. */}
+        <link rel="preload" as="image" type="image/svg+xml" href="/brand/clevr-wordmark-mask.svg" crossOrigin="anonymous" />
         {/* The opening animation plays once per visit: later pages hide it before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('clevr-splash'))document.documentElement.classList.add('splash-seen')}catch(e){}" }} />
       </head>

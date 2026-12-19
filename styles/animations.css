@@ -57,46 +57,31 @@
     transform: translateX(0);
   }
 }
-/* Loader capsule path: percentage coordinates are tied to the wordmark, including the pause at the lower-right period. */
+/* Loader capsule: the period of the logo slides along the wordmark and stretches on the way.
+   Only `transform` moves, in percentages of the period's own size, so the phone's graphics chip
+   plays it alone: it stays smooth while the page is still loading. The pill is made of two round
+   ends and a bar, because stretching a single one would flatten its ends. */
 @keyframes loader-capsule-position {
-  0%, 4.444% {
-    left: var(--logo-dot-x);
-    top: var(--logo-dot-y);
-  }
-  15.556% {
-    left: 18.932%;
-    top: 50%;
-  }
-  21.111%, 25.556% {
-    left: 5.583%;
-    top: 50%;
-  }
-  34.444% {
-    left: 87.379%;
-    top: 50%;
-  }
-  43.333%, 100% {
-    left: var(--logo-dot-x);
-    top: var(--logo-dot-y);
-  }
+  0%, 4.444% { transform: translate(-50%, -50%); }
+  15.556% { transform: translate(-1129.87%, -151.724%); }
+  21.111%, 25.556% { transform: translate(-1326.43%, -151.724%); }
+  34.444% { transform: translate(-122.057%, -151.724%); }
+  43.333%, 100% { transform: translate(-50%, -50%); }
 }
-/* Loader capsule stretch: widens during travel and returns to the original period width at rest. */
-@keyframes loader-capsule-width {
-  0%, 4.444% {
-    width: var(--logo-dot-width);
-  }
-  11.111% {
-    width: 21.359%;
-  }
-  17.222%, 25.556% {
-    width: var(--logo-dot-width);
-  }
-  30.556% {
-    width: 24.272%;
-  }
-  36.667%, 100% {
-    width: var(--logo-dot-width);
-  }
+@keyframes loader-capsule-start {
+  0%, 4.444%, 17.222%, 25.556%, 36.667%, 100% { transform: translateX(0); }
+  11.111% { transform: translateX(-107.246%); }
+  30.556% { transform: translateX(-128.692%); }
+}
+@keyframes loader-capsule-end {
+  0%, 4.444%, 17.222%, 25.556%, 36.667%, 100% { transform: translateX(0); }
+  11.111% { transform: translateX(107.246%); }
+  30.556% { transform: translateX(128.692%); }
+}
+@keyframes loader-capsule-bar {
+  0%, 4.444%, 17.222%, 25.556%, 36.667%, 100% { transform: scaleX(0); }
+  11.111% { transform: scaleX(2.14491); }
+  30.556% { transform: scaleX(2.57383); }
 }
 
 /* Keep this interaction in the same cascade layer as its original base styles. */
@@ -967,9 +952,21 @@ img.real-logo {
 /* Run the capsule path and width keyframes together; both keep their final state. */
 .loader-capsule {
   transform: translate(-50%, -50%);
-  animation: loader-capsule-position 3s cubic-bezier(.28, 0, .72, 1) both,
-    loader-capsule-width 3s cubic-bezier(.28, 0, .72, 1) both;
+  background: none;
+  will-change: transform;
+  animation: loader-capsule-position 3s cubic-bezier(.28, 0, .72, 1) both;
 }
+.loader-capsule::before, .loader-capsule::after, .loader-capsule > i {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #274b39;
+  will-change: transform;
+  animation: loader-capsule-start 3s cubic-bezier(.28, 0, .72, 1) both;
+}
+.loader-capsule::after { animation-name: loader-capsule-end; }
+.loader-capsule > i { border-radius: 0; animation-name: loader-capsule-bar; }
 /* Accessibility: honor prefers-reduced-motion by stopping animations/transitions and resolving affected scenes to stable, visible states. */
 @media (prefers-reduced-motion: reduce) {
   /* Preserve the existing transition, opacity, or static filter used by this element. */
@@ -981,9 +978,10 @@ img.real-logo {
     animation: none !important;
   }
   /* Run the capsule path and width keyframes together; both keep their final state. */
-  .loader-capsule {
+  .loader-capsule, .loader-capsule::before, .loader-capsule::after, .loader-capsule > i {
     animation: none !important;
   }
+  .loader-capsule > i { display: none; }
   /* Final wordmark entrance overrides the earlier shared letter animation; retain this timing and source order. */
   .loader-word .loader-letter {
     opacity: 1;

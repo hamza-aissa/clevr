@@ -14,7 +14,7 @@ export default function BrandLogo({ outlined = false, animated = false }) {
       <span className={`${styles.word}${animated ? ' loader-word' : ''}`}>
         {'Clevr'.split('').map((letter, index) => <span className={`${styles.letter}${animated ? ' loader-letter' : ''}`} key={index} />)}
       </span>
-      <span className={`${styles.dot}${animated ? ' loader-capsule' : ''}`} />
+      <span className={`${styles.dot}${animated ? ' loader-capsule' : ''}`}>{animated && <i />}</span>
     </span>
   );
 }
