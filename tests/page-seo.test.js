@@ -28,7 +28,7 @@ test('a page declares the same address to Google and to social networks', () => 
   assert.equal(metadata.openGraph.title, 'FAQ');
 });
 
-test('the footer links to every legal page, and the street address stays out of the Google listing', () => {
+test('the footer links to every legal page, and no street address is published', () => {
   assert.deepEqual(legalLinks.map(([href]) => href).sort(), Object.keys(legalPages).sort());
-  assert.doesNotMatch(JSON.stringify(getAgencyGraph('https://example.test')), /streetAddress/);
+  assert.doesNotMatch(JSON.stringify([getAgencyGraph('https://example.test'), legalPages]), /streetAddress|\bRue\b/);
 });

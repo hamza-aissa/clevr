@@ -21,7 +21,7 @@ export const legalPages = {
         ['Nom commercial', 'Clevr Growth Agency (Clevr Agency)'],
         ['Responsable', 'Chedli Omrane, auto-entrepreneur'],
         ['Matricule fiscal', '1991248T'],
-        ['Adresse', '05 Rue Ibn Eroumi, La Marsa, Tunisie'],
+        ['Adresse', 'La Marsa, Tunisie'],
         ['Téléphone', phone],
         ['Email', email],
       ] },
