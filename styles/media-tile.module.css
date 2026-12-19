@@ -58,6 +58,13 @@ ul:has(> li > .tile[data-phase=open]) > li:not(:has(> .tile[data-phase=open])) {
   .play { top: 8px; right: 8px; width: 30px; height: 30px; }
   .name { left: 10px; right: 10px; bottom: 9px; font-size: 12px; }
 }
+@media (max-width: 800px) {
+  /* Photos of a carousel are already large: swiping is enough, no button on top. */
+  [data-rail] .trigger:not([data-tile-video]) { display: none; }
+  [data-rail] .tile[data-phase=open] .stage { box-shadow: none; }
+  /* The carousel would cut the shadow of the phones straight. */
+  [data-rail] .tile[data-phone] .stage > img { filter: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tile, .stage, .video, ul > li:has(> .tile) { transition: none; }
   .tile:not([data-phase]):hover { translate: none; }

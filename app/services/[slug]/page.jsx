@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import SiteHeader from '../../../components/layout/site-header.jsx';
 import SiteFooter from '../../../components/layout/site-footer.jsx';
 import MediaTile from '../../../components/portfolio/media-tile.jsx';
+import Rail from '../../../components/ui/rail.jsx';
 import ServiceFan from '../../../components/services/service-fan.jsx';
 import { getService, getServiceHref, services } from '../../../content/services.js';
 import { serviceDetails } from '../../../content/service-details.js';
@@ -66,23 +67,23 @@ export default async function ServicePage({ params }) {
 
       <section className={`${styles.wrap} ${styles.section}`} id="service-scope" aria-labelledby="service-scope-title">
         <div className={styles.heading}><h2 id="service-scope-title">Ce que vous recevez.</h2><p>{detail.fit}</p></div>
-        <ul className={styles.scope}>{detail.scope.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>
+        <Rail className={styles.scope}>{detail.scope.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</Rail>
       </section>
 
       {gallery.length > 0 && <section className={styles.gallery} aria-labelledby="service-work-title">
         <div className={styles.wrap}>
           <div className={styles.heading}><h2 id="service-work-title">{detail.workTitle ?? 'Déjà fait pour nos clients.'}</h2>
             <Link className={styles.textLink} href="/work">Toutes nos réalisations</Link></div>
-          <ul>{gallery.map(item => <li key={item.src}><MediaTile item={item} /></li>)}</ul>
+          <Rail data-rail-media>{gallery.map(item => <li key={item.src}><MediaTile item={item} sizes="(max-width: 800px) 74vw, 25vw" /></li>)}</Rail>
         </div>
       </section>}
 
       <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="service-method-title">
         <div className={styles.heading}><h2 id="service-method-title">Comment ça se passe.</h2><p><strong>Pour commencer.</strong> {detail.preparation}</p></div>
-        <ol className={styles.method}>
+        <Rail as="ol" className={styles.method}>
           <li><span aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>Réponse en moins de 24 h. Devis gratuit après un premier échange.</p></li>
           {detail.process.map((item, index) => <li key={item.title}><span aria-hidden="true">{index + 2}</span><h3>{item.title}</h3><p>{item.body}</p></li>)}
-        </ol>
+        </Rail>
       </section>
 
       {study && <section className={styles.wrap} aria-label="Un projet lié à ce service"><Link className={styles.study} href={`/work/${studyProject.slug}`}>

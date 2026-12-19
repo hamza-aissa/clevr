@@ -1,0 +1,17 @@
+/* Rows of cards become carousels on phones (components/ui/rail.jsx).
+   Nothing here applies above 800px: the computer layout is left untouched.
+   The repeated attribute outweighs the grid rules of each page. */
+.rail-bar { display: none; }
+@media (max-width: 800px) {
+  [data-rail][data-rail][data-rail] { display: flex; flex-flow: row nowrap; align-items: stretch; gap: 12px;
+    margin: -8px calc(var(--rail-edge, 20px) * -1); padding: 8px var(--rail-edge, 20px); scroll-padding-inline: var(--rail-edge, 20px);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  [data-rail]::-webkit-scrollbar { display: none; }
+  [data-rail][data-rail][data-rail] > * { flex: 0 0 var(--rail-item, 84%); width: auto; max-width: 440px; min-width: 0; margin: 0; scroll-snap-align: start; }
+  /* Visuals keep their own shape, all the same height; wide ones use the full width. */
+  [data-rail][data-rail][data-rail][data-rail-media] { align-items: center; }
+  [data-rail][data-rail][data-rail][data-rail-media] > * { flex: 0 0 min(88%, calc(var(--rail-height, 440px) * var(--ratio, .5625))) !important; /* over the inline flex-grow */ max-width: none; scroll-snap-align: center; }
+  [data-rail] + .rail-bar { display: block; position: relative; width: 72px; height: 3px; margin: 24px auto 0; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 18%, transparent); }
+  [data-rail] + .rail-bar[data-idle] { display: none; }
+  .rail-bar > i { position: absolute; inset-block: 0; left: calc((1 - var(--size, .3)) * var(--at, 0) * 100%); width: calc(var(--size, .3) * 100%); border-radius: inherit; background: currentColor; }
+}

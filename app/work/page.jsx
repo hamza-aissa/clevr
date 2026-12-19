@@ -21,7 +21,7 @@ export default async function WorkPage({ searchParams }) {
   const cases = pinnedCases.flatMap(slug => {
     const study = featuredCases[slug];
     const project = projects.find(item => item.slug === slug);
-    return project ? [{ slug, name: project.name, kind: study.kind, card: study.card }] : [];
+    return project ? [{ slug, name: project.name, kind: study.kind, card: study.card, proof: study.proof }] : [];
   });
   return (
     <>

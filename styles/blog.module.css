@@ -6,12 +6,6 @@
 /* Same titles as the Projets and Agence pages. */
 .hero h1 { font-size: clamp(44px, 6.4vw, 92px); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .hero p { max-width: 62ch; margin: 24px auto 0; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted); text-wrap: pretty; }
-.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-.filters button { font-weight: 600; isolation: isolate; position: relative; min-height: 44px; padding: 11px 20px; border: 1px solid var(--line-dark); border-radius: 999px; background: var(--surface); color: var(--text-primary); font-family: inherit; font-size: 15px; line-height: 1.4; cursor: pointer; transition: color .2s, border-color .2s; }
-.filters button > span:last-child { position: relative; z-index: 1; }
-.filters button[aria-pressed=true] { color: var(--surface); border-color: var(--green); }
-.filters button:hover:not([aria-pressed=true]) { color: var(--green); border-color: var(--green); }
-.filterSurface { position: absolute; inset: -1px; border-radius: 999px; background: var(--green); }
 .posts { padding-block: var(--blog-section-space); }
 .postsHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
 .postsHeading h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
@@ -146,8 +140,6 @@
   .wrap { width: calc(100% - 48px); }
   .hero { padding-block: 120px 48px; }
   .hero p { margin-top: 20px; }
-  .filters { gap: 8px; margin-top: 28px; }
-  .filters button { padding: 10px 14px; font-size: 13px; }
   .postsHeading { align-items: start; gap: 16px; margin-bottom: 32px; }
   .postsHeading > span { font-size: 12px; padding-top: 7px; }
   .postGrid { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; }
@@ -182,7 +174,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal { transform: none !important; opacity: 1 !important; }
-  .filters button, .cardImage img, .shareButtons a, .shareButtons button, .comments summary > svg { transition: none; }
+  .cardImage img, .shareButtons a, .shareButtons button, .comments summary > svg { transition: none; }
   .cardLink:hover .cardImage img { transform: none; }
 }
 

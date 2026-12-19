@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChatsCircleIcon } from '@phosphor-icons/react/dist/csr/ChatsCircle';
 import { FrameCornersIcon } from '@phosphor-icons/react/dist/csr/FrameCorners';
@@ -29,6 +29,7 @@ export default function Collaboration({ creations }) {
   const stepId = index => `${id}-step-${index}`;
   const [active, setActive] = useState(0);
   const reduced = useReducedMotion();
+  const touch = useRef(null);
   return <section className="home-section home-wrap" aria-labelledby={`${id}-title`}>
     <h2 id={`${id}-title`} className={styles.heading}>Comment nous<br />travaillons.</h2>
     <div className={styles.workspace}>
@@ -45,7 +46,15 @@ export default function Collaboration({ creations }) {
           {active === i && <motion.span className={styles.tabDot} layoutId={`${id}-active-step`} transition={{ duration: .3 }} />}
         </button>)}
       </div>
-      <div className={styles.canvas} id={panelId} role="tabpanel" aria-labelledby={stepId(active)}>
+      <div className={styles.canvas} id={panelId} role="tabpanel" aria-labelledby={stepId(active)}
+        onTouchStart={event => { touch.current = [event.touches[0].clientX, event.touches[0].clientY]; }}
+        onTouchEnd={event => {
+          if (!touch.current) return;
+          const x = event.changedTouches[0].clientX - touch.current[0];
+          const y = event.changedTouches[0].clientY - touch.current[1];
+          touch.current = null;
+          if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5) setActive(current => Math.max(0, Math.min(2, current + (x < 0 ? 1 : -1))));
+        }}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={active} className={styles.scene} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: .22, ease }}>
             {active === 0 ? <div className={styles.conversation}>
@@ -69,6 +78,8 @@ export default function Collaboration({ creations }) {
           </motion.div>
         </AnimatePresence>
       </div>
+      {/* Phones: the tabs only carry their title, the sentence sits under the picture. */}
+      <p className={styles.phoneCopy} aria-hidden="true">{steps[active].copy}</p>
     </div>
   </section>;
 }

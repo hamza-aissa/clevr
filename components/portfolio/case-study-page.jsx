@@ -3,6 +3,8 @@ import JustifiedGallery from './justified-gallery.jsx';
 import MediaTile from './media-tile.jsx';
 import SiteWindow from './site-window.jsx';
 import { websites } from '../../content/websites.js';
+import Rail from '../ui/rail.jsx';
+import MetricCountUp from './metric-count-up.jsx';
 import CaseCard from './case-card.jsx';
 import { featuredCases, getStudy, pinnedCases } from '../../content/featured-cases.js';
 import { getService, getServiceHref } from '../../content/services.js';
@@ -57,24 +59,26 @@ export default function CaseStudyPage({ project, projects }) {
       <dl className={`${styles.wrap} ${styles.facts}`}>{study.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
     </header>
 
-    {study.results.length > 0 && <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="case-results">
-      <div className={styles.heading}><p>Les résultats</p><h2 id="case-results">Ce que ça a donné.</h2></div>
-      <dl className={styles.results}>{study.results.map(result => <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>)}</dl>
+    {study.results.length > 0 && <section className={styles.outcome} aria-labelledby="case-results"><div className={styles.wrap}>
+      <div className={styles.heading}><p>{study.resultsEyebrow ?? 'Les résultats'}</p><h2 id="case-results">{study.resultsTitle ?? 'Ce que ça a donné.'}</h2>
+        {study.resultsText && <p className={styles.outcomeText}>{study.resultsText}</p>}</div>
+      <dl className={styles.results}>{study.results.map((result, index) => <div key={result.label}><dt>{result.label}</dt><dd><MetricCountUp value={result.value} delay={index * .1} /></dd></div>)}</dl>
+      {study.views && <ViewBars {...study.views} />}
       {study.resultsSource && <p className={styles.source}>{study.resultsSource}</p>}
-    </section>}
+    </div></section>}
 
     {(study.start.length > 0 || study.startText?.length > 0) && <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="case-start">
       <div className={styles.heading}><p>Le point de départ</p><h2 id="case-start">{study.startTitle}</h2></div>
       {study.startText?.map(text => <p className={styles.startText} key={text}>{text}</p>)}
-      {study.start.length > 0 && <ul className={styles.start}>{study.start.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</ul>}
+      {study.start.length > 0 && <Rail className={styles.start}>{study.start.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}</Rail>}
     </section>}
 
     {study.work.length > 0 && <section className={styles.work} aria-labelledby="case-work">
       <div className={styles.wrap}>
         <div className={styles.heading}><p>Ce qu’on a fait</p><h2 id="case-work">{study.workTitle}</h2></div>
-        <ol className={styles.steps}>{study.work.map((item, index) => <li key={item.title}>
+        <Rail as="ol" className={styles.steps}>{study.work.map((item, index) => <li key={item.title}>
           <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.body}</p>
-        </li>)}</ol>
+        </li>)}</Rail>
       </div>
     </section>}
 
@@ -107,9 +111,9 @@ export default function CaseStudyPage({ project, projects }) {
 
     {study.services.length > 0 && <section className={`${styles.wrap} ${styles.section} ${gallery ? styles.services : ''}`} aria-labelledby="case-services">
       <div className={styles.heading}><p>Les services</p><h2 id="case-services">Utilisés pour {project.name}.</h2></div>
-      <ul className={styles.serviceList} data-many={study.services.length > 4 || undefined}>{study.services.map(getService).filter(Boolean).map(service => <li key={service.id}><Link href={getServiceHref(service)}>
+      <Rail className={styles.serviceList} data-many={study.services.length > 4 || undefined}>{study.services.map(getService).filter(Boolean).map(service => <li key={service.id}><Link href={getServiceHref(service)}>
         <h3>{service.title}<span aria-hidden="true">→</span></h3><p>{service.benefit}</p>
-      </Link></li>)}</ul>
+      </Link></li>)}</Rail>
     </section>}
 
     <section className={styles.cta} aria-labelledby="case-cta">
@@ -122,14 +126,24 @@ export default function CaseStudyPage({ project, projects }) {
 
     {others.length > 0 && <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="case-others">
       <div className={styles.othersHeading}><h2 id="case-others">Les études de cas.</h2><Link className={styles.textLink} href="/work">Toutes nos réalisations</Link></div>
-      <ul className={styles.others}>{others.map((other, index) => { const item = featuredCases[other.slug]; return <li key={other.slug}>
-        <CaseCard slug={other.slug} name={other.name} kind={item.kind} text={item.title} tone={index % 2 ? 'clair' : 'vert'} order={index} action={item.label ? 'Voir le projet' : undefined} />
-      </li>; })}</ul>
+      <Rail className={styles.others}>{others.map((other, index) => { const item = featuredCases[other.slug]; return <li key={other.slug}>
+        <CaseCard slug={other.slug} name={other.name} kind={item.kind} text={item.title} proof={item.proof} tone={index % 2 ? 'clair' : 'vert'} order={index} action={item.label ? 'Voir le projet' : undefined} />
+      </li>; })}</Rail>
     </section>}
   </>;
 }
 
 function Gallery({ items, className = '' }) {
   if (!items.length) return null;
-  return <ul className={`${styles.media} ${className}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 46vw, 33vw" /></li>)}</ul>;
+  return <div className={styles.gallery}><Rail className={`${styles.media} ${className}`} data-rail-media>{items.map(item => <li key={item.src} style={item.width && item.height ? { '--ratio': item.width / item.height } : undefined}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 74vw, 33vw" /></li>)}</Rail></div>;
+}
+
+// One bar per video, drawn to the same scale from zero, with its figure beside it.
+function ViewBars({ title, items, note }) {
+  const highest = Math.max(...items.map(item => item.value));
+  return <figure className={styles.views}>
+    <figcaption>{title}</figcaption>
+    <ol>{items.map(item => <li key={item.label} style={{ '--share': item.value / highest }}><i aria-hidden="true" /><span>{item.label}<span className="sr-only"> vues</span></span></li>)}</ol>
+    {note && <p>{note}</p>}
+  </figure>;
 }

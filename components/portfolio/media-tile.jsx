@@ -46,6 +46,11 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
     holder.style.transform = 'none';
     const rect = element.getBoundingClientRect();
     [holder.style.transform, holder.style.transition] = before;
+    if (getRail()) {
+      const middle = rect.top + rect.height / 2 - (window.innerHeight + HEADER - EDGE) / 2;
+      const hidden = rect.top < HEADER || rect.bottom > window.innerHeight - EDGE;
+      return { box: { left: 0, top: 0, width: rect.width, height: rect.height }, shift: hidden ? middle : 0 };
+    }
     const viewWidth = document.documentElement.clientWidth;
     const viewHeight = window.innerHeight;
     const player = media.current;
@@ -63,6 +68,12 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
     const offset = rect.top + top < HEADER || rect.top + top + height > viewHeight - EDGE / 2
       ? rect.top + top - Math.max(HEADER, (viewHeight + HEADER - EDGE - height) / 2) : 0;
     return { box: { left, top, width, height }, shift: offset };
+  }
+
+  // In a phone carousel the visual plays in its own card: growing would be cut off.
+  function getRail() {
+    const rail = tile.current?.closest('[data-rail]');
+    return rail && getComputedStyle(rail).overflowX === 'auto' ? rail : null;
   }
 
   function nextTrigger() {
@@ -91,6 +102,11 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
         setMuted(true);
         player.play().catch(() => {});
       });
+    }
+    const rail = getRail();
+    if (rail) {
+      const card = tile.current.parentElement;
+      rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
     }
     const target = measure();
     setBox(target.box);

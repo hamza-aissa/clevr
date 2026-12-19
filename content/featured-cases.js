@@ -1,12 +1,16 @@
 // Projects with a full page. Every sentence comes from the project records.
 // `results` stays empty until the client's real figures are available: each entry is
-// { value: '×4', label: '…' } and `resultsSource` names the tool and the period.
-// The results block appears on the page as soon as it is filled in.
+// { value: '+17K', label: '…' } and `resultsSource` says where they come from and when.
+// The results block appears on the page as soon as it is filled in, under `resultsTitle`
+// and `resultsText`. `views` adds one bar per video ({ value, label }), drawn to scale.
+// `proof` is the key figure shown on the case-study card.
+// Figures given by Chedly on 19 December 2026.
 export const featuredCases = {
   'marwen-riahi': {
     kind: 'Psychologue',
     title: 'Connu à la radio, enfin visible en ligne.',
     highlight: 'enfin visible en ligne.',
+    proof: '+98K abonnés sur trois réseaux',
     card: 'Ses podcasts et ses passages radio deviennent des reels et des carrousels.',
     intro: 'Marwen Riahi est psychologue, connu à la radio et à la télévision, mais presque absent des réseaux. On a transformé ses podcasts et ses passages à l’antenne en une production régulière de reels et de carrousels.',
     image: '/content/portfolio/marwen/reel-psy-khiyena-v1-0-poster.jpg',
@@ -14,9 +18,21 @@ export const featuredCases = {
     facts: [
       { label: 'Client', value: 'Marwen Riahi, psychologue' },
       { label: 'Période', value: 'Depuis avril 2026' },
-      { label: 'Notre rôle', value: 'Stratégie, montage, carrousels, scripts' },
+      { label: 'Notre rôle', value: 'Stratégie, montage, carrousels, publication' },
     ],
-    results: [], resultsSource: '',
+    resultsTitle: 'Plus de 98 000 nouveaux abonnés.',
+    resultsText: 'Sur trois réseaux, depuis avril 2026. Et on travaille toujours ensemble.',
+    results: [
+      { value: '+43K', label: 'abonnés sur TikTok' },
+      { value: '+38K', label: 'abonnés sur Facebook' },
+      { value: '+17K', label: 'abonnés sur Instagram' },
+    ],
+    views: {
+      title: 'Ses trois vidéos les plus vues.',
+      items: [{ value: 2.2, label: '2,2M' }, { value: 2, label: '2M' }, { value: 1.5, label: '1,5M' }],
+      note: 'Beaucoup d’autres se situent entre 600 000 et 800 000 vues.',
+    },
+    resultsSource: 'Chiffres de notre équipe, décembre 2026.',
     startTitle: 'La valeur existait déjà. Il manquait un système.',
     start: [
       { title: 'Une réputation hors ligne', body: 'On le connaît par la radio et la télévision. Sur Instagram, presque personne ne le trouvait.' },
@@ -27,19 +43,19 @@ export const featuredCases = {
     work: [
       { title: 'Choisir le passage', body: 'On écoute tout, puis on garde l’idée qui tient debout toute seule.' },
       { title: 'Monter le reel', body: 'Un cadre reconnaissable, des sous-titres forts, des images d’illustration et un rythme qui suit la voix.' },
-      { title: 'Décliner en carrousels', body: 'Le même sujet, à lire cette fois : une autre porte d’entrée.' },
-      { title: 'Écrire la suite', body: 'Des scripts face caméra complètent les extraits, pour parler directement au public.' },
+      { title: 'Donner une image à ses mots', body: 'Les statuts qu’il partageait deviennent des carrousels : ses phrases, à lire et à garder.' },
+      { title: 'Adapter chaque mois', body: 'On regarde ce qui a marché, puis on fait évoluer le style des vidéos pour continuer à grandir.' },
     ],
     method: {
-      eyebrow: 'Le rythme', title: 'Six contenus prévus chaque semaine.',
+      eyebrow: 'Le rythme', title: 'Commencer petit, puis accélérer.',
       items: [
-        { label: '3 clips', body: 'Tirés des podcasts et des émissions, recadrés pour le téléphone.' },
-        { label: '2 reels', body: 'Montés autour d’une seule question que le public se pose.' },
-        { label: '1 carrousel', body: 'Une idée expliquée en quelques pages, à garder ou à partager.' },
+        { label: 'Les deux premiers mois', body: 'Quatre clips tirés de ses podcasts et un carrousel, pour trouver le ton et voir ce qui plaît.' },
+        { label: 'Ensuite', body: 'Cinq reels par semaine, montés à partir de ses podcasts.' },
+        { label: 'Chaque mois', body: 'Un style de vidéo ajusté selon les résultats. C’est ce qui garde la croissance en mouvement.' },
       ],
     },
     mediaTitle: 'Les reels.',
-    services: ['strategie', 'montage', 'scripts-scenarios', 'publication'],
+    services: ['strategie', 'montage', 'publication', 'suivi-optimisation'],
     ctaTitle: 'Vos idées méritent plus d’une écoute.',
   },
   darkafe: {
@@ -78,6 +94,7 @@ export const featuredCases = {
     kind: 'Startup e-commerce',
     title: 'Une plateforme e-commerce, expliquée en reels.',
     highlight: 'expliquée en reels.',
+    proof: '+202 boutiques créées',
     card: 'Le message, les scripts et les reels d’un centre commercial en ligne.',
     intro: 'Ishri est un centre commercial en ligne : chaque vendeur y crée sa boutique gratuitement et suit ses commandes depuis son téléphone. On a construit sa communication de lancement, du message central jusqu’aux reels publiés.',
     image: '/content/portfolio/ishri/reel-c-est-quoi-ishri-vf-poster.jpg',
@@ -87,7 +104,18 @@ export const featuredCases = {
       { label: 'Période', value: 'D’avril à juillet 2026' },
       { label: 'Notre rôle', value: 'De la stratégie au suivi des résultats' },
     ],
-    results: [], resultsSource: '',
+    resultsTitle: 'Compris, puis adopté.',
+    resultsText: 'Les vendeurs ont compris l’idée, puis ils ont ouvert leur boutique.',
+    results: [
+      { value: '+202', label: 'boutiques créées sur Ishri' },
+      { value: '+600', label: 'abonnés en deux mois, 100 % organique' },
+      { value: '+1,2K', label: 'abonnés gagnés sur Instagram' },
+    ],
+    views: {
+      title: 'Quatre reels, en nombre de vues.',
+      items: [{ value: 64, label: '64K' }, { value: 57, label: '57K' }, { value: 12, label: '12K' }, { value: 11, label: '11K' }],
+    },
+    resultsSource: 'Chiffres de notre équipe, décembre 2026.',
     startTitle: 'Des milliers de vendeurs, aucun système.',
     start: [
       { title: 'Des commandes partout', body: 'WhatsApp, messages Instagram, appels, Excel, carnets : rien n’est au même endroit, et des ventes se perdent.' },
@@ -190,42 +218,51 @@ export const featuredCases = {
   },
   'le-scandinave': {
     kind: 'Barbershop',
-    title: 'Du cahier de comptes à l’application du salon.',
-    highlight: 'l’application du salon.',
-    card: 'Un site, des vidéos, puis une application de gestion sur mesure.',
-    intro: 'Le Scandinave est notre premier client. Au-delà du site et des vidéos, on a remplacé son cahier par un vrai système de gestion, devenu une application faite pour lui : Nexus.',
+    title: 'Derrière le salon, faire connaître un nom : Oussema Ferjani.',
+    highlight: 'Oussema Ferjani.',
+    proof: 'Connu dans toute la Tunisie',
+    card: 'Un site, une marque personnelle, puis une application de gestion sur mesure.',
+    intro: 'Le Scandinave est notre plus ancien client. Avec lui, on n’a jamais travaillé comme une simple agence de tournage ou de montage, plutôt comme des associés. L’objectif : que son salon devienne le plus connu de Tunisie, à travers le nom de son fondateur.',
     image: '/content/portfolio/scandinave/le-scandinave-poster.jpg',
     heroVideo: '/content/portfolio/scandinave/barber-pod.mp4',
     facts: [
-      { label: 'Client', value: 'Le Scandinave, barbershop à La Marsa' },
-      { label: 'Période', value: 'Depuis septembre 2025' },
-      { label: 'Notre rôle', value: 'Site, vidéos, outil de gestion, application' },
+      { label: 'Client', value: 'Oussema Ferjani, Le Scandinave' },
+      { label: 'Période', value: 'Depuis 2024' },
+      { label: 'Notre rôle', value: 'Stratégie, site, marque personnelle, application' },
     ],
-    results: [], resultsSource: '',
-    startTitle: 'Un bon salon, géré à la main.',
+    resultsEyebrow: 'Aujourd’hui',
+    resultsTitle: 'Un deuxième salon, et un nom connu dans toute la Tunisie.',
+    resultsText: 'Oussema a percé sur les réseaux et réalise maintenant ses vidéos lui-même.',
+    results: [
+      { value: '2', label: 'salons Le Scandinave' },
+      { value: '+31,4K', label: 'abonnés sur TikTok' },
+      { value: '+24,3K', label: 'abonnés sur Instagram' },
+    ],
+    resultsSource: 'Abonnés d’Oussema Ferjani, décembre 2026.',
+    startTitle: 'Un bon salon, encore sans visage.',
     start: [
-      { title: 'Tout dans un cahier', body: 'Chaque coupe et chaque dépense étaient écrites à la main : difficile à relire, difficile à partager.' },
-      { title: 'Une équipe à payer', body: 'Commissions, avances, caisse : les calculs revenaient chaque semaine.' },
-      { title: 'Un téléphone, pas de bureau', body: 'Au salon, personne ne travaille sur un ordinateur. L’outil devait tenir dans la main.' },
+      { title: 'Un planning à tenir', body: 'Sans réservation en ligne, difficile de répartir les clients sur la journée.' },
+      { title: 'Des clients sans fichier', body: 'Les coordonnées des clients n’étaient pas réunies au même endroit.' },
+      { title: 'Un compte sans visage', body: 'Oussema publiait sous le nom du salon. Son propre nom n’apparaissait nulle part.' },
     ],
-    workTitle: 'Une étape après l’autre.',
+    workTitle: 'Une étape après l’autre, depuis 2024.',
     work: [
-      { title: 'Le site et les vidéos', body: 'La galerie, les avis et la prise de rendez-vous en ligne, avec des vidéos tournées au salon.' },
-      { title: 'La fin du cahier', body: 'Chacun saisit ses prestations dans son propre fichier. Tout remonte automatiquement au gérant, sans doublon.' },
-      { title: 'La paie calculée', body: 'Les revenus, les avances et la part de chacun sont calculés chaque semaine, puis résumés dans un tableau de bord.' },
-      { title: 'L’application Nexus', body: 'Le même système, repensé pour le téléphone : revenus, dépenses, crédits clients et paie.' },
+      { title: 'Le site', body: 'La prise de rendez-vous en ligne organise les passages, et construit peu à peu un fichier clients pour la suite.' },
+      { title: 'Son propre nom', body: 'On ouvre un deuxième compte, Oussema Ferjani, à côté de celui du salon, et on tourne les premières vidéos.' },
+      { title: 'L’autonomie', body: 'Une autre équipe prend le relais du tournage, puis Oussema apprend à réaliser ses vidéos tout seul.' },
+      { title: 'L’application Nexus', body: 'De notre côté, on se concentre sur la gestion du salon, avec un outil conçu pour lui.' },
     ],
     method: {
-      eyebrow: 'Avant, après', title: 'Trois générations d’un même outil.',
+      eyebrow: 'La gestion du salon', title: 'Du cahier à Nexus.',
       items: [
-        { label: 'Le cahier', body: 'Une seule copie, au comptoir. Aucun total sans calculatrice.' },
-        { label: 'Google Sheets', body: 'À partir de septembre 2025 : des fichiers reliés entre eux et un tableau de bord Looker Studio.' },
-        { label: 'Nexus', body: 'Depuis juin 2026 : une application pensée pour le téléphone, où chacun ne voit que ses propres chiffres. Elle évolue encore avec le salon.' },
+        { label: 'Le cahier', body: 'Chaque coupe et chaque dépense écrites à la main. Une seule copie, au comptoir.' },
+        { label: 'Google Sheets', body: 'À partir de septembre 2025 : chacun remplit son fichier, tout remonte au gérant, et la paie de la semaine se calcule toute seule.' },
+        { label: 'Nexus', body: 'Depuis juin 2026 : une application pensée pour le téléphone. Revenus, dépenses, crédits clients, avances et paie. Chaque employé ne voit que ses propres chiffres. Elle évolue encore avec le salon.' },
       ],
     },
     mediaTitle: 'Le site, les vidéos et l’application.',
-    services: ['tournage', 'montage'],
-    ctaTitle: 'Votre commerce est le prochain ?',
+    services: ['strategie', 'tournage', 'montage'],
+    ctaTitle: 'Votre commerce est le prochain ?',
   },
   electroshop: {
     label: 'Projet',

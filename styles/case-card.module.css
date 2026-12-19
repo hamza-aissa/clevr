@@ -11,6 +11,7 @@
 .card[data-tone=vert] .kind { background: rgba(255,255,255,.16); }
 .name { margin-block-start: 14px; font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
 .body { margin-block-start: 10px; font-size: 16px; line-height: 1.55; text-wrap: pretty; opacity: .82; }
+.proof { margin-block-start: 18px; padding-block-start: 16px; border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
 .action { margin-block-start: 18px; font-size: 15px; font-weight: 600; }
 @media (max-width: 1000px) { .card { min-height: 440px; } }
 @media (prefers-reduced-motion: reduce) { .frame, .logo { opacity: 1 !important; transform: none !important; } .card { clip-path: none !important; } .card, .logo > img { transition: none; } .card:hover { translate: none; } .card:hover .logo > img { transform: none; } }

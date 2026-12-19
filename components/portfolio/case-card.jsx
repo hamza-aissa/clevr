@@ -19,7 +19,7 @@ export default function CaseCard(props) {
   return <PresenceContext.Provider value={null}><Card {...props} /></PresenceContext.Provider>;
 }
 
-function Card({ slug, name, kind, text, tone = 'vert', action = 'Lire l’étude de cas', order = 0 }) {
+function Card({ slug, name, kind, text, proof, tone = 'vert', action = 'Lire l’étude de cas', order = 0 }) {
   const element = useRef(null);
   const reduced = useReducedMotion();
   const inView = useInView(element, { once: true, amount: .15 });
@@ -54,6 +54,7 @@ function Card({ slug, name, kind, text, tone = 'vert', action = 'Lire l’étude
         <span className={styles.kind}>{kind}</span>
         <span className={styles.name}>{name}</span>
         <span className={styles.body}>{text}</span>
+        {proof && <span className={styles.proof}>{proof}</span>}
         <span className={styles.action}>{action} <span aria-hidden="true">→</span></span>
       </span>
     </MotionLink>

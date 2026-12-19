@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { services } from '../../content/services.js';
+import { getServiceHref, services } from '../../content/services.js';
 
 // One background per panel breaks the page as the panels stack:
 // white, sage, deep green, black, grey-green, sage.
@@ -79,6 +79,8 @@ function ServicePanel({ service, index }) {
           <a className="home-button home-service-cta" href={`/contact?service=${service.id}`}>{service.cta}</a>
           {service.project && <a className="home-service-project" href={`/work/${service.project.slug}`}>Voir le projet {service.project.name}</a>}
         </div>
+        {/* Phones only: the panel keeps its title and its promise, the rest is one tap away. */}
+        <a className="home-service-more" href={getServiceHref(service)}>Découvrir<span className="sr-only"> le service {service.title}</span> <span aria-hidden="true">→</span></a>
       </div>
     </article>
     </>

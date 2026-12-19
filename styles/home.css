@@ -168,6 +168,7 @@
 .home-service-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
 .home-service-cta { font-size: 16px; }
 .home-service-project { min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.home-service-more { display: none; }
 .home-service-panel a:focus-visible, .home-service-inner h3:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 @media (max-width: 800px) {
   [data-page="home"] {
@@ -175,16 +176,17 @@
     --home-service-nav-height: 0px;
     --home-service-clearance: 28px;
   }
-  .home-service-panel { min-height: 100svh; padding-block: 104px 56px; }
-  .home-service-inner h3 { font-size: clamp(44px, 13vw, 64px); }
+  /* Lighter on phones: number, title, promise and one link. Same height for all,
+     so that each panel fully covers the one before. */
+  .home-service-panel { top: 0; min-height: 400px; padding-block: 96px 36px; }
+  .home-service-description, .home-service-deliverables, .home-service-actions { display: none; }
+  .home-service-inner h3 { font-size: clamp(40px, 12vw, 60px); }
   .home-service-inner h3[data-one-line] { font-size: 10vw; }
   .home-service-step { margin-bottom: 12px; gap: 12px; }
-  .home-service-step > span { font-size: 30px; }
+  .home-service-step > span { font-size: 26px; }
   .home-service-step > i { width: 40px; }
-  .home-service-benefit { font-size: 22px; margin-top: 18px; }
-  .home-service-description { font-size: 16px; }
-  .home-service-deliverables { margin-block: 22px 26px; gap: 8px; }
-  .home-service-deliverables li { font-size: 14px; padding: 8px 14px; }
+  .home-service-benefit { font-size: 20px; font-weight: 500; line-height: 1.35; margin-top: 16px; }
+  .home-service-more { display: inline-block; margin-top: 16px; font-size: 16px; font-weight: 600; line-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-logo-marquee { overflow-x: auto; }
@@ -302,4 +304,9 @@
   .home-reels-all, .home-reels-all > span { animation: none; }
   .home-reel { transition: none; }
   .home-reel:hover, .home-reel[aria-pressed="true"] { transform: none; }
+}
+
+@media (max-width: 800px) {
+  [data-page="home"] { --rail-edge: 6vw; }
+  [data-rail].home-project-grid > .home-news-card { height: auto; }
 }

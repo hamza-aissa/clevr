@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import MediaTile from './media-tile.jsx';
+import FilterBar from '../ui/filter-bar.jsx';
+import Rail from '../ui/rail.jsx';
 import SiteWindow from './site-window.jsx';
 import CaseCard from './case-card.jsx';
 import PhotoTable from './photo-table.jsx';
-import filterStyles from '../../styles/blog.module.css';
 import styles from '../../styles/work.module.css';
 
 const ease = [.16, 1, .3, 1];
@@ -16,7 +17,6 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
   const { entries, videos, photos, websites, sectors } = portfolio;
   const content = useRef(null);
   const reduced = useReducedMotion();
-  const id = useId();
   const filters = [
     { id: 'tout', label: 'Tout' },
     ...(videos.length ? [{ id: 'videos', label: 'Vidéos' }] : []),
@@ -57,15 +57,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
       <div className={styles.wrap}>
         <h1 id="work-title">Nos réalisations.</h1>
         <p>Choisissez ce que vous cherchez : un format ou votre secteur.</p>
-        <div className={`${filterStyles.filters} ${styles.filters}`} role="group" aria-label="Filtrer les réalisations">
-          {filters.map(item => {
-            const selected = filter === item.id;
-            return <button key={item.id} type="button" aria-pressed={selected} onClick={() => select(item.id)}>
-              {selected && <motion.span className={filterStyles.filterSurface} layoutId={`${id}-filter`} transition={{ duration: reduced ? 0 : .3, ease }} />}
-              <span>{item.label}</span>
-            </button>;
-          })}
-        </div>
+        <FilterBar className={styles.filters} items={filters} selected={filter} onSelect={select} label="Filtrer les réalisations" />
       </div>
     </section>
 
@@ -75,11 +67,11 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
           transition={{ duration: reduced ? 0 : .42, ease }}>
           {filter === 'tout' && <>
             {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
-              <ul className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} tone={index % 2 ? 'clair' : 'vert'} order={index} /></li>)}</ul>
+              <Rail className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} proof={item.proof} tone={index % 2 ? 'clair' : 'vert'} order={index} /></li>)}</Rail>
             </Group>}
-            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."
+            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo se lance sur place, avec le son."
               more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
-              <MediaGrid items={videos.filter(item => !isWide(item)).slice(0, 8)} />
+              <MediaGrid rail items={videos.filter(item => !isWide(item)).slice(0, 8)} />
             </Group>}
             {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
               more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
@@ -88,7 +80,7 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
             {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
           </>}
           {filter === 'videos' && <>
-            <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo s’agrandit sur place, avec le son."><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
+            <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo se lance sur place, avec le son."><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
             {videos.some(isWide) && <Group title="Interviews & teasers." lead="Au format paysage."><MediaGrid items={videos.filter(isWide)} format="landscape" /></Group>}
           </>}
           {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, cuisine et événements."><PhotoWall items={photos} /></Group>}
@@ -114,16 +106,19 @@ function Group({ title, lead, more, children }) {
 const isWide = item => item.width > item.height;
 const formats = { landscape: styles.mediaGridLandscape };
 
-function MediaGrid({ items, format, showName = true }) {
-  return <ul className={`${styles.mediaGrid} ${formats[format] ?? ''}`}>{items.map(item => <li key={item.src}><MediaTile item={item} showName={showName} /></li>)}</ul>;
+// `rail`: a carousel on phones. The complete lists (filters) stay in two columns there.
+function MediaGrid({ items, format, showName = true, rail = false }) {
+  const List = rail ? Rail : 'ul';
+  return <List className={`${styles.mediaGrid} ${formats[format] ?? ''}`} {...(rail && { 'data-rail-media': '' })}>{items.map(item => <li key={item.src} style={rail && format === 'landscape' ? { '--ratio': 1.5 } : undefined}>
+    <MediaTile item={item} showName={showName} {...(rail && { sizes: '(max-width: 800px) 74vw, 25vw' })} /></li>)}</List>;
 }
 
 // Vertical and horizontal pieces side by side, all the same height, none cropped.
 function MediaRow({ items }) {
-  return <ul className={styles.mediaRow}>{[...items].sort((a, b) => isWide(a) - isWide(b)).map(item => {
+  return <Rail className={styles.mediaRow} data-rail-media>{[...items].sort((a, b) => isWide(a) - isWide(b)).map(item => {
     const ratio = item.width && item.height ? item.width / item.height : 9 / 16;
-    return <li key={item.src} data-wide={ratio > 1 || undefined} style={{ flexGrow: ratio }}><MediaTile item={item} natural showName={false} sizes={ratio > 1 ? '(max-width: 700px) 90vw, 60vw' : '(max-width: 700px) 46vw, 25vw'} /></li>;
-  })}</ul>;
+    return <li key={item.src} data-wide={ratio > 1 || undefined} style={{ flexGrow: ratio, '--ratio': ratio }}><MediaTile item={item} natural showName={false} sizes={ratio > 1 ? '(max-width: 700px) 90vw, 60vw' : '(max-width: 800px) 74vw, 25vw'} /></li>;
+  })}</Rail>;
 }
 
 function PhotoWall({ items }) {
@@ -141,7 +136,7 @@ function Websites({ items }) {
       {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
       {screens.length > 0 && <>
         <p className={styles.screensTitle}>Son application de gestion, Nexus. <span>Données de démonstration.</span></p>
-        <ul className={styles.screens}>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 700px) 30vw, 220px" /></li>)}</ul>
+        <Rail className={styles.screens} data-rail-media>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 56vw, 220px" /></li>)}</Rail>
       </>}
     </article>;
   })}</div>;
@@ -157,7 +152,7 @@ function Client({ entry, featured, limit }) {
       <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? 'Lire l’étude de cas' : rest > 0 ? `Tout voir (${entry.media.length})` : 'Voir le projet'} <span aria-hidden="true">→</span></Link>
     </div>
     {mixed ? <MediaRow items={entry.media.slice(0, limit)} /> : entry.media.length > 0
-      ? <MediaGrid items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />
+      ? <MediaGrid rail items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />
       : <Link className={styles.pending} href={`/work/${entry.slug}`} aria-label={`${entry.name} : ${entry.status}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {entry.cover && <img src={entry.cover} alt="" width="720" height="405" loading="lazy" decoding="async" />}

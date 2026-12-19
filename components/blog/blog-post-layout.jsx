@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import BlogHero from './blog-hero.jsx';
+import FilterBar from '../ui/filter-bar.jsx';
 import BlogAuthor from './blog-author.jsx';
 import { formatBlogDate, getTopicId } from '../../lib/blog.js';
 import styles from '../../styles/blog.module.css';
@@ -41,15 +42,7 @@ export default function BlogPostLayout({ posts }) {
 
   return <>
     <BlogHero>
-      <div className={styles.filters} role="group" aria-label="Filtrer les articles par catégorie">
-        {[{ id: 'all', label: 'Tous les articles' }, ...categories].map(category => {
-          const selected = !filter.tag && filter.category === category.id;
-          return <button key={category.id} type="button" aria-pressed={selected} onClick={() => select(category.id)}>
-            {selected && <motion.span className={styles.filterSurface} layoutId={`${id}-filter`} transition={{ duration: reduced ? 0 : .3, ease: [.16, 1, .3, 1] }} />}
-            <span>{category.label}</span>
-          </button>;
-        })}
-      </div>
+      <FilterBar items={[{ id: 'all', label: 'Tous les articles' }, ...categories]} selected={filter.tag ? null : filter.category} onSelect={select} label="Filtrer les articles par catégorie" />
     </BlogHero>
     <section className={`${styles.wrap} ${styles.posts}`} aria-labelledby="blog-posts-title">
       <div className={styles.postsHeading}>

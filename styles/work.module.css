@@ -47,10 +47,10 @@
   .cases { grid-template-columns: minmax(0, 1fr); }
   .website { padding: 32px; }
 }
+@media (max-width: 800px) {
+  .screens { --rail-height: 460px; --ratio: .49; }
+}
 @media (max-width: 700px) {
-  .mediaRow { flex-wrap: wrap; gap: 12px; }
-  .mediaRow > li { flex: 1 1 40%; }
-  .mediaRow > li[data-wide] { flex-basis: 100%; }
   .wrap { width: calc(100% - 40px); }
   .hero { padding-block: 120px 40px; }
   .hero .filters { margin-block-start: 28px; }
@@ -67,5 +67,4 @@
   .clientHeading p, .website p { font-size: 16px; }
   .website { padding: 20px; }
   .websiteHeading { display: block; }
-  .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
