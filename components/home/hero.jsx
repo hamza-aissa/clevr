@@ -64,8 +64,8 @@ export default function HomeHero() {
       <div className="home-hero-scene">
         <div className="home-hero-backdrop" aria-hidden="true">
           <video ref={video} loop muted playsInline preload="metadata"
-            poster="/content/portfolio/landalucci/landalucci-final-poster.jpg"
-            src={videoUrl('/content/portfolio/landalucci/hero-excerpt.mp4')} />
+            poster="/content/portfolio/landalucci/hero-fond-poster.jpg"
+            src={videoUrl('/content/portfolio/landalucci/hero-fond.mp4')} />
           <div className="home-hero-shade" />
         </div>
         <div className="home-wrap home-hero-content">
