@@ -12,7 +12,10 @@
   padding-block-start: 48px;
   padding-inline: max(6%, calc((100% - 1280px) / 2));
   overflow: hidden;
-  background: #000;
+  /* Glow behind the large logo: it rises from the very bottom of the page, under the legal links. */
+  background-color: #000;
+  background-image: radial-gradient(48% 440px at 50% 100%, #a8b5a059, #a8b5a02e 42%, transparent);
+  background-repeat: no-repeat;
 }
 
 .top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 64px; }
@@ -33,11 +36,11 @@
 .bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 24px; padding-block: 20px; border-block-start: 1px solid #ffffff2e; }
 .bottom nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .bottom a { display: inline-flex; align-items: center; min-height: 44px; }
-.bottom p, .bottom a { font-size: 14px; line-height: 1.6; color: var(--muted-dark); }
-.signature { position: relative; width: min(980px, 100%); margin-inline: auto; margin-block-start: 48px; padding-block-start: 12px; user-select: none; background: radial-gradient(ellipse at 50% 100%, #a8b5a059, transparent 65%); }
+.bottom p, .bottom a { font-size: 14px; line-height: 1.6; color: #d3dad0; }
+.signature { position: relative; width: min(980px, 100%); margin-inline: auto; margin-block-start: 48px; padding-block-start: 12px; user-select: none; }
 
 /* Room for the fixed contact bar of small screens. */
-@media (max-width: 1000px) { .panel { padding-block-end: 84px; } }
+@media (max-width: 1000px) { .panel { padding-block-end: 84px; background-image: radial-gradient(90% 400px at 50% 100%, #a8b5a059, #a8b5a033 45%, transparent); } }
 
 @media (max-width: 1100px) {
   .top { grid-template-columns: minmax(0, 1fr); gap: 40px; }
