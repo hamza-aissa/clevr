@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { Arrow, useT } from '../i18n.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import MediaTile from './media-tile.jsx';
@@ -14,14 +14,15 @@ import styles from '../../styles/work.module.css';
 const ease = [.16, 1, .3, 1];
 
 export default function PortfolioBrowser({ portfolio, cases, studies, initialFilter }) {
+  const t = useT();
   const { entries, videos, photos, websites, sectors } = portfolio;
   const content = useRef(null);
   const reduced = useReducedMotion();
   const filters = [
-    { id: 'tout', label: 'Tout' },
-    ...(videos.length ? [{ id: 'videos', label: 'Vidéos' }] : []),
-    ...(photos.length ? [{ id: 'photos', label: 'Shooting photo' }] : []),
-    ...(websites.length ? [{ id: 'sites', label: 'Sites & applications' }] : []),
+    { id: 'tout', label: t('Tout') },
+    ...(videos.length ? [{ id: 'videos', label: t('Vidéos') }] : []),
+    ...(photos.length ? [{ id: 'photos', label: t('Shooting photo') }] : []),
+    ...(websites.length ? [{ id: 'sites', label: t('Sites & applications') }] : []),
     ...sectors,
   ];
   const known = filters.map(item => item.id).join(' ');
@@ -55,9 +56,9 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
   return <>
     <section className={styles.hero} aria-labelledby="work-title">
       <div className={styles.wrap}>
-        <h1 id="work-title">Nos réalisations.</h1>
-        <p>Choisissez ce que vous cherchez : un format ou votre secteur.</p>
-        <FilterBar className={styles.filters} items={filters} selected={filter} onSelect={select} label="Filtrer les réalisations" />
+        <h1 id="work-title">{t('Nos réalisations.')}</h1>
+        <p>{t('Choisissez ce que vous cherchez : un format ou votre secteur.')}</p>
+        <FilterBar className={styles.filters} items={filters} selected={filter} onSelect={select} label={t('Filtrer les réalisations')} />
       </div>
     </section>
 
@@ -66,26 +67,26 @@ export default function PortfolioBrowser({ portfolio, cases, studies, initialFil
         <motion.div key={filter} initial={{ opacity: 0, y: reduced ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8, transition: { duration: reduced ? 0 : .14 } }}
           transition={{ duration: reduced ? 0 : .42, ease }}>
           {filter === 'tout' && <>
-            {cases.length > 0 && <Group title="Nos études de cas." lead="Le point de départ, ce qu’on a fait, ce que ça donne.">
+            {cases.length > 0 && <Group title={t('Nos études de cas.')} lead={t('Le point de départ, ce qu’on a fait, ce que ça donne.')}>
               <Rail className={styles.cases}>{cases.map((item, index) => <li key={item.slug}><CaseCard slug={item.slug} name={item.name} kind={item.kind} text={item.card} proof={item.proof} tone={index % 2 ? 'clair' : 'vert'} order={index} /></li>)}</Rail>
             </Group>}
-            {videos.length > 0 && <Group title="Vidéos." lead="Cliquez : la vidéo se lance sur place, avec le son."
-              more={videos.length > 8 ? { label: `Voir toutes les vidéos (${videos.length})`, onClick: () => select('videos', true) } : null}>
+            {videos.length > 0 && <Group title={t('Vidéos.')} lead={t('Cliquez : la vidéo se lance sur place, avec le son.')}
+              more={videos.length > 8 ? { label: `${t('Voir toutes les vidéos')} (${videos.length})`, onClick: () => select('videos', true) } : null}>
               <MediaGrid rail start={3} items={videos.filter(item => !isWide(item)).slice(0, 8)} />
             </Group>}
-            {photos.length > 0 && <Group title="Shooting photo." lead="Mode, cuisine et événements."
-              more={photos.length > 6 ? { label: `Voir toutes les photos (${photos.length})`, onClick: () => select('photos', true) } : null}>
+            {photos.length > 0 && <Group title={t('Shooting photo.')} lead={t('Mode, cuisine et événements.')}
+              more={photos.length > 6 ? { label: `${t('Voir toutes les photos')} (${photos.length})`, onClick: () => select('photos', true) } : null}>
               <PhotoTable photos={photos} />
             </Group>}
-            {websites.length > 0 && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
+            {websites.length > 0 && <Group title={t('Sites & applications.')} lead={t('Conçus et développés par notre équipe.')}><Websites items={websites} /></Group>}
           </>}
           {filter === 'videos' && <>
-            <Group title="Toutes nos vidéos." lead="Cliquez : la vidéo se lance sur place, avec le son."><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
-            {videos.some(isWide) && <Group title="Interviews & teasers." lead="Au format paysage."><MediaGrid items={videos.filter(isWide)} format="landscape" /></Group>}
+            <Group title={t('Toutes nos vidéos.')} lead={t('Cliquez : la vidéo se lance sur place, avec le son.')}><MediaGrid items={videos.filter(item => !isWide(item))} /></Group>
+            {videos.some(isWide) && <Group title={t('Interviews & teasers.')} lead={t('Au format paysage.')}><MediaGrid items={videos.filter(isWide)} format="landscape" /></Group>}
           </>}
-          {filter === 'photos' && <Group title="Nos shootings photo." lead="Mode, cuisine et événements."><PhotoWall items={photos} /></Group>}
-          {filter === 'sites' && <Group title="Sites & applications." lead="Conçus et développés par notre équipe."><Websites items={websites} /></Group>}
-          {sector && <Group title={sector.title} lead="Le travail, client par client.">
+          {filter === 'photos' && <Group title={t('Nos shootings photo.')} lead={t('Mode, cuisine et événements.')}><PhotoWall items={photos} /></Group>}
+          {filter === 'sites' && <Group title={t('Sites & applications.')} lead={t('Conçus et développés par notre équipe.')}><Websites items={websites} /></Group>}
+          {sector && <Group title={sector.title} lead={t('Le travail, client par client.')}>
             <div className={styles.clients}>{clients.map(entry => <Client key={entry.slug} entry={entry} limit={clients.length > 1 ? 4 : Infinity}
               featured={studies.includes(entry.slug)} />)}</div>
           </Group>}
@@ -126,16 +127,17 @@ function PhotoWall({ items }) {
 }
 
 function Websites({ items }) {
+  const t = useT();
   return <div className={styles.clients}>{items.map(entry => {
     const screens = entry.media.filter(item => item.type === 'image');
     return <article className={styles.website} key={entry.slug}>
       <div className={styles.websiteHeading}>
         <div><h3>{entry.name}</h3><p>{entry.site?.description ?? entry.status}</p></div>
-        <Link className={styles.clientLink} href={`/work/${entry.slug}`}>Voir le projet <span aria-hidden="true">→</span></Link>
+        <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{t('Voir le projet')} <Arrow /></Link>
       </div>
       {entry.site && <SiteWindow site={entry.site} name={entry.name} />}
       {screens.length > 0 && <>
-        <p className={styles.screensTitle}>Son application de gestion, Nexus. <span>Données de démonstration.</span></p>
+        <p className={styles.screensTitle}>{t('Son application de gestion, Nexus.')} <span>{t('Données de démonstration.')}</span></p>
         <Rail className={styles.screens} start={1} data-rail-media>{screens.slice(0, 5).map(item => <li key={item.src}><MediaTile item={item} showName={false} showLink={false} sizes="(max-width: 800px) 56vw, 220px" /></li>)}</Rail>
       </>}
     </article>;
@@ -143,13 +145,14 @@ function Websites({ items }) {
 }
 
 function Client({ entry, featured, limit }) {
+  const t = useT();
   const rest = entry.media.length - limit;
   const shown = entry.media.slice(0, limit);
   const mixed = shown.length > 1 && shown.some(isWide) && !shown.every(isWide);
   return <article className={styles.client} data-compact={entry.media.length < 2 || undefined}>
     <div className={styles.clientHeading}>
       <div><h3>{entry.name}</h3><p>{entry.description}</p></div>
-      <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? 'Lire l’étude de cas' : rest > 0 ? `Tout voir (${entry.media.length})` : 'Voir le projet'} <span aria-hidden="true">→</span></Link>
+      <Link className={styles.clientLink} href={`/work/${entry.slug}`}>{featured ? t('Lire l’étude de cas') : rest > 0 ? `${t('Tout voir')} (${entry.media.length})` : t('Voir le projet')} <Arrow /></Link>
     </div>
     {mixed ? <MediaRow items={entry.media.slice(0, limit)} /> : entry.media.length > 0
       ? <MediaGrid rail items={entry.media.slice(0, limit)} format={entry.media.filter(isWide).length > entry.media.length / 2 ? 'landscape' : undefined} showName={false} />

@@ -1,7 +1,7 @@
 .form { width: 100%; display: grid; gap: 12px; color: inherit; }
 .form > label { font-size: 15px; font-weight: 500; }
 .row { display: flex; gap: 12px; }
-.row input { flex: 1; min-width: 0; min-height: 52px; padding: 14px 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 16px; }
+.row input { flex: 1; min-width: 0; max-width: 100%; min-height: 52px; padding: 14px 18px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 16px; }
 .row input::placeholder { color: inherit; opacity: .65; }
 .row button { min-height: 52px; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--sage); color: var(--black); font: inherit; font-weight: 600; cursor: pointer; }
 .row button:hover { background: var(--surface-accent); }

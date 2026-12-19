@@ -107,14 +107,16 @@ async function canAcknowledge(req: PayloadRequest, to: string) {
  const same=await req.payload.count({collection:'emails',req,where:{and:[...recent,{to:{equals:to}}]}})
  return same.totalDocs===0
 }
-const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','email','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
- text('name','Nom',true),{name:'email',type:'email',required:true},text('phone','Téléphone / WhatsApp'),text('businessWebsite','Site ou réseaux sociaux'),text('service','Service'),text('source','Nous a connus par'),textarea('message','Projet',true),
+// Eight digits are a Tunisian number.
+const leadWhatsapp = (phone:string) => { const digits=phone.replace(/\D/g,'').replace(/^00/,''); return 'https://wa.me/'+(digits.length===8?'216'+digits:digits) }
+const Leads: CollectionConfig = {slug:'leads',labels:{singular:'Demande',plural:'Demandes clients'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','phone','service','status','createdAt']},access:{read:staff,create:staffOrService,update:staff,delete:staff},fields:[
+ text('name','Nom',true),text('phone','Téléphone / WhatsApp'),{name:'email',type:'email'},text('businessWebsite','Site ou réseaux sociaux'),text('service','Service'),text('source','Nous a connus par'),textarea('message','Projet',true),
  {name:'status',type:'select',defaultValue:'new',required:true,options:['new','contacted','discussion','converted','closed'],index:true},textarea('notes','Notes internes')
 ],hooks:{beforeChange:[({operation,data})=>operation==='create'?{...data,status:'new'}:data],afterChange:[async ({doc,operation,req})=>{
  if(operation!=='create') return doc
  const recipients = (process.env.CONTACT_TO_EMAILS || 'contact@clevr-agency.com').split(',').map(s=>s.trim()).filter(Boolean)
- await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nEmail : ${doc.email}\nTéléphone : ${doc.phone||'—'}\nService : ${doc.service||'À définir'}\nSite ou réseaux : ${doc.businessWebsite||'—'}\nNous a connus par : ${doc.source||'—'}\n\n${doc.message}`,replyTo:doc.email,status:'pending'}})))
- if(process.env.CONTACT_ACKNOWLEDGEMENT==='true' && await canAcknowledge(req,doc.email)) await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:ACK_SUBJECT,body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
+ await Promise.all(recipients.map(to=>req.payload.create({collection:'emails',req,data:{to,subject:'Nouvelle demande Clevr — '+doc.name,body:`Nom : ${doc.name}\nTéléphone : ${doc.phone||'—'}${doc.phone?`\nLui écrire sur WhatsApp : ${leadWhatsapp(doc.phone)}`:''}\nEmail : ${doc.email||'—'}\nService : ${doc.service||'À définir'}\nSite ou réseaux : ${doc.businessWebsite||'—'}\nNous a connus par : ${doc.source||'—'}\n\n${doc.message}`,replyTo:doc.email||undefined,status:'pending'}})))
+ if(doc.email && process.env.CONTACT_ACKNOWLEDGEMENT==='true' && await canAcknowledge(req,doc.email)) await req.payload.create({collection:'emails',req,data:{to:doc.email,subject:ACK_SUBJECT,body:'Bonjour '+doc.name+',\n\nMerci pour votre message. Nous reviendrons vers vous prochainement.\n\nL’équipe Clevr',replyTo:'contact@clevr-agency.com',status:'pending'}})
  return doc
 }]}}
 const Comments: CollectionConfig = {slug:'comments',labels:{singular:'Commentaire',plural:'Commentaires'},admin:{group:'Activité',useAsTitle:'name',defaultColumns:['name','postSlug','status','createdAt']},access:{read:staffOrService,create:staffOrService,update:staff,delete:staff},fields:[

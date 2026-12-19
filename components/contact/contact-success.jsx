@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/csr/WhatsappLogo';
+import { useT } from '../i18n.jsx';
 import styles from './contact-success.module.css';
 
-// Confirmation card shown over a darkened page once the message has been received.
-export default function ContactSuccess({ name, email, onClose }) {
+// Card shown over a darkened page while WhatsApp opens. `saved` says whether the request
+// was also stored on our side: we only promise a call back when it was.
+export default function ContactSuccess({ name, href, saved, onClose }) {
+  const t = useT();
   const dialog = useRef(null);
-  const router = useRouter();
 
   useEffect(() => {
     const element = dialog.current;
@@ -26,11 +28,12 @@ export default function ContactSuccess({ name, email, onClose }) {
           <circle cx="36" cy="36" r="33" stroke="currentColor" strokeWidth="3" pathLength="1" />
           <path d="m22 37 10 10 19-21" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
         </svg>
-        <h2 id="contact-success-title">Message envoyé.</h2>
-        <p id="contact-success-body">Merci {name}. On vous répond en moins de 24 h, à l’adresse <strong>{email}</strong>.</p>
+        <h2 id="contact-success-title">{t('Plus qu’un geste.')}</h2>
+        <p id="contact-success-body">{t('Merci {name}. WhatsApp s’ouvre avec votre message : appuyez sur envoyer.', { name })}</p>
+        <p role="status" aria-live="polite">{saved ? t('Votre numéro est bien noté : on vous répond ou on vous appelle en moins de 24 h.') : saved === false ? t('Pensez à appuyer sur envoyer dans WhatsApp, sinon votre message ne nous parviendra pas.') : ''}</p>
         <div className={styles.actions}>
-          <button className="home-button" type="button" onClick={() => dialog.current?.close()} autoFocus>C’est noté</button>
-          <button className={styles.link} type="button" onClick={() => { dialog.current?.close(); router.push('/work'); }}>Voir nos réalisations</button>
+          <a className="home-button" href={href} target="_blank" rel="noreferrer" autoFocus><WhatsappLogoIcon size={24} aria-hidden="true" />{t('Ouvrir WhatsApp')}</a>
+          <button className={styles.link} type="button" onClick={() => dialog.current?.close()}>{t('Fermer')}</button>
         </div>
       </div>
     </dialog>

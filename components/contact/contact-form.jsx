@@ -2,87 +2,67 @@
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/csr/WhatsappLogo';
 import { getServiceOption, serviceOptions } from '../../content/services.js';
-import { contactSources } from '../../content/contact-sources.js';
 import { prepareForm, submitForm } from '../../lib/form-submit.js';
+import { getWhatsappHref } from '../../lib/whatsapp.js';
+import Link, { useT } from '../i18n.jsx';
 import ContactSuccess from './contact-success.jsx';
 
+// Ten seconds to fill in: a name, a number, a need. The request is saved in the CMS (so a
+// visitor who does not press "send" in WhatsApp can still be called back) and WhatsApp
+// opens with the message already written.
 export default function ContactForm({ deliveryEnabled = false, projectContext = null }) {
+  const t = useT();
   const searchParams = useSearchParams();
   const requestedService = getServiceOption(searchParams.get('service'))?.id || '';
   const [selectedService, setSelectedService] = useState(requestedService);
+  const [result, setResult] = useState(null); // { name, href, saved: null | true | false }
   useEffect(() => { setSelectedService(requestedService); }, [requestedService]);
-  const [status, setStatus] = useState('idle');
-  const [notice, setNotice] = useState('');
-  const [draft, setDraft] = useState('');
-  const [sentTo, setSentTo] = useState(null);
-  const contextualIntro = projectContext ? `Je vous contacte après avoir découvert le projet ${projectContext.name}.\n\nMon projet : ` : '';
+  // Ready before the click: nothing may delay the opening of WhatsApp.
+  useEffect(() => { if (deliveryEnabled) prepareForm().catch(() => {}); }, [deliveryEnabled]);
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault();
-    if (status === 'sending') return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
-    if (projectContext && values.message.trim() === contextualIntro.trim()) {
-      const field = form.elements.namedItem('message');
-      field.setCustomValidity('Ajoutez quelques mots sur votre projet.');
-      field.reportValidity();
-      return;
-    }
-    if (!deliveryEnabled) {
-      const serviceTitle = getServiceOption(values.service)?.title || 'À définir ensemble';
-      const body = `Nom : ${values.name}\nEmail : ${values.email}\nTéléphone : ${values.phone || 'Non renseigné'}\nBesoin : ${serviceTitle}\nSite ou réseaux : ${values.businessWebsite || 'Non renseigné'}\nNous a connus par : ${values.source || 'Non renseigné'}\n\n${values.message}`;
-      setDraft(`mailto:contact@clevr-agency.com?subject=${encodeURIComponent('Un projet avec Clevr — ' + values.name)}&body=${encodeURIComponent(body)}`);
-      setNotice('Votre brouillon est prêt. Ouvrez votre messagerie pour le vérifier et l’envoyer. Aucun message n’a encore été envoyé.');
-      return;
-    }
-    setStatus('sending');
-    setNotice('Envoi de votre message…');
-    try {
-      await submitForm('/api/contact', values);
-      setStatus('success');
-      setNotice('Message reçu. On vous répond en moins de 24 h.');
-      setSentTo({ name: values.name.trim(), email: values.email.trim() });
-      form.reset();
-      setSelectedService('');
-    } catch (error) {
-      setStatus('error');
-      setNotice(error.status === 429
-        ? 'Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure ou écrivez à contact@clevr-agency.com.'
-        : 'L’envoi n’a pas pu être confirmé. Réessayez ou écrivez à contact@clevr-agency.com.');
-    }
+    const name = values.name.trim(), phone = values.phone.trim(), message = values.message.trim();
+    const service = getServiceOption(values.service);
+    const text = [
+      t('Bonjour Clevr, je suis {name}.', { name }),
+      `${t('Mon numéro :')} ${phone}`,
+      ...(service ? [`${t('Mon besoin :')} ${t(service.title)}`] : []),
+      ...(projectContext ? [t('J’ai vu votre travail pour {project}.', { project: projectContext.name })] : []),
+      ...(message ? ['', message] : []),
+    ].join('\n');
+    const href = getWhatsappHref(text);
+    const request = { ...values, name, phone, message: [projectContext && `(Projet vu : ${projectContext.name})`, message].filter(Boolean).join('\n\n') };
+    setResult({ name, href, saved: null });
+    if (deliveryEnabled) {
+      submitForm('/api/contact', request)
+        .then(() => setResult(current => current && { ...current, saved: true }))
+        .catch(() => setResult(current => current && { ...current, saved: false }));
+    } else setResult({ name, href, saved: false });
+    // Inside the click, otherwise phones block it. The card keeps a button in any case.
+    const tab = window.open(href, '_blank');
+    if (tab) tab.opener = null;
   }
 
   return (<>
-    <form className="inquiry-form" onFocus={deliveryEnabled ? () => { prepareForm().catch(() => {}); } : undefined} onSubmit={submit} onChange={() => { setDraft(''); if (status !== 'sending') { setNotice(''); setStatus('idle'); } }}>
-      {!deliveryEnabled && <p className="inquiry-form-intro">Présentez votre projet ici, puis envoyez-le depuis votre messagerie. Vous pouvez aussi nous écrire directement à <a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a>.</p>}
-      <label><span>Votre nom</span><input autoComplete="name" maxLength={120} name="name" required /></label>
-      <label><span>Votre email</span><input autoComplete="email" maxLength={254} name="email" required type="email" /></label>
-      <label><span>Téléphone ou WhatsApp <small>(facultatif)</small></span><input autoComplete="tel" inputMode="tel" maxLength={30} name="phone" pattern="\+?[0-9 ().\-]{6,30}" title="Un numéro de téléphone, avec ou sans indicatif" type="tel" placeholder="+216 …" /></label>
-      <label><span>Site ou réseaux <small>(facultatif)</small></span><input autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={300} name="businessWebsite" placeholder="monsite.com ou @nom" type="text" /></label>
-      <label><span>Votre besoin <small>(facultatif)</small></span>
+    <form className="inquiry-form inquiry-quick" onSubmit={submit}>
+      <label><span>{t('Votre nom')}</span><input autoComplete="name" maxLength={120} name="name" required /></label>
+      <label><span>{t('Votre numéro de téléphone')}</span><input autoComplete="tel" inputMode="tel" maxLength={30} name="phone" required pattern="(?:[ .\+\-\(\)]*[0-9]){8,15}[ .\-\(\)]*" title={t('Au moins 8 chiffres, avec ou sans indicatif')} type="tel" dir="ltr" placeholder="+216 …" /></label>
+      <label><span>{t('Votre besoin')}</span>
         <select name="service" value={selectedService} onChange={event => setSelectedService(event.target.value)}>
-          <option value="">À définir ensemble</option>
-          {serviceOptions.map(option => <option key={option.id} value={option.id}>{option.title}</option>)}
+          <option value="">{t('Je ne sais pas encore')}</option>
+          {serviceOptions.map(option => <option key={option.id} value={option.id}>{t(option.title)}</option>)}
         </select>
       </label>
-      <label><span>Comment nous avez-vous connus ? <small>(facultatif)</small></span>
-        <select name="source" defaultValue="">
-          <option value="">Choisir</option>
-          {contactSources.map(source => <option key={source} value={source}>{source}</option>)}
-        </select>
-      </label>
-      <label><span>Votre projet</span><textarea key={projectContext?.slug ?? 'general'} maxLength={5000} name="message" required rows={5}
-        defaultValue={contextualIntro} onInput={event => event.currentTarget.setCustomValidity('')}
-        placeholder="Ex. : 4 reels par mois pour mon restaurant" /></label>
-      <div className="inquiry-honeypot" aria-hidden="true"><label>Ne pas remplir<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
-      <button className="home-button inquiry-submit" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Envoi en cours…' : deliveryEnabled ? 'Recevoir mon devis gratuit' : 'Préparer mon email'}
-      </button>
-      <p role="status" aria-live="polite" className={`inquiry-notice ${status === 'error' ? 'is-error' : ''}`}>{notice || (deliveryEnabled ? <>Vos coordonnées restent entre nous. <a href="/confidentialite">Comment on les utilise</a></> : 'Vous gardez la main sur l’envoi depuis votre application email.')}</p>
-      {draft && <a className="home-text-link" href={draft}>Ouvrir mon application email</a>}
-      {status === 'error' && <a className="home-text-link" href="mailto:contact@clevr-agency.com">Nous écrire par email</a>}
+      <label><span>{t('En quelques mots')} <small>{t('(facultatif)')}</small></span><textarea maxLength={1500} name="message" rows={3} placeholder={t('Ex. : 4 reels par mois pour mon restaurant')} /></label>
+      <div className="inquiry-honeypot" aria-hidden="true"><label>{t('Ne pas remplir')}<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
+      <button className="home-button inquiry-submit" type="submit"><WhatsappLogoIcon size={24} aria-hidden="true" />{t('Envoyer sur WhatsApp')}</button>
+      <p className="inquiry-notice">{t('WhatsApp s’ouvre avec votre message déjà écrit. Votre numéro reste entre nous.')} <Link href="/confidentialite">{t('Comment on l’utilise')}</Link></p>
     </form>
-    {sentTo && <ContactSuccess {...sentTo} onClose={() => setSentTo(null)} />}
+    {result && <ContactSuccess {...result} onClose={() => setResult(null)} />}
   </>);
 }

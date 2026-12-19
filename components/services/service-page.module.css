@@ -55,6 +55,7 @@
 .method li { position: relative; }
 .method li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: var(--surface); font-size: 18px; font-weight: 700; }
 .method li + li::before { content: ''; position: absolute; top: 26px; right: 100%; width: calc(100% - 52px); height: 2px; margin-inline-end: -32px; transform: translateX(-32px); background: var(--sage); }
+.method li + li:dir(rtl)::before { right: auto; left: 100%; transform: translateX(32px); }
 .method h3 { margin-block-start: 24px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.03em; }
 .method p { margin-block-start: 8px; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
 
@@ -83,7 +84,7 @@
 .related > div > a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: 1px solid var(--line-dark); border-radius: 999px; font-size: 15px; font-weight: 600; transition: color .2s, border-color .2s; }
 .related > div > a:hover { color: var(--green); border-color: var(--green); }
 .related > div > a[aria-current] { background: var(--green); border-color: var(--green); color: #fff; }
-.next { flex: none; color: var(--green); font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.03em; text-align: right; }
+.next { flex: none; color: var(--green); font-size: 24px; font-weight: 700; line-height: 1.3; letter-spacing: -.03em; text-align: end; }
 .next small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
 
 @media (max-width: 1000px) {
@@ -95,7 +96,7 @@
   .method { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
   .method li + li::before { display: none; }
   .related { flex-direction: column; align-items: start; }
-  .next { text-align: left; }
+  .next { text-align: start; }
 }
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 40px); }

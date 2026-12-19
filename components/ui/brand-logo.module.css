@@ -12,3 +12,6 @@
 .dot { position: absolute; left: var(--logo-dot-x); top: var(--logo-dot-y); width: var(--logo-dot-width); height: 21.4815%; transform: translate(-50%, -50%); border-radius: 999px; background: #274b39; }
 .outlined .word { filter: url(#clevr-wordmark-outline); }
 .filters { position: absolute; overflow: hidden; pointer-events: none; }
+
+/* The logo is a drawing: never mirrored. */
+.mark { direction: ltr; }

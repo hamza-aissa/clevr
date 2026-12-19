@@ -42,12 +42,12 @@ export const legalPages = {
     lead: 'Vous nous confiez vos coordonnées. Voilà ce qu’on en fait, et ce qu’on n’en fait pas.',
     sections: [
       { title: 'Ce que vous nous envoyez', items: [
-        'Le formulaire : votre nom, votre email, votre message. Le reste est facultatif.',
+        'Le formulaire : votre nom, votre numéro et votre besoin. Le message est facultatif.',
         'La newsletter : votre email et la date de votre accord.',
         { blog: true, text: 'Un commentaire : votre nom et votre message, visibles par tous après validation.' },
-        'Un appel ou un WhatsApp : votre numéro et ce que vous nous dites.',
+        'Un appel ou un WhatsApp : votre numéro et ce que vous nous dites. Le formulaire ouvre WhatsApp, qui applique ses propres règles.',
       ] },
-      { title: 'À quoi ça sert', paragraphs: ['À vous répondre, à préparer votre devis et à vous envoyer nos conseils si vous les avez demandés. C’est tout. On ne vend rien à personne.'] },
+      { title: 'À quoi ça sert', paragraphs: ['À vous répondre ou à vous rappeler, à préparer votre devis et à vous envoyer nos conseils si vous les avez demandés. C’est tout. On ne vend rien à personne.'] },
       { title: 'Qui y a accès', paragraphs: [
         'L’équipe Clevr. Vos informations sont sur notre serveur, en Tunisie, avec une copie de sauvegarde chiffrée chez Google.',
         'Cloudflare fait passer les visites et Resend envoie nos emails. Ces services peuvent traiter des données hors de Tunisie, comme votre adresse IP.',

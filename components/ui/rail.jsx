@@ -24,7 +24,8 @@ export default function Rail({ as: List = 'ul', className, label, start = 0, chi
     const element = list.current;
     if (!many || !element) return;
     const update = () => {
-      const { scrollLeft, scrollWidth, clientWidth } = element;
+      const { scrollWidth, clientWidth } = element;
+      const scrollLeft = Math.abs(element.scrollLeft); // negative from right to left
       const reach = scrollWidth - clientWidth;
       bar.current?.style.setProperty('--size', scrollWidth ? clientWidth / scrollWidth : 1);
       bar.current?.style.setProperty('--at', reach > 1 ? Math.min(1, Math.max(0, scrollLeft / reach)) : 0);

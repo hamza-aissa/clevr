@@ -1,5 +1,6 @@
 'use client';
 
+import Link, { Arrow, Lines, useT } from '../i18n.jsx';
 import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChatsCircleIcon } from '@phosphor-icons/react/dist/csr/ChatsCircle';
@@ -23,6 +24,7 @@ const defaultCreations = [
 const ease = [.16, 1, .3, 1];
 
 export default function Collaboration({ creations }) {
+  const t = useT();
   const photos = creations?.length ? creations : defaultCreations;
   const id = useId();
   const panelId = `${id}-visual`;
@@ -31,9 +33,9 @@ export default function Collaboration({ creations }) {
   const reduced = useReducedMotion();
   const touch = useRef(null);
   return <section className="home-section home-wrap" aria-labelledby={`${id}-title`}>
-    <h2 id={`${id}-title`} className={styles.heading}>Comment nous<br />travaillons.</h2>
+    <h2 id={`${id}-title`} className={styles.heading}><Lines text={t('Comment nous\ntravaillons.')} /></h2>
     <div className={styles.workspace}>
-      <div className={styles.tabs} role="tablist" aria-orientation="vertical" aria-label="Les étapes de notre collaboration">
+      <div className={styles.tabs} role="tablist" aria-orientation="vertical" aria-label={t('Les étapes de notre collaboration')}>
         {steps.map(({ title, copy, Icon }, i) => <button key={title} id={stepId(i)} type="button" role="tab" tabIndex={active === i ? 0 : -1} aria-selected={active === i} aria-controls={panelId} onClick={() => setActive(i)} onKeyDown={event => {
           const next = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? (i + 1) % 3 : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? (i + 2) % 3 : event.key === 'Home' ? 0 : event.key === 'End' ? 2 : null;
           if (next === null) return;
@@ -42,7 +44,7 @@ export default function Collaboration({ creations }) {
           document.getElementById(stepId(next))?.focus();
         }} className={active === i ? styles.active : ''}>
           <Icon size={28} weight={active === i ? 'duotone' : 'regular'} aria-hidden="true" />
-          <span><strong>{title}</strong><span>{copy}</span></span>
+          <span><strong>{t(title)}</strong><span>{t(copy)}</span></span>
           {active === i && <motion.span className={styles.tabDot} layoutId={`${id}-active-step`} transition={{ duration: .3 }} />}
         </button>)}
       </div>
@@ -59,27 +61,27 @@ export default function Collaboration({ creations }) {
           <motion.div key={active} className={styles.scene} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: .22, ease }}>
             {active === 0 ? <div className={styles.conversation}>
               <ChatsCircleIcon size={52} weight="duotone" aria-hidden="true" />
-              <div className={styles.question}>Qu’aimeriez-vous<br />faire comprendre ?</div>
-              <div className={styles.answer}>Notre savoir-faire.<br />Et ce qui nous rend différents.</div>
+              <div className={styles.question}><Lines text={t('Qu’aimeriez-vous\nfaire comprendre ?')} /></div>
+              <div className={styles.answer}><Lines text={t('Notre savoir-faire.\nEt ce qui nous rend différents.')} /></div>
             </div> : active === 1 ? <div className={styles.brief}>
               <FrameCornersIcon size={40} weight="duotone" aria-hidden="true" />
-              <h3>Un cadre clair.</h3>
-              {['Un objectif précis', 'Les formats choisis', 'Un devis gratuit'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{text}</div>)}
-              <div className={styles.formats}><span>Film</span><span>Reels</span><span>Photo</span></div>
-            </div> : <a className={styles.creations} href="/work">
+              <h3>{t('Un cadre clair.')}</h3>
+              {['Un objectif précis', 'Les formats choisis', 'Un devis gratuit'].map(text => <div className={styles.briefLine} key={text}><CheckIcon size={20} aria-hidden="true" />{t(text)}</div>)}
+              <div className={styles.formats}><span>{t('Film')}</span><span>{t('Reels')}</span><span>{t('Photo')}</span></div>
+            </div> : <Link className={styles.creations} href="/work">
               <span className={styles.fan} aria-hidden="true">{photos.map(photo => photo.type === 'video'
                 ? <video key={photo.src} src={photo.src} width="220" height="290" muted loop autoPlay playsInline preload="metadata" />
                 : <img key={photo.src} src={photo.src} alt="" width="220" height="290" loading="lazy" decoding="async" />)}</span>
               <span className={styles.creationsText}>
-                <span className={styles.creationsKicker}>Reels · Films · Photos</span>
-                <span className={styles.creationsTitle}>Voir nos créations <span aria-hidden="true">→</span></span>
+                <span className={styles.creationsKicker}>{t('Reels · Films · Photos')}</span>
+                <span className={styles.creationsTitle}>{t('Voir nos créations')} <Arrow /></span>
               </span>
-            </a>}
+            </Link>}
           </motion.div>
         </AnimatePresence>
       </div>
       {/* Phones: the tabs only carry their title, the sentence sits under the picture. */}
-      <p className={styles.phoneCopy} aria-hidden="true">{steps[active].copy}</p>
+      <p className={styles.phoneCopy} aria-hidden="true">{t(steps[active].copy)}</p>
     </div>
   </section>;
 }

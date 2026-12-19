@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contactDeliveryEnabled, createContactHandler } from '../lib/contact.js';
+import { contactDeliveryEnabled, createContactHandler, getLeadWhatsapp } from '../lib/contact.js';
 
 const env = { RESEND_API_KEY: 'test-key', CONTACT_FROM_EMAIL: 'Clevr <contact@example.com>', CONTACT_TO_EMAIL: 'inquiries@example.com' };
-const details = { name: 'Test client', email: 'client@example.com', message: 'Un projet de film pour notre entreprise.', businessWebsite: 'https://example.com' };
+const details = { name: 'Test client', email: 'client@example.com', message: 'Un projet de film pour notre entreprise.', businessWebsite: 'https://example.com', phone: '+216 20 000 000' };
 function request(body = details, origin = 'https://clevr.example') {
   return new Request('https://clevr.example/api/contact', { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(body) });
 }
@@ -31,7 +31,7 @@ test('valid inquiries go only to the configured recipient, with visitor reply-to
 
 test('invalid input, spam and oversized bodies never call the provider', async () => {
   const handler = createContactHandler({ env, send: () => { throw new Error('must not send'); } });
-  for (const body of [null, [], {}, { ...details, name: ' ' }, { ...details, name: 'Client\r\nBcc: other' }, { ...details, email: 'invalid' }, { ...details, message: ' ' }, { ...details, message: 'a'.repeat(5001) }, { ...details, businessWebsite: 'javascript:alert(1)' }, { ...details, companyFax: 'bot' }]) {
+  for (const body of [null, [], {}, { ...details, name: ' ' }, { ...details, name: 'Client\r\nBcc: other' }, { ...details, email: 'invalid' }, { ...details, phone: '' }, { ...details, phone: undefined }, { ...details, message: 'a'.repeat(5001) }, { ...details, businessWebsite: 'javascript:alert(1)' }, { ...details, companyFax: 'bot' }]) {
     assert.equal((await handler(request(body))).status, 400);
   }
   assert.equal((await handler(request({ ...details, message: 'é'.repeat(20000) }))).status, 413);
@@ -78,13 +78,24 @@ test('the website field accepts a site without https or a social account, and st
   }
 });
 
-test('phone and source are optional, checked and included in the email', async () => {
+test('the number is required, the source optional, both checked and included in the email', async () => {
   let sent;
   const handler = createContactHandler({ env, send: async (_url, options) => { sent = JSON.parse(options.body); return Response.json({ id: 'phone-inquiry' }); } });
   assert.equal((await handler(request({ ...details, phone: ' +216 28-762.120 ', source: 'Instagram' }))).status, 200);
   assert.match(sent.text, /Téléphone : \+216 28-762\.120\n/);
   assert.match(sent.text, /Nous a connus par : Instagram\n/);
-  for (const extra of [{ phone: 'appelez-moi' }, { phone: '123' }, { phone: '28762120\nBcc: x' }, { phone: {} }, { source: 'Inconnu' }, { source: null }]) {
+  for (const extra of [{ phone: 'appelez-moi' }, { phone: '123' }, { phone: '(((  )))--' }, { phone: '1234567' }, { phone: '28762120\nBcc: x' }, { phone: {} }, { source: 'Inconnu' }, { source: null }]) {
     assert.equal((await handler(request({ ...details, ...extra }))).status, 400, JSON.stringify(extra));
   }
+});
+
+test('a name and a number are enough, with a WhatsApp link to answer', async () => {
+  let saved, sent;
+  const quick = { name: 'Sami', phone: '28 762 120' };
+  assert.equal((await createContactHandler({ env, persist: async value => { saved = value; } })(request(quick))).status, 202);
+  assert.deepEqual([saved.phone, saved.email, saved.message], ['28 762 120', '', 'Sans message : à rappeler.']);
+  assert.equal((await createContactHandler({ env, send: async (_url, options) => { sent = JSON.parse(options.body); return Response.json({ id: 'quick' }); } })(request(quick))).status, 200);
+  assert.ok(!('reply_to' in sent));
+  assert.match(sent.text, /WhatsApp : https:\/\/wa\.me\/21628762120\n/);
+  assert.equal(getLeadWhatsapp('0033 6 12 34 56 78'), 'https://wa.me/33612345678');
 });

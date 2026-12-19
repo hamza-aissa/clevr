@@ -51,7 +51,7 @@ export default function MetricCountUp({ value, delay = 0 }) {
   }, [visible, reduced, value, delay]);
 
   return <>
-    <span ref={element} data-count-up data-target={value} aria-hidden="true">{value}</span>
-    <span className="sr-only">{value}</span>
+    <span ref={element} dir="ltr" data-count-up data-target={value} aria-hidden="true">{value}</span>
+    <span className="sr-only" dir="ltr">{value}</span>
   </>;
 }

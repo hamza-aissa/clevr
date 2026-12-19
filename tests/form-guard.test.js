@@ -41,7 +41,7 @@ test('the contact route saves nothing for bots or floods', async () => {
   const handler = createContactHandler({ env, guard, persist: async () => { saved += 1; } });
   const post = (formToken, ip = '203.0.113.7') => handler(new Request('https://clevr.example/api/contact', {
     method: 'POST', headers: { origin: 'https://clevr.example', 'content-type': 'application/json', 'cf-connecting-ip': ip },
-    body: JSON.stringify({ name: 'Test', email: 'client@example.com', message: 'Bonjour', formToken }),
+    body: JSON.stringify({ name: 'Test', email: 'client@example.com', phone: '+216 20 000 000', message: 'Bonjour', formToken }),
   }));
   assert.equal((await post()).status, 400);
   assert.equal(saved, 0);

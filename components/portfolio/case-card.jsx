@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { Arrow, useT } from '../i18n.jsx';
 import { useEffect, useRef } from 'react';
 import { motion, PresenceContext, useAnimationControls, useInView, useReducedMotion } from 'motion/react';
 import styles from '../../styles/case-card.module.css';
@@ -20,6 +20,7 @@ export default function CaseCard(props) {
 }
 
 function Card({ slug, name, kind, text, proof, tone = 'vert', action = 'Lire l’étude de cas', order = 0 }) {
+  const t = useT();
   const element = useRef(null);
   const reduced = useReducedMotion();
   const inView = useInView(element, { once: true, amount: .15 });
@@ -48,14 +49,14 @@ function Card({ slug, name, kind, text, proof, tone = 'vert', action = 'Lire l�
       initial={{ clipPath: veiled }} animate={reveal} onFocus={() => { entrance.set({ opacity: 1, y: 0 }); reveal.set({ clipPath: unveiled }); artwork.set({ scale: 1 }); }}>
       <motion.span className={styles.logo} initial={{ scale: 1.35 }} animate={artwork}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/content/logos/${slug}${tone === 'vert' ? '-clair' : ''}.svg`} alt={`Logo de ${name}`} width="400" height="240" decoding="async" />
+        <img src={`/content/logos/${slug}${tone === 'vert' ? '-clair' : ''}.svg`} alt={t('Logo de {name}', { name })} width="400" height="240" decoding="async" />
       </motion.span>
       <span className={styles.text}>
         <span className={styles.kind}>{kind}</span>
         <span className={styles.name}>{name}</span>
         <span className={styles.body}>{text}</span>
         {proof && <span className={styles.proof}>{proof}</span>}
-        <span className={styles.action}>{action} <span aria-hidden="true">→</span></span>
+        <span className={styles.action}>{t(action)} <Arrow /></span>
       </span>
     </MotionLink>
   </motion.div>;

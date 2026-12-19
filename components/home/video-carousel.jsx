@@ -1,5 +1,6 @@
 'use client';
 
+import { useT } from '../i18n.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { favoriteVideos } from '../../content/favorites.js';
 
@@ -15,6 +16,7 @@ const poster = src => (src.startsWith('/content/') ? src.replace(/\.mp4$/, '-pos
 const COPIES = 3;
 
 export default function VideoCarousel({ reels: chosen }) {
+  const t = useT();
   const reels = chosen?.length ? chosen : defaultReels;
   const cards = useMemo(() => Array.from({ length: COPIES }, (_, copy) => reels.map((reel, i) => ({ ...reel, copy, index: copy * reels.length + i }))).flat(), [reels]);
   const scroller = useRef(null);
@@ -164,7 +166,7 @@ export default function VideoCarousel({ reels: chosen }) {
   }
 
   return (
-    <div className="home-reels-stage"><div ref={scroller} className="home-reels" onScroll={onScroll}
+    <div className="home-reels-stage" dir="ltr"><div ref={scroller} className="home-reels" onScroll={onScroll}
       onTouchStart={() => { finger.current = true; }} onTouchEnd={() => { finger.current = false; onScroll(); }} onTouchCancel={() => { finger.current = false; onScroll(); }}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
       <ul className="home-reels-track">
@@ -172,7 +174,7 @@ export default function VideoCarousel({ reels: chosen }) {
           // Only the middle copy is read by screen readers and reachable with Tab.
           <li key={index} aria-hidden={copy !== 1 || undefined}>
             <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
-              aria-label={`${reel.label} : ${audible === index ? 'couper le son' : 'activer le son'}`}
+              aria-label={`${reel.label} : ${audible === index ? t('couper le son') : t('activer le son')}`}
               onClick={() => toggleSound(index)}>
               {(reel.poster ?? poster(reel.src)) && <img src={reel.poster ?? poster(reel.src)} alt="" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
               <video ref={node => { videos.current[index] = node; }} data-index={index} data-src={reel.src} onTimeUpdate={show}

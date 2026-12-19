@@ -37,7 +37,7 @@ test('contact persists before confirming and never calls the legacy transport in
  let saved;
  const env={CMS_INTERNAL_URL:'http://cms',CMS_SERVICE_KEY:'service',SITE_URL:'https://clevr-agency.com'};
  const create=(persist)=>createContactHandler({env,persist,send:()=>{throw new Error('must not be called')}});
- const request=()=>new Request('http://localhost:3000/api/contact',{method:'POST',headers:{Origin:'https://clevr-agency.com','Content-Type':'application/json'},body:JSON.stringify({name:'Test',email:'test@example.com',message:'Test message'})});
+ const request=()=>new Request('http://localhost:3000/api/contact',{method:'POST',headers:{Origin:'https://clevr-agency.com','Content-Type':'application/json'},body:JSON.stringify({name:'Test',email:'test@example.com',phone:'+216 20 000 000',message:'Test message'})});
  assert.equal((await create(async details=>{saved=details})(request())).status,202);assert.equal(saved.email,'test@example.com');
  assert.equal((await create(async()=>{throw Error('db failure')})(request())).status,503);
 });

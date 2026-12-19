@@ -54,7 +54,7 @@
 .home-project-contribution { color: var(--muted); font-size: var(--copy-size); line-height: var(--copy-leading); margin-top: 10px; }
 .home-hero :focus-visible, .home-project:focus-visible, .home-logo-list :focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
 .home-logo-list :focus-visible { outline-color: var(--green); }
-.skip-link { position: fixed; z-index: 200; top: 12px; left: 12px; transform: translateY(-160%); padding: 16px 24px; border-radius: 8px; background: var(--green); color: white; }
+.skip-link { position: fixed; z-index: 200; top: 12px; inset-inline-start: 12px; transform: translateY(-160%); padding: 16px 24px; border-radius: 8px; background: var(--green); color: white; }
 .skip-link:focus { transform: none; }
 .inquiry-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .inquiry-form label { display: grid; align-content: space-between; gap: 12px; min-width: 0; font-size: 16px; font-weight: 500; }
@@ -65,13 +65,18 @@
 .inquiry-form textarea { resize: vertical; min-height: 180px; }
 .inquiry-form input:focus-visible, .inquiry-form textarea:focus-visible, .inquiry-form select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; background: var(--surface); }
 .inquiry-form input::placeholder, .inquiry-form textarea::placeholder { color: var(--muted); }
-.inquiry-form select { padding-right: 36px; }
+.inquiry-form select { padding-inline-end: 36px; }
+.inquiry-form input[dir=ltr]:dir(ltr) { text-align: start; }
+[dir=rtl] .inquiry-form input[type=tel] { text-align: right; }
 .inquiry-form-intro, .inquiry-notice { font-size: 15px; line-height: 1.7; color: var(--muted); }
 .inquiry-form-intro a, .inquiry-notice a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .inquiry-notice.is-error { color: #9c2727; }
 .inquiry-submit { border: 0; width: fit-content; justify-content: center; padding-inline: 28px; cursor: pointer; }
 .inquiry-submit:disabled { cursor: wait; opacity: .65; transform: none; }
 @media (max-width: 600px) { .inquiry-form { grid-template-columns: 1fr; gap: 20px; } .inquiry-submit { width: 100%; } }
+.inquiry-quick .inquiry-submit { display: inline-flex; gap: 12px; min-height: 56px; font-size: 17px; }
+.inquiry-quick > label:has(select) { grid-column: 1 / -1; }
+.inquiry-quick textarea { min-height: 104px; }
 .inquiry-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 1000px) {
   .home-project-grid { gap: 20px; }
@@ -118,8 +123,8 @@
 .home-hero-content > p { max-width: 50ch; margin-top: var(--home-space-copy); font-size: var(--copy-size); line-height: 1.7; }
 .home-hero-lead > span { display: block; }
 .home-hero-content > .home-hero-lead { max-width: none; }
-.home-hero-pause { position: absolute; right: max(24px, 3vw); bottom: 32px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-dark); border-radius: 50%; background: #ffffffd9; color: var(--black); cursor: pointer; }
-@media (max-width: 1000px) { .home-hero-pause { right: 16px; bottom: 92px; } }
+.home-hero-pause { position: absolute; inset-inline-end: max(24px, 3vw); bottom: 32px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-dark); border-radius: 50%; background: #ffffffd9; color: var(--black); cursor: pointer; }
+@media (max-width: 1000px) { .home-hero-pause { inset-inline-end: 16px; bottom: 92px; } }
 @media (prefers-reduced-motion: reduce) { .home-hero-pause { display: none; } }
 .home-hero-pause:hover { color: var(--green); }
 .home-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: 24px; }
@@ -324,3 +329,7 @@
   [data-page="home"] { --rail-edge: 6vw; }
   [data-rail].home-project-grid > .home-news-card { height: auto; }
 }
+
+/* From one language to the other: a short fade instead of a white flash. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

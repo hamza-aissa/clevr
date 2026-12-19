@@ -15,5 +15,5 @@
   [data-rail][data-rail][data-rail][data-rail-media] > * { flex: 0 0 min(88%, calc(var(--rail-height, 440px) * var(--ratio, .5625))) !important; /* over the inline flex-grow */ max-width: none; scroll-snap-align: center; }
   [data-rail] + .rail-bar { display: block; position: relative; width: 72px; height: 3px; margin: 24px auto 0; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, currentColor 18%, transparent); }
   [data-rail] + .rail-bar[data-idle] { display: none; }
-  .rail-bar > i { position: absolute; inset-block: 0; left: calc((1 - var(--size, .3)) * var(--at, 0) * 100%); width: calc(var(--size, .3) * 100%); border-radius: inherit; background: currentColor; }
+  .rail-bar > i { position: absolute; inset-block: 0; inset-inline-start: calc((1 - var(--size, .3)) * var(--at, 0) * 100%); width: calc(var(--size, .3) * 100%); border-radius: inherit; background: currentColor; }
 }

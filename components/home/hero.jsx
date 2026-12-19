@@ -1,9 +1,11 @@
 'use client';
 
+import Link, { useT } from '../i18n.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useAnimate, useReducedMotion, stagger } from 'motion/react';
 
 export default function HomeHero() {
+  const t = useT();
   const [scope, animate] = useAnimate();
   const reduced = useReducedMotion();
   const video = useRef(null);
@@ -66,17 +68,17 @@ export default function HomeHero() {
           <div className="home-hero-shade" />
         </div>
         <div className="home-wrap home-hero-content">
-          <h1 id="hero-title" aria-label="Votre valeur. Rendue visible.">
-            <span className="home-title-mask"><span className="home-title-line">Votre valeur.</span></span>
-            <span className="home-title-mask"><span className="home-title-line">Rendue visible.</span></span>
+          <h1 id="hero-title" aria-label={`${t('Votre valeur.')} ${t('Rendue visible.')}`}>
+            <span className="home-title-mask"><span className="home-title-line">{t('Votre valeur.')}</span></span>
+            <span className="home-title-mask"><span className="home-title-line">{t('Rendue visible.')}</span></span>
           </h1>
-          <p className="home-hero-lead"><span>Stratégie, tournage et montage de vos reels.</span><span>De l’idée à la croissance.</span></p>
+          <p className="home-hero-lead"><span>{t('Stratégie, tournage et montage de vos reels.')}</span><span>{t('De l’idée à la croissance.')}</span></p>
           <div className="home-hero-actions">
-            <a className="home-button" href="/contact">Demander un devis gratuit</a>
-            <a className="home-text-link" href="#work">Voir nos réalisations</a>
+            <Link className="home-button" href="/contact">{t('Demander un devis gratuit')}</Link>
+            <a className="home-text-link" href="#work">{t('Voir nos réalisations')}</a>
           </div>
         </div>
-        <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? 'Relancer la vidéo de fond' : 'Mettre en pause la vidéo de fond'}>
+        <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? t('Relancer la vidéo de fond') : t('Mettre en pause la vidéo de fond')}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}</svg>
         </button>
       </div>

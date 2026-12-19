@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useT } from '../i18n.jsx';
 import { cubicBezier, useAnimate, useReducedMotion } from 'motion/react';
 
 const phrases = [
@@ -40,10 +41,12 @@ function arrowNudge(phase) {
 }
 
 export default function BlurTextScroller({
-  items = phrases,
-  duration = items.length * 0.75,
+  items: words = phrases,
+  duration = words.length * 0.75,
   className = ''
 }) {
+  const t = useT();
+  const items = useMemo(() => words.map(word => t(word)), [words, t]);
   const [scope, animate] = useAnimate();
   const shouldReduceMotion = useReducedMotion();
 
@@ -126,6 +129,7 @@ export default function BlurTextScroller({
       className={`blur-text-scroller relative flex h-[var(--blur-scroller-height,5.7em)] items-center justify-center overflow-hidden text-[clamp(2rem,7vw,7rem)] font-bold leading-none tracking-[-.025em] ${className}`}
       data-static={items.length === 1 || shouldReduceMotion ? 'true' : undefined}
       role="group"
+      dir="ltr"
       aria-label={items.join(', ')}
     >
       <div

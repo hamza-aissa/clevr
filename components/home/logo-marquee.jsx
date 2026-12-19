@@ -1,8 +1,10 @@
 'use client';
 
+import { useT } from '../i18n.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 export default function LogoMarquee({ children }) {
+  const t = useT();
   const [inView, setInView] = useState(false);
   const marquee = useRef(null);
 
@@ -18,10 +20,10 @@ export default function LogoMarquee({ children }) {
   return (
     <>
       <div className="home-wrap home-references-heading">
-        <h2 id="references-title">Ils nous ont fait confiance.</h2>
+        <h2 id="references-title">{t('Ils nous ont fait confiance.')}</h2>
       </div>
       <div ref={marquee} className="home-logo-marquee" data-paused={!inView} tabIndex={0}
-        aria-label="Logos des clients. Au clavier, la liste est fixe et peut défiler horizontalement."
+        dir="ltr" aria-label={t('Logos des clients. Au clavier, la liste est fixe et peut défiler horizontalement.')}
         onFocusCapture={event => {
           if (event.target.matches(':focus-visible')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
         }}>
