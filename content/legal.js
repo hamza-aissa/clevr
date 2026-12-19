@@ -1,5 +1,6 @@
 // Legal pages. They describe what the site really does: update them with the forms,
 // the hosting or any audience tool, then change the date.
+// An item marked `blog: true` is shown only while articles are published.
 export const legalUpdated = '19 décembre 2026';
 
 export const legalLinks = [
@@ -43,7 +44,7 @@ export const legalPages = {
       { title: 'Ce que vous nous envoyez', items: [
         'Le formulaire : votre nom, votre email, votre message. Le reste est facultatif.',
         'La newsletter : votre email et la date de votre accord.',
-        'Un commentaire : votre nom et votre message, visibles par tous après validation.',
+        { blog: true, text: 'Un commentaire : votre nom et votre message, visibles par tous après validation.' },
         'Un appel ou un WhatsApp : votre numéro et ce que vous nous dites.',
       ] },
       { title: 'À quoi ça sert', paragraphs: ['À vous répondre, à préparer votre devis et à vous envoyer nos conseils si vous les avez demandés. C’est tout. On ne vend rien à personne.'] },
@@ -60,9 +61,9 @@ export const legalPages = {
     description: 'Le site de Clevr Agency n’utilise ni cookie publicitaire ni outil de suivi. Ce que votre navigateur retient, et comment l’effacer.',
     lead: 'Pas de pub, pas de suivi. Donc pas de bandeau à fermer.',
     sections: [
-      { title: 'Ce que votre navigateur retient', paragraphs: ['Deux petites choses, qui restent chez vous :'], items: [
+      { title: 'Ce que votre navigateur retient', paragraphs: ['Presque rien, et ça reste chez vous :'], items: [
         'L’animation d’ouverture a déjà été jouée. Effacé quand vous fermez l’onglet.',
-        'Les articles que vous enregistrez. Gardé jusqu’à ce que vous les retiriez.',
+        { blog: true, text: 'Les articles que vous enregistrez. Gardé jusqu’à ce que vous les retiriez.' },
       ] },
       { title: 'La sécurité', paragraphs: ['Cloudflare protège le site. Il peut poser un cookie technique pour reconnaître les robots. Il ne sert pas à la publicité.'] },
       { title: 'Tout effacer', paragraphs: ['Dans les réglages de votre navigateur, supprimez les données de clevr-agency.com. Le site marchera toujours.'] },

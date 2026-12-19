@@ -35,12 +35,14 @@ const Users: CollectionConfig = { slug:'users',labels:{singular:'Administrateur'
 const Media: CollectionConfig = {slug:'media',labels:{singular:'Média',plural:'Médias'},admin:{group:'Contenu',useAsTitle:'filename'},access:{read:staffOrService,create:staff,update:staff,delete:staff},upload:{staticDir:mediaDir,mimeTypes:['image/jpeg','image/png','image/webp','image/avif','video/mp4','video/webm']},fields:[text('alt','Texte alternatif',true)]}
 const Posts: CollectionConfig = {
  slug:'posts',labels:{singular:'Article',plural:'Articles'}, admin:{group:'Contenu',useAsTitle:'title',defaultColumns:['title','status','category','publishedAt']},access:editorialAccess,
- hooks:{beforeValidate:[({data,originalDoc})=>{ const merged={...originalDoc,...data}; if(merged.status==='published'&&!merged.image&&!merged.coverUpload) throw new Error('Une couverture est nécessaire pour publier un article.'); return data }]},
  fields:[slug(),status(),text('title','Titre',true),text('category','Catégorie',true),textarea('excerpt','Résumé',true),
   {name:'publishedAt',label:'Date de publication',type:'date',required:true,defaultValue:()=>new Date().toISOString()},
   {name:'sortOrder',label:'Ordre à date égale',type:'number',defaultValue:100},
   lines('tags','Thèmes'), lines('serviceIds','Identifiants de services'),text('projectSlug','Identifiant du projet associé'),
-  ...pathOrUpload('image','coverUpload','Couverture'),text('imageAlt','Texte alternatif',true),
+  // Without a file, the site draws the Clevr cover itself (content/article-covers.js).
+  asset('image','Couverture (chemin existant)'),
+  {name:'coverUpload',label:'Couverture (nouveau média)',type:'upload',relationTo:'media',admin:{description:'Laissez vide : la couverture Clevr se crée toute seule (logo du client si un projet est associé, sinon un dessin selon le sujet).'}},
+  {name:'imageAlt',label:'Texte alternatif',type:'text',required:true,maxLength:500,defaultValue:'Couverture de l’article'},
   {name:'imageCredit',label:'Crédit image',type:'group',fields:[text('name','Auteur'),text('url','Source'),text('licenseUrl','Licence')]},
   {name:'sources',label:'Références',type:'array',fields:[text('label','Nom',true),text('href','URL',true)]},
   {name:'sections',label:'Sections de l’article',type:'array',required:true,minRows:1,fields:[text('heading','Titre de section',true),lines('paragraphs','Paragraphes'),lines('items','Liste à puces')]},

@@ -76,9 +76,9 @@ export default function HomeHero() {
             <a className="home-text-link" href="#work">Voir nos réalisations</a>
           </div>
         </div>
-        {!reduced && <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? 'Relancer la vidéo de fond' : 'Mettre en pause la vidéo de fond'}>
+        <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? 'Relancer la vidéo de fond' : 'Mettre en pause la vidéo de fond'}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}</svg>
-        </button>}
+        </button>
       </div>
     </section>
   );

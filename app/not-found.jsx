@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SiteHeader from '../components/layout/site-header.jsx';
 import SiteFooter from '../components/layout/site-footer.jsx';
+import { hasPublishedArticles } from '../lib/blog-visibility.js';
 import styles from './not-found.module.css';
 
 export const metadata = {
@@ -15,7 +16,8 @@ const shortcuts = [
   { href: '/contact', label: 'Nous écrire' },
 ];
 
-export default function NotFound() {
+export default async function NotFound() {
+  const showBlog = await hasPublishedArticles();
   return (
     <main id="main-content" className="page-frame inner-page [background:var(--surface)]" data-page="not-found">
       <SiteHeader />
@@ -30,7 +32,7 @@ export default function NotFound() {
           <Link className={styles.secondary} href="/contact">Demander un devis gratuit</Link>
         </div>
         <nav className={styles.shortcuts} aria-label="Pages utiles">
-          {shortcuts.map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          {shortcuts.filter(({ href }) => showBlog || href !== '/blog').map(item => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
       </section>
       <SiteFooter />

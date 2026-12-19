@@ -18,13 +18,13 @@ export default function ArticleSidebar({ post, related }) {
         <h2 id="article-tags-title">Les sujets abordés</h2>
         <div className={styles.tagList}>{post.tags.map(tag => <Link href={`/blog?theme=${getTopicId(tag)}`} key={tag}>{tag}</Link>)}</div>
       </section>
-      <section className={styles.sidebarBlock} aria-labelledby="article-related-title">
+      {related.length > 0 && <section className={styles.sidebarBlock} aria-labelledby="article-related-title">
         <h2 id="article-related-title">À lire aussi</h2>
         <div className={styles.relatedPosts}>{related.map(item => <Link href={`/blog/${item.slug}`} key={item.slug} className={styles.relatedPost}>
           <span className={styles.relatedImage}><ArticleCover post={item} sizes="100px" /></span>
           <span><span className={styles.relatedDate}><CalendarBlankIcon size={15} aria-hidden="true" /><time dateTime={item.publishedAt}>{formatBlogDate(item.publishedAt)}</time></span><span className={styles.relatedTitle}>{item.title}</span></span>
         </Link>)}</div>
-      </section>
+      </section>}
       <section className={styles.sidebarContact} aria-labelledby="article-contact-title">
         <h2 id="article-contact-title">De l’idée à l’action.</h2>
         <p>{service ? service.benefit : 'Une idée à préciser, un message à faire passer. Trouvons le bon point de départ.'}</p>

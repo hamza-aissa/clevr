@@ -1,4 +1,5 @@
 import { services as serviceOffers } from '../../content/services.js';
+import { hasPublishedArticles } from '../../lib/blog-visibility.js';
 import NewsletterForm from '../newsletter/newsletter-form.jsx';
 import Link from 'next/link';
 import { legalLinks } from '../../content/legal.js';
@@ -15,7 +16,8 @@ const navigation = [
 
 const services = serviceOffers.map(service => [`/services/${service.id}`, service.title]);
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const showBlog = await hasPublishedArticles();
   return (
     <footer className={styles.footer}>
       <div className={styles.panel}>
@@ -35,7 +37,7 @@ export default function SiteFooter() {
           <div className={styles.columns}>
             <div>
               <h2>Explorer</h2>
-              <ul>{navigation.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+              <ul>{navigation.filter(([href]) => showBlog || href !== '/blog').map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
             </div>
             <div>
               <h2>Nos services</h2>
