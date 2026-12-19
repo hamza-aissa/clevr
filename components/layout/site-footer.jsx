@@ -3,6 +3,7 @@ import { getT, showsArticles } from '../../lib/i18n.js';
 import NewsletterForm from '../newsletter/newsletter-form.jsx';
 import Link from '../i18n.jsx';
 import { legalLinks } from '../../content/legal.js';
+import { ConsentLink } from '../tracking/consent.jsx';
 import styles from './site-footer.module.css';
 import BrandLogo from '../ui/brand-logo.jsx';
 
@@ -65,7 +66,7 @@ export default async function SiteFooter() {
         {/* Last line of every page: copyright and legal pages. */}
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} Clevr Agency. {t('Tous droits réservés.')}</p>
-          <nav aria-label={t('Pages légales')}>{legalLinks.map(([href, label]) => <Link key={href} href={href}>{t(label)}</Link>)}</nav>
+          <nav aria-label={t('Pages légales')}>{legalLinks.map(([href, label]) => <Link key={href} href={href}>{t(label)}</Link>)}<ConsentLink className={styles.consent} /></nav>
         </div>
       </div>
     </footer>

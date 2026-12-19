@@ -126,6 +126,14 @@ export const interfaceTexts = {
   'Pensez à appuyer sur envoyer dans WhatsApp, sinon votre message ne nous parviendra pas.': 'لا تنس الضغط على إرسال في واتساب، وإلا لن تصلنا رسالتك.',
   'Ouvrir WhatsApp': 'افتح واتساب',
 
+  // Cookies
+  'On peut mesurer les visites ?': 'هل تسمح لنا بقياس الزيارات؟',
+  'Des cookies nous montrent quelles pages vous intéressent. Si vous refusez, le site marche pareil.': 'تبيّن لنا الكوكيز الصفحات التي تهمّك. إن رفضت، يعمل الموقع بنفس الطريقة.',
+  'En savoir plus': 'اعرف المزيد',
+  'Refuser': 'أرفض',
+  'Accepter': 'أوافق',
+  'Gérer les cookies': 'إدارة الكوكيز',
+
   // Newsletter
   'Inscription en cours…': 'جار التسجيل…',
   'Merci ! Votre inscription à la newsletter Clevr est enregistrée.': 'شكرا! تم تسجيلك في نشرة Clevr.',

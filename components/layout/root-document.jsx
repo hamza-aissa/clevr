@@ -1,6 +1,7 @@
 import '../../styles/globals.css';
 import '../../styles/home.css';
 import PageTransition from './page-transition.jsx';
+import Consent from '../tracking/consent.jsx';
 import MotionProvider from './motion-provider.jsx';
 import { LocaleProvider } from '../i18n.jsx';
 import { interfaceTexts } from '../../content/ar/index.js';
@@ -39,7 +40,7 @@ export default function RootDocument({ locale, fonts, children }) {
       <body>
         <a className="skip-link" href="#main-content">{translate(dictionary, 'Aller au contenu')}</a>
         <PageTransition />
-        <LocaleProvider locale={locale} dictionary={dictionary}><MotionProvider>{children}</MotionProvider></LocaleProvider>
+        <LocaleProvider locale={locale} dictionary={dictionary}><MotionProvider>{children}</MotionProvider><Consent /></LocaleProvider>
       </body>
     </html>
   );

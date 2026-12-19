@@ -6,6 +6,7 @@ import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/csr/WhatsappLogo';
 import { getServiceOption, serviceOptions } from '../../content/services.js';
 import { prepareForm, submitForm } from '../../lib/form-submit.js';
 import { getWhatsappHref } from '../../lib/whatsapp.js';
+import { track } from '../../lib/track.js';
 import Link, { useT } from '../i18n.jsx';
 import ContactSuccess from './contact-success.jsx';
 
@@ -44,6 +45,7 @@ export default function ContactForm({ deliveryEnabled = false, projectContext = 
         .catch(() => setResult(current => current && { ...current, saved: false }));
     } else setResult({ name, href, saved: false });
     // Inside the click, otherwise phones block it. The card keeps a button in any case.
+    track('generate_lead', { service: service?.id ?? 'non precise' });
     const tab = window.open(href, '_blank');
     if (tab) tab.opener = null;
   }

@@ -22,7 +22,7 @@ const files = (folder, found = []) => {
 const literals = source => [...source.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)].map(match => match[1].replaceAll('\\n', '\n'));
 // Names and codes that stay as they are in both languages.
 const names = new Set(['Google Sheets', 'Nexus', 'Porto Coffee', 'Apex Luxury Recruitment', 'Melkart Junior Entreprise', 'Le Cercle Ibiza', 'Clevr Growth Agency (Clevr Agency)', '1991248T', 'contact@clevr-agency.com', '+216 28 762 120']);
-const technical = new Set(['id', 'slug', 'src', 'image', 'heroVideo', 'heroImage', 'tone', 'background', 'caseStudy', 'phase', 'href', 'name', 'words', 'services', 'context']);
+const technical = new Set(['when', 'id', 'slug', 'src', 'image', 'heroVideo', 'heroImage', 'tone', 'background', 'caseStudy', 'phase', 'href', 'name', 'words', 'services', 'context']);
 const isText = text => text.trim() && !/^[/#]|^https?:|^[\d,]+[KM]$|^\+?\d/.test(text);
 function sentences(value, found = []) {
   if (typeof value === 'string') { if (isText(value)) found.push(value); }

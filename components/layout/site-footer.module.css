@@ -60,3 +60,7 @@
 .newsletter h2 { font-size: clamp(28px,3vw,40px); line-height: 1.15; letter-spacing: -.035em; font-weight: 500; }
 .newsletter p { margin-top: 16px; max-width: 38ch; color: var(--muted-dark); font-size: 16px; line-height: 1.7; }
 @media (max-width: 900px) { .newsletter { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Looks like the legal links beside it. */
+.consent { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.consent:hover { text-decoration: underline; text-underline-offset: 4px; }

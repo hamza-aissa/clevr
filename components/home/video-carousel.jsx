@@ -1,6 +1,7 @@
 'use client';
 
 import { useT } from '../i18n.jsx';
+import ResponsiveImage from '../ui/responsive-image.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { favoriteVideos } from '../../content/favorites.js';
 
@@ -176,7 +177,7 @@ export default function VideoCarousel({ reels: chosen }) {
             <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
               aria-label={`${reel.label} : ${audible === index ? t('couper le son') : t('activer le son')}`}
               onClick={() => toggleSound(index)}>
-              {(reel.poster ?? poster(reel.src)) && <img src={reel.poster ?? poster(reel.src)} alt="" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
+              {(reel.poster ?? poster(reel.src)) && <ResponsiveImage src={reel.poster ?? poster(reel.src)} alt="" sizes="(max-width: 480px) 62vw, 280px" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
               <video ref={node => { videos.current[index] = node; }} data-index={index} data-src={reel.src} onTimeUpdate={show}
                 muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
               <span className="home-reel-overlay"><span className="home-reel-label">{reel.label}</span></span>

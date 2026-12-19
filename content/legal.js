@@ -1,6 +1,9 @@
 // Legal pages. They describe what the site really does: update them with the forms,
 // the hosting or any audience tool, then change the date.
-// An item marked `blog: true` is shown only while articles are published.
+// An item marked `blog: true` is shown only while articles are published. `when` follows the
+// audience tools in use (content/tracking.js): 'tracking', 'noTracking', 'ga4', 'metaPixel'.
+import { tracksVisits } from './tracking.js';
+
 export const legalUpdated = '19 décembre 2026';
 
 export const legalLinks = [
@@ -51,6 +54,8 @@ export const legalPages = {
       { title: 'Qui y a accès', paragraphs: [
         'L’équipe Clevr. Vos informations sont sur notre serveur, en Tunisie, avec une copie de sauvegarde chiffrée chez Google.',
         'Cloudflare fait passer les visites et Resend envoie nos emails. Ces services peuvent traiter des données hors de Tunisie, comme votre adresse IP.',
+        { when: 'ga4', text: 'Google Analytics mesure les visites, seulement si vous acceptez les cookies. Il ne reçoit ni votre nom, ni votre numéro, ni votre message.' },
+        { when: 'metaPixel', text: 'Meta (Facebook et Instagram) mesure nos publicités, seulement si vous acceptez les cookies.' },
       ] },
       { title: 'Combien de temps', paragraphs: ['La newsletter : jusqu’à votre désabonnement. Le reste : tant qu’on en a besoin pour vous répondre ou travailler ensemble.'] },
       { title: 'Vos droits', paragraphs: ['Vous voulez voir, corriger ou supprimer vos informations ? Un email suffit. La loi tunisienne (loi organique n° 2004-63) vous protège, et l’INPDP est l’autorité à contacter en cas de problème.'], contact: true },
@@ -58,16 +63,22 @@ export const legalPages = {
   },
   '/cookies': {
     title: 'Cookies',
-    description: 'Le site de Clevr Agency n’utilise ni cookie publicitaire ni outil de suivi. Ce que votre navigateur retient, et comment l’effacer.',
-    lead: 'Pas de pub, pas de suivi. Donc pas de bandeau à fermer.',
+    description: 'Les cookies du site de Clevr Agency : à quoi ils servent, et comment les refuser ou les effacer.',
+    lead: tracksVisits() ? 'Rien n’est mesuré sans votre accord. Et vous pouvez changer d’avis.' : 'Pas de pub, pas de suivi. Donc pas de bandeau à fermer.',
     sections: [
+      { when: 'tracking', title: 'Si vous acceptez', items: [
+        { when: 'ga4', text: 'Google Analytics : les pages vues, d’où vous venez, le type d’appareil. Ses cookies commencent par « _ga » et durent deux ans au plus.' },
+        { when: 'metaPixel', text: 'Meta : les visites venues de nos publicités sur Facebook et Instagram. Son cookie « _fbp » dure trois mois.' },
+      ] },
+      { when: 'tracking', title: 'Si vous refusez', paragraphs: ['Aucun de ces outils n’est chargé, et le site marche pareil. Pour changer d’avis : « Gérer les cookies », tout en bas de chaque page. On vous repose la question après six mois.'] },
       { title: 'Ce que votre navigateur retient', paragraphs: ['Presque rien, et ça reste chez vous :'], items: [
+        { when: 'tracking', text: 'Votre réponse sur les cookies. Gardée six mois.' },
         'L’animation d’ouverture a déjà été jouée. Effacé quand vous fermez l’onglet.',
         { blog: true, text: 'Les articles que vous enregistrez. Gardé jusqu’à ce que vous les retiriez.' },
       ] },
       { title: 'La sécurité', paragraphs: ['Cloudflare protège le site. Il peut poser un cookie technique pour reconnaître les robots. Il ne sert pas à la publicité.'] },
       { title: 'Tout effacer', paragraphs: ['Dans les réglages de votre navigateur, supprimez les données de clevr-agency.com. Le site marchera toujours.'] },
-      { title: 'Si ça change', paragraphs: ['Si on ajoute un jour un outil qui dépose des cookies de suivi, on vous demandera votre accord avant.'], contact: true },
+      { when: 'noTracking', title: 'Si ça change', paragraphs: ['Si on ajoute un jour un outil qui dépose des cookies de suivi, on vous demandera votre accord avant.'], contact: true },
     ],
   },
 };
