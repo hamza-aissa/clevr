@@ -9,7 +9,13 @@ const nextConfig = {
   output: "standalone",
   async headers() {
     // Videos, photos and logos: kept one day by the visitor's browser and refreshed in the background.
-    return [{ source: '/content/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+    return [
+      { source: '/content/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
+      { source: '/brand/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
+      // The server sends slowly (home connection): Cloudflare keeps each video for a month.
+      // A re-encoded video needs a new VERSION in lib/video.js.
+      { source: '/content/:path*.mp4', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }, { key: 'CDN-Cache-Control', value: 'public, max-age=2592000' }] },
+    ];
   },
   async redirects() {
     return [

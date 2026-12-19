@@ -7,6 +7,7 @@ import { ChatsCircleIcon } from '@phosphor-icons/react/dist/csr/ChatsCircle';
 import { FrameCornersIcon } from '@phosphor-icons/react/dist/csr/FrameCorners';
 import { VideoCameraIcon } from '@phosphor-icons/react/dist/csr/VideoCamera';
 import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
+import { excerptUrl } from '../../lib/video.js';
 import styles from '../../styles/collaboration.module.css';
 
 const steps = [
@@ -70,7 +71,7 @@ export default function Collaboration({ creations }) {
               <div className={styles.formats}><span>{t('Film')}</span><span>{t('Reels')}</span><span>{t('Photo')}</span></div>
             </div> : <Link className={styles.creations} href="/work">
               <span className={styles.fan} aria-hidden="true">{photos.map(photo => photo.type === 'video'
-                ? <video key={photo.src} src={photo.src} width="220" height="290" muted loop autoPlay playsInline preload="metadata" />
+                ? <video key={photo.src} src={excerptUrl(photo.src)} width="220" height="290" muted loop autoPlay playsInline preload="metadata" />
                 : <img key={photo.src} src={photo.src} alt="" width="220" height="290" loading="lazy" decoding="async" />)}</span>
               <span className={styles.creationsText}>
                 <span className={styles.creationsKicker}>{t('Reels · Films · Photos')}</span>

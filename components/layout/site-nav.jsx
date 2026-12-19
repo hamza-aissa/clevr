@@ -123,7 +123,7 @@ export default function SiteNav({ showBlog }) {
 function LanguageSwitch({ address, locale }) {
   const href = switchPath(address, locale);
   const other = locale === 'ar' ? 'fr' : 'ar';
-  return <a className={styles.language} href={href} hrefLang={other} lang={other} aria-label={other === 'ar' ? 'النسخة العربية' : 'Version française'}
+  return <a className={styles.language} href={href} hrefLang={other} lang={other} aria-label={other === 'ar' ? 'عربي، النسخة العربية' : 'FR, version française'}
     onClick={event => { if (href !== (other === 'ar' ? '/ar' : '/') || address === '/' || address === '/ar') event.currentTarget.href = `${href}${window.location.search}`; }}>
     {other === 'ar' ? 'عربي' : 'FR'}
   </a>;

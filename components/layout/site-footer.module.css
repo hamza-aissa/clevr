@@ -35,8 +35,8 @@
 .footer a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; border-radius: 4px; }
 .bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 24px; padding-block: 20px; border-block-start: 1px solid #ffffff2e; }
 .bottom nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.bottom a { display: inline-flex; align-items: center; min-height: 44px; }
-.bottom p, .bottom a { font-size: 14px; line-height: 1.6; color: #d3dad0; }
+.bottom a, .bottom button { display: inline-flex; align-items: center; min-height: 44px; }
+.bottom p, .bottom a, .bottom button { font-size: 14px; line-height: 1.6; color: #d3dad0; }
 .signature { position: relative; width: min(980px, 100%); margin-inline: auto; margin-block-start: 48px; padding-block-start: 12px; user-select: none; }
 
 /* Room for the fixed contact bar of small screens. */

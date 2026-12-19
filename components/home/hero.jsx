@@ -1,5 +1,6 @@
 'use client';
 
+import { videoUrl } from '../../lib/video.js';
 import Link, { useT } from '../i18n.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { useAnimate, useReducedMotion, stagger } from 'motion/react';
@@ -64,7 +65,7 @@ export default function HomeHero() {
         <div className="home-hero-backdrop" aria-hidden="true">
           <video ref={video} loop muted playsInline preload="metadata"
             poster="/content/portfolio/landalucci/landalucci-final-poster.jpg"
-            src="/content/portfolio/landalucci/hero-excerpt.mp4" />
+            src={videoUrl('/content/portfolio/landalucci/hero-excerpt.mp4')} />
           <div className="home-hero-shade" />
         </div>
         <div className="home-wrap home-hero-content">

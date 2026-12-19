@@ -2,6 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { CheckIcon } from '@phosphor-icons/react/dist/csr/Check';
+import { CookieIcon } from '@phosphor-icons/react/dist/csr/Cookie';
 import { tracking, tracksVisits } from '../../content/tracking.js';
 import { track } from '../../lib/track.js';
 import Link, { useT } from '../i18n.jsx';
@@ -61,7 +63,6 @@ export default function Consent() {
 }
 
 function Banner() {
-  const t = useT();
   const pathname = usePathname();
   const [choice, setChoice] = useState(undefined); // undefined: not read yet
   const [open, setOpen] = useState(false);
@@ -74,7 +75,9 @@ function Banner() {
     const show = () => setOpen(true);
     window.addEventListener(OPEN, show);
     // Not over the opening animation.
-    const timer = saved ? 0 : setTimeout(show, 2600);
+    // Nor over the legal pages: they must stay readable before answering.
+    const legal = /\/(cookies|confidentialite|mentions-legales)$/;
+    const timer = saved ? 0 : setTimeout(() => { if (!legal.test(window.location.pathname)) show(); }, 2600);
     return () => { window.removeEventListener(OPEN, show); clearTimeout(timer); };
   }, []);
 
@@ -105,15 +108,29 @@ function Banner() {
     if (stop) window.location.reload(); // the only way to unload the tools
   }
 
-  if (!open || choice === undefined) return null;
-  return <section className={styles.banner} aria-labelledby="consent-title">
+  return open && choice !== undefined ? <ConsentCard onDecide={decide} onClose={() => setOpen(false)} /> : null;
+}
+
+// In the middle of the screen, over the darkened and blurred page. Escape closes it without
+// an answer: nothing is loaded, and the question comes back on the next visit.
+function ConsentCard({ onDecide, onClose }) {
+  const t = useT();
+  const dialog = useRef(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    dialog.current.showModal();
+    dialog.current.focus(); // on the card itself, not on the first link
+    root.style.overflow = 'hidden';
+    return () => { root.style.overflow = previous; };
+  }, []);
+  return <dialog ref={dialog} className={styles.card} tabIndex={-1} aria-labelledby="consent-title" onClose={onClose}>
+    <span className={styles.icon} aria-hidden="true"><CookieIcon size={44} weight="duotone" /></span>
     <h2 id="consent-title">{t('On peut mesurer les visites ?')}</h2>
-    <p>{t('Des cookies nous montrent quelles pages vous intéressent. Si vous refusez, le site marche pareil.')} <Link href="/cookies">{t('En savoir plus')}</Link></p>
-    <div>
-      <button type="button" onClick={() => decide('no')}>{t('Refuser')}</button>
-      <button type="button" onClick={() => decide('yes')}>{t('Accepter')}</button>
-    </div>
-  </section>;
+    <p>{t('Des cookies nous montrent quelles pages vous intéressent. Si vous refusez, le site marche pareil.')} <Link href="/cookies" onClick={onClose}>{t('En savoir plus')}</Link></p>
+    <button className={styles.accept} type="button" onClick={() => onDecide('yes')}><CheckIcon size={24} weight="bold" aria-hidden="true" />{t('Accepter')}</button>
+    <button className={styles.refuse} type="button" onClick={() => onDecide('no')}>{t('Refuser')}</button>
+  </dialog>;
 }
 
 // In the footer, so that a choice can always be changed.

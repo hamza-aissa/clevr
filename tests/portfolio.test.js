@@ -79,3 +79,7 @@ test('galleries fill every row: ten reels make two rows of five, mixed photos st
     }
   }
 });
+
+test('every favourite video has its light excerpt for the moving cards', () => {
+  for (const src of favoriteVideos) assert.ok(existsSync(`public${src.replace(/\.mp4$/, '-apercu.mp4')}`), src);
+});

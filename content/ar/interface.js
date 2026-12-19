@@ -177,6 +177,7 @@ export const interfaceTexts = {
   'Visiter': 'زيارة',
   'Visiter le site': 'زيارة الموقع',
   'Page d’accueil du site {name}': 'الصفحة الرئيسية لموقع {name}',
+  'Chargement': 'جار التحميل',
   'Voir la vidéo': 'شاهد الفيديو',
   'Agrandir la photo': 'تكبير الصورة',
   'Lire': 'تشغيل',

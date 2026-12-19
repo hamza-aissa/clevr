@@ -69,7 +69,8 @@ function ServicePanel({ service, index }) {
     <article ref={panel} className="home-service-panel" data-tone={theme.tone} style={{ zIndex: index + 1, '--panel-bg': theme.bg }}
       aria-labelledby={`service-title-${service.id}`} onFocusCapture={revealFocusedPanel}>
       <div className="home-service-inner home-wrap">
-        <p className="home-service-step" aria-label={t('Service {number} sur {total}', { number: index + 1, total: services.length })}>
+        <p className="home-service-step">
+          <span className="sr-only">{t('Service {number} sur {total}', { number: index + 1, total: services.length })}</span>
           <span aria-hidden="true">{step}</span><i aria-hidden="true" /><small aria-hidden="true">/ {total}</small>
         </p>
         <h3 id={`service-title-${service.id}`} tabIndex={-1} data-one-line={service.id === 'scripts-scenarios' || undefined}>{t(service.title)}</h3>

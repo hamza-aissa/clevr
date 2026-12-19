@@ -1,0 +1,32 @@
+# Clevr Agency
+
+> Agence de croissance digitale à La Marsa (Tunisie), depuis 2024 : stratégie, scripts, tournage, montage, publication et suivi de reels et de vidéos pour les entreprises et les experts. Devis gratuit, réponse en moins de 24 h. Site en français et en arabe (/ar).
+
+Contact : WhatsApp et téléphone +216 28 762 120, email contact@clevr-agency.com. Tournages chez le client.
+
+## Pages principales
+
+- [Accueil](https://clevr-agency.com/): services, réalisations et chiffres clés
+- [Réalisations](https://clevr-agency.com/work): vidéos, photos, sites et études de cas
+- [Agence](https://clevr-agency.com/about): mission et façon de travailler
+- [Questions fréquentes](https://clevr-agency.com/faq): services, budget, délais
+- [Demander un devis](https://clevr-agency.com/contact): nom, numéro et besoin, réponse sur WhatsApp
+
+## Services
+
+- [Stratégie](https://clevr-agency.com/services/strategie)
+- [Scripts et scénarios](https://clevr-agency.com/services/scripts-scenarios)
+- [Tournage](https://clevr-agency.com/services/tournage)
+- [Montage](https://clevr-agency.com/services/montage)
+- [Publication](https://clevr-agency.com/services/publication)
+- [Suivi et optimisation](https://clevr-agency.com/services/suivi-optimisation)
+
+## Études de cas
+
+- [Ishri](https://clevr-agency.com/work/ishri): lancement d'une plateforme e-commerce en reels
+- [Marwen Riahi](https://clevr-agency.com/work/marwen-riahi): podcasts d'un psychologue transformés en reels
+- [Le Scandinave](https://clevr-agency.com/work/le-scandinave): site, marque personnelle et application de gestion d'un barbershop
+
+## Version arabe
+
+- [النسخة العربية](https://clevr-agency.com/ar): mêmes pages, en arabe

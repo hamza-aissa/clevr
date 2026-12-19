@@ -34,6 +34,8 @@ ul:has(> li > .tile[data-phase=open]) > li:not(:has(> .tile[data-phase=open])) {
 .surface { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 .surface:focus-visible { outline: 2px solid #fff; outline-offset: -6px; border-radius: 16px; }
 .bigPlay { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 72px; height: 72px; padding-inline-start: 4px; border-radius: 50%; background: rgba(8,20,15,.55); backdrop-filter: blur(8px); transform: translate(-50%, -50%); }
+.wait { position: absolute; z-index: 1; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: tile-wait .9s linear infinite; pointer-events: none; }
+@keyframes tile-wait { to { rotate: 360deg; } }
 .control { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(8,20,15,.5); backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .2s; }
 .control:hover { background: rgba(8,20,15,.8); }
 .control:focus-visible, .caption a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

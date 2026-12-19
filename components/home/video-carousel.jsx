@@ -4,6 +4,7 @@ import { useT } from '../i18n.jsx';
 import ResponsiveImage from '../ui/responsive-image.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { favoriteVideos } from '../../content/favorites.js';
+import { excerptUrl, videoUrl } from '../../lib/video.js';
 
 // Vertical reels, all the same size. Visible cards play muted; a tap turns the
 // sound on for that card and mutes whichever card had it before.
@@ -33,8 +34,12 @@ export default function VideoCarousel({ reels: chosen }) {
   // close and gives it back when it leaves. Its photo stays underneath until a real
   // frame is on screen, so the card is never black.
   function load(video) {
-    if (video.getAttribute('src')) return;
-    video.src = video.dataset.src;
+    // The excerpt while it is silent, the complete video for the card that has the sound.
+    const wanted = Number(video.dataset.index) === sound.current ? video.dataset.full : video.dataset.excerpt;
+    const current = video.getAttribute('src');
+    if (current === wanted || current === video.dataset.full) return;
+    video.removeAttribute('data-ready');
+    video.src = wanted;
   }
   function unload(video) {
     if (!video.getAttribute('src')) return;
@@ -70,7 +75,7 @@ export default function VideoCarousel({ reels: chosen }) {
     videos.current.forEach((video, i) => {
       const twin = videos.current[i + offset];
       if (!video || !twin || video.paused) return;
-      load(twin);
+      if (twin.getAttribute('src') !== video.getAttribute('src')) { twin.removeAttribute('data-ready'); twin.src = video.getAttribute('src'); }
       twin.currentTime = video.currentTime;
       twin.play().catch(() => {});
     });
@@ -177,9 +182,10 @@ export default function VideoCarousel({ reels: chosen }) {
             <button type="button" className="home-reel" aria-pressed={audible === index} tabIndex={copy !== 1 ? -1 : undefined}
               aria-label={`${reel.label} : ${audible === index ? t('couper le son') : t('activer le son')}`}
               onClick={() => toggleSound(index)}>
-              {(reel.poster ?? poster(reel.src)) && <ResponsiveImage src={reel.poster ?? poster(reel.src)} alt="" sizes="(max-width: 480px) 62vw, 280px" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
-              <video ref={node => { videos.current[index] = node; }} data-index={index} data-src={reel.src} onTimeUpdate={show}
+              {(reel.poster ?? poster(reel.src)) && <ResponsiveImage src={reel.poster ?? poster(reel.src)} alt="" sizes="280px" width="720" height="1280" loading="lazy" decoding="async" draggable={false} />}
+              <video ref={node => { videos.current[index] = node; }} data-index={index} data-excerpt={excerptUrl(reel.src)} data-full={videoUrl(reel.src)} onTimeUpdate={show}
                 muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true" />
+              <span className="home-reel-wait" aria-hidden="true" />
               <span className="home-reel-overlay"><span className="home-reel-label">{reel.label}</span></span>
               <span className="home-reel-sound" aria-hidden="true">
                 {audible === index

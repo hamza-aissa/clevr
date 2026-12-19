@@ -157,9 +157,9 @@
 .home-service-step { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 22px; }
 /* Long titles kept on one line: the size follows the screen width. */
 .home-service-inner h3[data-one-line] { white-space: nowrap; font-size: clamp(32px, 7vw, 112px); }
-.home-service-step > span { font-size: clamp(36px, 3.6vw, 56px); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+.home-service-step > span:not(.sr-only) { font-size: clamp(36px, 3.6vw, 56px); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
 .home-service-step > i { width: 64px; height: 1px; background: currentColor; opacity: .45; }
-.home-service-step > small { font-size: 13px; letter-spacing: .12em; opacity: .7; }
+.home-service-step > small { font-size: 13px; letter-spacing: .12em; opacity: .85; }
 /* Illustration and word cards take the opposite tone of their panel. */
 .home-service-panel[data-tone="dark"] { color: #f4f1e9; border-top-color: rgba(244, 241, 233, .08); }
 .home-service-panel[data-tone="dark"] .home-service-description { color: rgba(244, 241, 233, .74); }
@@ -188,7 +188,7 @@
   .home-service-inner h3 { font-size: clamp(40px, 12vw, 60px); }
   .home-service-inner h3[data-one-line] { font-size: 10vw; }
   .home-service-step { margin-bottom: 12px; gap: 12px; }
-  .home-service-step > span { font-size: 26px; }
+  .home-service-step > span:not(.sr-only) { font-size: 26px; }
   .home-service-step > i { width: 40px; }
   .home-service-benefit { font-size: 20px; font-weight: 500; line-height: 1.35; margin-top: 16px; }
   .home-service-more { display: inline-block; margin-top: 16px; font-size: 16px; font-weight: 600; line-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
@@ -271,7 +271,7 @@
 
 /* Reels carousel: same build as the reference (9:16 cards, 25px radius, 3px glowing
    border, deep shadow, 12% faded edges, label over a bottom gradient), Clevr colours. */
-.home-reels-section { --reel-accent: 169, 212, 184; background: #08140f; color: #f4f1e9; padding-block: clamp(72px, 9vw, 120px) clamp(40px, 6vw, 80px); }
+.home-reels-section { --reel-accent: 169, 212, 184; overflow: clip; background: #08140f; color: #f4f1e9; padding-block: clamp(72px, 9vw, 120px) clamp(40px, 6vw, 80px); }
 .home-reels-heading { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
 .home-reels-heading h2 { font-size: clamp(40px, 5.4vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
 .home-reels-all { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 18px; border: 1px solid rgba(var(--reel-accent), .5); border-radius: 999px;
@@ -281,9 +281,14 @@
 .home-reels-all:focus-visible { outline: 2px solid #f4f1e9; outline-offset: 4px; }
 @keyframes reels-pulse { 0% { box-shadow: 0 0 0 0 rgba(169, 212, 184, .45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(169, 212, 184, 0); } }
 @keyframes reels-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
-.home-reels { overflow-x: auto; overflow-y: hidden; width: 100%; padding: 2rem 0; cursor: grab; user-select: none; scrollbar-width: none;
+.home-reels { overflow-x: auto; overflow-y: hidden; width: 100%; padding: 6rem 0; margin-block: -4rem; cursor: grab; user-select: none; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%); }
+/* The row is taller than it looks, so that the glow of a card is never cut; the heading
+   and its link stay above it. */
+.home-reels-stage { position: relative; }
+.home-reels-heading { position: relative; z-index: 5; pointer-events: none; }
+.home-reels-heading > a { pointer-events: auto; }
 .home-reels::-webkit-scrollbar { display: none; }
 .home-reels:active { cursor: grabbing; }
 .home-reels-track { display: flex; gap: 24px; width: max-content; margin: 0; padding: 0 32px; list-style: none; }
@@ -292,12 +297,18 @@
   box-shadow: 0 12px 48px rgba(0, 0, 0, .6), 0 0 0 1px rgba(var(--reel-accent), .1); }
 .home-reel:hover, .home-reel[aria-pressed="true"] { transform: scale(1.04); border-color: rgba(var(--reel-accent), .7);
   box-shadow: 0 24px 72px rgba(var(--reel-accent), .35), 0 0 60px rgba(var(--reel-accent), .2), 0 0 0 1px rgba(var(--reel-accent), .3); }
+/* Phones have less room under the cards: the same glow, gathered around the card. */
+@media (max-width: 800px) { .home-reel:hover, .home-reel[aria-pressed="true"] { box-shadow: 0 8px 46px rgba(var(--reel-accent), .38), 0 0 40px rgba(var(--reel-accent), .22), 0 0 0 1px rgba(var(--reel-accent), .3); } }
 .home-reel:focus-visible { outline: 3px solid rgb(var(--reel-accent)); outline-offset: 4px; }
 .home-reel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 /* Transparent until a real frame is playing: the photo underneath shows meanwhile. */
 .home-reel video { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .home-reel video[data-ready] { opacity: 1; }
 .home-reel { -webkit-touch-callout: none; }
+/* While the complete video with sound arrives. */
+.home-reel-wait { position: absolute; z-index: 3; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px solid rgba(255, 255, 255, .3); border-top-color: #fff; border-radius: 50%; opacity: 0; animation: reel-wait .9s linear infinite paused; pointer-events: none; }
+.home-reel[aria-pressed="true"]:not(:has(video[data-ready])) .home-reel-wait { opacity: 1; animation-play-state: running; }
+@keyframes reel-wait { to { rotate: 360deg; } }
 .home-reel-overlay { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; padding: 2rem 1.2rem 1.2rem; background: linear-gradient(to top, rgba(0, 0, 0, .75) 0%, transparent 100%); pointer-events: none; }
 .home-reel-label { font-size: .8rem; font-weight: 600; color: rgba(255, 255, 255, .9); text-transform: uppercase; letter-spacing: .08em; }
 .home-reel-sound { position: absolute; z-index: 3; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
@@ -305,7 +316,6 @@
 .home-reel[aria-pressed="true"] .home-reel-sound { background: rgb(var(--reel-accent)); color: #08140f; }
 @media (max-width: 800px) {
   /* Plain shades on the edges: masking a row of videos makes phones stutter. */
-  .home-reels-stage { position: relative; }
   .home-reels { -webkit-mask-image: none; mask-image: none; overscroll-behavior-x: contain; }
   .home-reels-stage::before, .home-reels-stage::after { content: ''; position: absolute; z-index: 4; inset-block: 0; left: 0; width: 7%; background: linear-gradient(90deg, #08140f, rgba(8, 20, 15, 0)); pointer-events: none; }
   .home-reels-stage::after { right: 0; left: auto; transform: scaleX(-1); }

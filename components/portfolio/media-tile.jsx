@@ -3,6 +3,7 @@
 import Link, { useT } from '../i18n.jsx';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { videoUrl } from '../../lib/video.js';
 import ResponsiveImage from '../ui/responsive-image.jsx';
 import styles from '../../styles/media-tile.module.css';
 
@@ -22,6 +23,8 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
   const [box, setBox] = useState(null);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [ready, setReady] = useState(false); // a real frame is on screen
+  const [waiting, setWaiting] = useState(false);
   const [following, setFollowing] = useState(false);
   const tile = useRef(null);
   const trigger = useRef(null);
@@ -120,7 +123,12 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
   function close(refocus = true) {
     if (closeCurrent === closeRef) closeCurrent = null;
     const player = media.current;
-    if (player) { player.pause(); player.muted = true; }
+    if (player) {
+      player.pause();
+      player.muted = true;
+      // Stop the download: the bandwidth goes to the video being watched.
+      if (still) { player.load(); setReady(false); setWaiting(false); }
+    }
     setPreview(false);
     setBox(null);
     setPhase('closing');
@@ -203,10 +211,11 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
       <div className={styles.stage} style={box ?? undefined} role={open ? 'group' : undefined} aria-label={open ? item.project : undefined}>
         {still && <ResponsiveImage src={still} alt={item.alt} width={natural && item.width ? item.width : 720} height={natural && item.height ? item.height : 1280}
           sizes={!video && phase !== 'closed' ? '(max-width: 700px) 92vw, 800px' : sizes} loading={priority ? 'eager' : 'lazy'} decoding="async" />}
-        {video && <video ref={media} className={styles.video} data-visible={playing || !still || undefined} src={still ? item.src : `${item.src}#t=0.5`} muted loop={!open}
+        {video && <video ref={media} className={styles.video} data-visible={(playing && ready) || !still || undefined} src={still ? videoUrl(item.src) : `${videoUrl(item.src)}#t=0.5`} muted loop={!open}
           playsInline preload={still ? 'none' : 'metadata'} disablePictureInPicture tabIndex={-1} aria-hidden={!open}
-          onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onEnded={next}
+          onWaiting={() => setWaiting(true)} onPlaying={() => setWaiting(false)} onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onEnded={next}
           onTimeUpdate={event => {
+            if (!ready && event.currentTarget.currentTime > 0) setReady(true);
             const bar = progress.current;
             if (!bar || !event.currentTarget.duration) return;
             const value = event.currentTarget.currentTime / event.currentTarget.duration * 100;
@@ -219,6 +228,9 @@ export default function MediaTile({ item, sizes = '(max-width: 700px) 46vw, 25vw
           {video && <span className={styles.play} aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg></span>}
           {showName && <span className={styles.name}>{item.project}</span>}
         </button>
+
+        {/* The photo stays visible under this ring until the video really starts. */}
+        {video && open && !paused && (!ready || waiting) && <span className={styles.wait} role="status"><span className="sr-only">{t('Chargement')}</span></span>}
 
         {open && <>
           <button type="button" className={styles.surface} data-tile-main onClick={video ? togglePlay : () => close()}
