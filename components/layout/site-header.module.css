@@ -18,19 +18,24 @@
 .dropdown .overview { color: var(--green); font-size: 14px; border-block-end: 1px solid var(--line-dark); border-radius: 0; margin-block-end: 4px; }
 .cta { justify-self: end; padding-block: 14px; padding-inline: 19px; border-radius: 999px; background: var(--black); color: var(--ink); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .cta:hover { background: var(--green); }
-.menuToggle { display: none; }
+.menuToggle, .quickBar { display: none; }
 .shell a:focus-visible, .shell button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 
 @media (max-width: 1000px) {
   .shell { inset-block-start: 12px; padding-inline: 3vw; }
   .bar { grid-template-columns: 1fr auto; min-height: 58px; padding-block: 8px; padding-inline: 18px 8px; }
   .bar[data-open="true"] { border-radius: 28px; background: #fffffffa; }
-  .menuToggle { display: flex; justify-self: end; align-items: center; gap: 10px; padding-block: 12px; padding-inline: 15px; border: 0; border-radius: 999px; background: var(--surface); color: var(--black); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .menuToggle { display: flex; justify-self: end; align-items: center; gap: 10px; min-height: 44px; padding-block: 12px; padding-inline: 15px; border: 0; border-radius: 999px; background: var(--surface); color: var(--black); font-size: 14px; font-weight: 700; cursor: pointer; }
   .menuToggle i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
   .navigation { display: none; }
-  .bar[data-open="true"] .navigation { display: flex; grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - 110px); overflow-y: auto; padding-block: 0 8px; padding-inline: 5px; font-size: 18px; }
+  .bar[data-open="true"] .navigation { display: flex; grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100dvh - 180px); overflow-y: auto; padding-block: 0 8px; padding-inline: 5px; font-size: 18px; }
   .navigation .navLink, .servicesToggle { width: 100%; padding-block: 14px; }
   .servicesToggle { justify-content: space-between; }
   .dropdown { position: static; transform: none; width: 100%; max-height: none; box-shadow: none; background: var(--surface-subtle); }
   .cta { display: none; }
+  .quickBar { position: fixed; z-index: 60; inset-inline: 12px; inset-block-end: calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 520px; margin-inline: auto; padding: 7px; border: 1px solid var(--line-dark); border-radius: 999px; background: #ffffffed; box-shadow: 0 8px 28px #0000001f; }
+  .quickBar a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 999px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .quickBar a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .quickQuote { background: var(--green); color: #fff; }
+  .quickChat { background: var(--surface-accent); color: var(--green); }
 }

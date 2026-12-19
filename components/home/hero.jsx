@@ -1,12 +1,22 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAnimate, useReducedMotion, stagger } from 'motion/react';
 
 export default function HomeHero() {
   const [scope, animate] = useAnimate();
   const reduced = useReducedMotion();
   const video = useRef(null);
+  const [paused, setPaused] = useState(false);
+
+  function toggleVideo() {
+    const element = video.current;
+    const next = !paused;
+    setPaused(next);
+    // PageTransition reads this flag before restarting the video while scrolling.
+    if (next) { element.dataset.userPaused = 'true'; element.pause(); }
+    else { delete element.dataset.userPaused; element.play().catch(() => {}); }
+  }
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -66,6 +76,9 @@ export default function HomeHero() {
             <a className="home-text-link" href="#work">Voir nos réalisations</a>
           </div>
         </div>
+        {!reduced && <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? 'Relancer la vidéo de fond' : 'Mettre en pause la vidéo de fond'}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">{paused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}</svg>
+        </button>}
       </div>
     </section>
   );

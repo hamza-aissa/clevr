@@ -12,7 +12,7 @@ export default function AgencyStructuredData() {
     url: absoluteSiteUrl('/', origin),
     logo: absoluteSiteUrl('/brand/clevr-logo.png', origin),
     image: absoluteSiteUrl('/og-image.jpg', origin),
-    description: 'Stratégie de contenu, direction créative et production photo & vidéo pour les experts et les entreprises.',
+    description: 'Agence de croissance digitale à La Marsa : stratégie, tournage et montage de vos reels.',
     email: 'contact@clevr-agency.com',
     telephone: '+216 28 762 120',
     address: { '@type': 'PostalAddress', addressLocality: 'La Marsa', addressRegion: 'Tunis', addressCountry: 'TN' },

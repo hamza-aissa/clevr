@@ -28,7 +28,7 @@ export default function ContactIntro({ projectContext = null }) {
           <li><a href="tel:+21628762120"><span className={styles.icon}><Phone {...icon} /></span>
             <span><small>Téléphone</small><strong>+216 28 762 120</strong><span>Pour parler de votre projet de vive voix.</span></span></a></li>
           <li><a href="https://wa.me/21628762120?text=Bonjour%20Clevr%2C%20je%20vous%20%C3%A9cris%20pour%20un%20projet." rel="noreferrer" target="_blank"><span className={styles.icon}><WhatsappLogoIcon size={24} aria-hidden="true" /></span>
-            <span><small>WhatsApp</small><strong>+216 28 762 120</strong><span>Toujours disponibles, écrivez-nous quand vous voulez.</span><span className="sr-only"> (nouvel onglet)</span></span></a></li>
+            <span><small>WhatsApp</small><strong>+216 28 762 120</strong><span>Le moyen le plus rapide de nous joindre.</span><span className="sr-only"> (nouvel onglet)</span></span></a></li>
           <li><a href="mailto:contact@clevr-agency.com"><span className={styles.icon}><Mail {...icon} /></span>
             <span><small>Email</small><strong>contact@clevr-agency.com</strong><span>Pour un brief, un devis ou une question.</span></span></a></li>
           <li><a href="https://www.instagram.com/clevr.agency/" rel="noreferrer" target="_blank"><span className={styles.icon}>

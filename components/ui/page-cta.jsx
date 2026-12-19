@@ -20,7 +20,7 @@ export default function PageCta({ id = 'page-contact-title', variant = 'conversa
         </div>
       </div>
       {variant === 'showcase' && image && <div className={styles.image}><img src={image.src} alt={image.alt} width="720" height="720" loading="lazy" decoding="async" style={{ objectPosition: image.position }} /></div>}
-      {variant === 'conversation' && <div className={styles.conversationNote}><p>Un seul interlocuteur,<br />de l’idée à la publication.</p><a href="mailto:contact@clevr-agency.com">Écrire par email</a></div>}
+      {variant === 'conversation' && <div className={styles.conversationNote}><p>Un seul interlocuteur,{' '}<br />de l’idée à la publication.</p><a href="mailto:contact@clevr-agency.com">Écrire par email</a></div>}
     </div>
   </section>;
 }

@@ -12,6 +12,7 @@ import HomeContact from '../components/home/contact.jsx';
 import SiteFooter from '../components/layout/site-footer.jsx';
 import AgencyStructuredData from '../components/home/agency-structured-data.jsx';
 
+export const metadata = { alternates: { canonical: '/' } };
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const { metrics, articles, reels, creations } = await getHomepageContent();

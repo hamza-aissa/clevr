@@ -77,7 +77,7 @@ export default async function ServicePage({ params }) {
       <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="service-method-title">
         <div className={styles.heading}><h2 id="service-method-title">Comment ça se passe.</h2><p><strong>Pour commencer.</strong> {detail.preparation}</p></div>
         <ol className={styles.method}>
-          <li><span aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>Réponse en moins de 24 h, avec un devis gratuit.</p></li>
+          <li><span aria-hidden="true">1</span><h3>Vous nous écrivez</h3><p>Réponse en moins de 24 h. Devis gratuit après un premier échange.</p></li>
           {detail.process.map((item, index) => <li key={item.title}><span aria-hidden="true">{index + 2}</span><h3>{item.title}</h3><p>{item.body}</p></li>)}
         </ol>
       </section>

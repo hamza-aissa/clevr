@@ -25,7 +25,7 @@ export const blogPosts = [
         heading: 'Faire de la stratégie un guide d’écriture',
         paragraphs: [
           'Cette double lecture a guidé la préparation d’un dossier de scripts pour quatre vidéos. Les contenus sont pensés pour rendre l’offre plus claire, plutôt que de présenter une marketplace de façon générique.',
-          'La production est en cours, avec une partie des vidéos en montage. Le travail éditorial et l’état d’avancement restent ainsi clairement distincts.'
+          'Les premiers reels sont écrits, tournés et montés. Ils partent de ce que vivent les étudiants : la théorie apprise à l’école et l’expérience que demande le métier.'
         ]
       }
     ]
@@ -53,7 +53,7 @@ export const blogPosts = [
         heading: 'Préparer les images avant le tournage',
         paragraphs: [
           'La préparation créative associait un trailer, des reels et un shooting. Les intentions de tournage comprenaient notamment des scènes dans les dunes et sur la plage, avec du jeu, des rires et des moments de vie.',
-          'La stratégie guidait ainsi l’écriture et la préparation des contenus. Le film présenté dans le portfolio est la réalisation issue de ce travail.'
+          'La stratégie a guidé l’écriture et la préparation. Le film Qamraya, à voir dans nos réalisations, en est le résultat.'
         ]
       }
     ]
@@ -77,10 +77,10 @@ export const blogPosts = [
         ]
       },
       {
-        heading: 'Distinguer ce qui est publié de ce qui est préparé',
+        heading: 'Le carrousel et le reel se complètent',
         paragraphs: [
-          'Des carrousels sont documentés comme publiés. Des scripts face caméra complètent le travail d’écriture, sans être confondus avec les contenus déjà tournés ou diffusés.',
-          'Cette distinction entre les différentes étapes fait partie d’un récit de projet précis : elle rend visible le travail réalisé sans attribuer aux contenus un statut qu’ils n’ont pas.'
+          'Le carrousel pose les idées clés, à lire à son rythme. Le reel apporte la voix, le ton et la présence de Marwen Riahi.',
+          'Les deux partent du même sujet. On choisit le format selon ce qu’il faut faire comprendre, et chaque contenu garde son propre rôle.'
         ]
       }
     ]

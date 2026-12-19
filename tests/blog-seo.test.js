@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { blogPosts } from '../lib/blog.js';
-import { getBlogArticleMetadata, getBlogRss, getBlogStructuredData, serializeStructuredData } from '../lib/blog-seo.js';
+import { getArticleSeoTitle, getBlogArticleMetadata, getBlogRss, getBlogStructuredData, serializeStructuredData } from '../lib/blog-seo.js';
 import { getSiteOrigin } from '../lib/site-url.js';
 
 test('SEO origins require an intentional production domain and never guess one', () => {
@@ -45,4 +45,10 @@ test('RSS escapes metadata and body text while retaining full article content', 
   assert.ok(rss.includes('application/rss+xml'));
   assert.ok(rss.includes(`<link>https://example.test/blog/${post.slug}</link>`));
   assert.ok(!rss.includes('Invalid Date'));
+});
+
+test('article titles stay under the length Google cuts, when they can be shortened', () => {
+  assert.equal(getArticleSeoTitle('Prolonger une prise de parole.'), 'Prolonger une prise de parole | Clevr Agency');
+  assert.equal(getArticleSeoTitle('Stratégie de contenu pour PME : relier vos publications à vos objectifs.'), 'Stratégie de contenu pour PME | Clevr Agency');
+  assert.equal(getArticleSeoTitle('Décliner une vidéo en contenus utiles pour votre entreprise.'), 'Décliner une vidéo en contenus utiles pour votre entreprise');
 });

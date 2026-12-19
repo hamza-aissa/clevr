@@ -8,7 +8,8 @@ import PageCta from '../../components/ui/page-cta.jsx';
 
 export const metadata = {
   title: 'À propos de Clevr Agency',
-  description: 'Clevr Agency, agence de croissance digitale à La Marsa depuis 2024 : stratégie, tournage et montage de vos reels.'
+  description: 'Clevr Agency, agence de croissance digitale à La Marsa depuis 2024 : stratégie, tournage et montage de vos reels.',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {

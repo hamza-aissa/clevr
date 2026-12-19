@@ -36,7 +36,7 @@ export default function PageTransition() {
     let frame = 0;
     let activeWork = 0;
 
-    const showEntrance = Boolean(loader) && !reducedMotion.matches;
+    const showEntrance = Boolean(loader) && !reducedMotion.matches && !document.documentElement.classList.contains('splash-seen');
     body.classList.toggle('is-loading', showEntrance);
     body.classList.toggle('is-ready', !showEntrance);
     body.classList.toggle('motion-paused', paused);
@@ -56,7 +56,7 @@ export default function PageTransition() {
       if (!heroVideo || !hero) return;
 
       const visible = hero.getBoundingClientRect().bottom > 0;
-      if (paused || reducedMotion.matches || document.hidden || !visible || body.classList.contains('is-loading')) {
+      if (heroVideo.dataset.userPaused || paused || reducedMotion.matches || document.hidden || !visible || body.classList.contains('is-loading')) {
         heroVideo.pause();
       } else {
         heroVideo.play().catch(error => {
@@ -152,6 +152,10 @@ export default function PageTransition() {
       loader?.setAttribute('aria-hidden', 'true');
       body.classList.remove('is-loading');
       body.classList.add('is-ready');
+      if (loader) {
+        document.documentElement.classList.add('splash-seen');
+        try { sessionStorage.setItem('clevr-splash', '1'); } catch { /* Private mode: the animation simply plays again. */ }
+      }
       window.dispatchEvent(new Event('clevr:ready'));
       syncVideo();
     };

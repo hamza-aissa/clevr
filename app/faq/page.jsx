@@ -7,6 +7,7 @@ import styles from './faq.module.css';
 export const metadata = {
   title: 'Questions fréquentes | Clevr Agency',
   description: 'Services, devis gratuit, délais : les réponses à vos questions avant de commencer avec Clevr Agency.',
+  alternates: { canonical: '/faq' },
 };
 
 export default function FaqPage() {

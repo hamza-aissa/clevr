@@ -1061,3 +1061,6 @@ img.real-logo {
     transform: translateY(-50%);
   }
 }
+
+/* The opening animation has already played during this visit. */
+.splash-seen .loader { display: none; }

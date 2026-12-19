@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { getServiceHref, services } from '../../content/services.js';
+import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/csr/WhatsappLogo';
 import styles from './site-header.module.css';
 import BrandLogo from '../ui/brand-logo.jsx';
 
@@ -14,6 +15,8 @@ const links = [
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];
+
+const whatsappHref = 'https://wa.me/21628762120?text=Bonjour%20Clevr%2C%20je%20vous%20%C3%A9cris%20pour%20un%20projet.';
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -57,7 +60,7 @@ export default function SiteHeader() {
     };
   }, [isOpen, servicesOpen]);
 
-  return (
+  return (<>
     <header ref={header} className={`nav-shell ${styles.shell}`} onBlurCapture={event => {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeNavigation();
     }}>
@@ -102,5 +105,10 @@ export default function SiteHeader() {
         <Link className={`nav-cta ${styles.cta}`} href="/contact" onClick={closeNavigation}>Demander un devis</Link>
       </div>
     </header>
-  );
+    {/* Phones and tablets: the quote button and WhatsApp stay within thumb reach. */}
+    {pathname !== '/contact' && <div className={styles.quickBar} role="group" aria-label="Nous contacter">
+      <Link className={styles.quickQuote} href="/contact" onClick={closeNavigation}>Devis gratuit</Link>
+      <a className={styles.quickChat} href={whatsappHref} target="_blank" rel="noreferrer"><WhatsappLogoIcon size={22} aria-hidden="true" />WhatsApp<span className="sr-only"> (nouvel onglet)</span></a>
+    </div>}
+  </>);
 }

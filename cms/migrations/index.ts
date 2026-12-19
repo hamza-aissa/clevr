@@ -4,6 +4,7 @@ import * as migration_20261216_185900_agency_copy from './20261216_185900_agency
 import * as migration_20261218_012910_homepage_media_settings from './20261218_012910_homepage_media_settings';
 import * as migration_20261218_142106_project_sector from './20261218_142106_project_sector';
 import * as migration_20261218_235900_new_work from './20261218_235900_new_work';
+import * as migration_20261219_020000_lead_phone_and_article_copy from './20261219_020000_lead_phone_and_article_copy';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261218_235900_new_work.up,
     down: migration_20261218_235900_new_work.down,
     name: '20261218_235900_new_work',
+  },
+  {
+    up: migration_20261219_020000_lead_phone_and_article_copy.up,
+    down: migration_20261219_020000_lead_phone_and_article_copy.down,
+    name: '20261219_020000_lead_phone_and_article_copy',
   },
 ];

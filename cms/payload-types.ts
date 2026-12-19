@@ -390,8 +390,10 @@ export interface Lead {
   id: number;
   name: string;
   email: string;
+  phone?: string | null;
   businessWebsite?: string | null;
   service?: string | null;
+  source?: string | null;
   message: string;
   status: 'new' | 'contacted' | 'discussion' | 'converted' | 'closed';
   notes?: string | null;
@@ -776,8 +778,10 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface LeadsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
+  phone?: T;
   businessWebsite?: T;
   service?: T;
+  source?: T;
   message?: T;
   status?: T;
   notes?: T;

@@ -9,7 +9,8 @@ import styles from '../../styles/work.module.css';
 
 export const metadata = {
   title: 'Nos réalisations : vidéos, photos et sites | Clevr Agency',
-  description: 'Reels, shootings photo, sites et études de cas : le travail de Clevr Agency pour les startups, les cafés, l’immobilier, la mode et les commerces en Tunisie.'
+  description: 'Reels, shootings photo, sites et études de cas : le travail de Clevr Agency pour les startups, les cafés, l’immobilier, la mode et les commerces en Tunisie.',
+  alternates: { canonical: '/work' },
 };
 
 export const dynamic = "force-dynamic";

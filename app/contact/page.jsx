@@ -5,7 +5,8 @@ import { getPublishedProject } from '../../lib/cms.js';
 
 export const metadata = {
   "title": "Contact — Clevr Agency",
-  "description": "Demandez un devis gratuit à Clevr Agency, agence de croissance digitale à La Marsa. Réponse en moins de 24 h."
+  "description": "Demandez un devis gratuit à Clevr Agency, agence de croissance digitale à La Marsa. Réponse en moins de 24 h.",
+  alternates: { canonical: '/contact' },
 };
 
 export default async function ContactPage({ searchParams }) {

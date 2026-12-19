@@ -24,8 +24,11 @@ const inter = Inter({
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    // The script below adds a class before React starts: the difference is expected.
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
       <head>
+        {/* The opening animation plays once per visit: later pages hide it before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('clevr-splash'))document.documentElement.classList.add('splash-seen')}catch(e){}" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

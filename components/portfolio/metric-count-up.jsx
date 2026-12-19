@@ -18,8 +18,6 @@ export default function MetricCountUp({ value, delay = 0 }) {
   const element = useRef(null);
   const visible = useInView(element, { once: true, amount: .6 });
   const reduced = useReducedMotion();
-  const parts = splitValue(value);
-  const initial = parts ? `${parts.prefix}${(0).toFixed(parts.decimals).replace('.', ',')}${parts.suffix}` : value;
 
   useEffect(() => {
     const node = element.current;
@@ -28,7 +26,12 @@ export default function MetricCountUp({ value, delay = 0 }) {
       node.textContent = value;
       return;
     }
-    if (!visible || reduced === null) return;
+    if (reduced === null) return;
+    if (!visible) {
+      // The page is sent with the real figure; the count restarts from zero only once the script runs.
+      node.textContent = `${number.prefix}${(0).toFixed(number.decimals).replace('.', ',')}${number.suffix}`;
+      return;
+    }
     const formatter = new Intl.NumberFormat('fr-FR', {
       minimumFractionDigits: number.decimals,
       maximumFractionDigits: number.decimals,
@@ -48,7 +51,7 @@ export default function MetricCountUp({ value, delay = 0 }) {
   }, [visible, reduced, value, delay]);
 
   return <>
-    <span ref={element} data-count-up data-target={value} aria-hidden="true">{initial}</span>
+    <span ref={element} data-count-up data-target={value} aria-hidden="true">{value}</span>
     <span className="sr-only">{value}</span>
   </>;
 }

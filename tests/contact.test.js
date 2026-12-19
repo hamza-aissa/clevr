@@ -77,3 +77,14 @@ test('the website field accepts a site without https or a social account, and st
     assert.equal((await handler(request({ ...details, businessWebsite: value }))).status, 400);
   }
 });
+
+test('phone and source are optional, checked and included in the email', async () => {
+  let sent;
+  const handler = createContactHandler({ env, send: async (_url, options) => { sent = JSON.parse(options.body); return Response.json({ id: 'phone-inquiry' }); } });
+  assert.equal((await handler(request({ ...details, phone: ' +216 28-762.120 ', source: 'Instagram' }))).status, 200);
+  assert.match(sent.text, /Téléphone : \+216 28-762\.120\n/);
+  assert.match(sent.text, /Nous a connus par : Instagram\n/);
+  for (const extra of [{ phone: 'appelez-moi' }, { phone: '123' }, { phone: '28762120\nBcc: x' }, { phone: {} }, { source: 'Inconnu' }, { source: null }]) {
+    assert.equal((await handler(request({ ...details, ...extra }))).status, 400, JSON.stringify(extra));
+  }
+});

@@ -59,6 +59,7 @@ export default function SiteFooter() {
         </section>
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} Clevr Agency</p>
+          <Link href="/confidentialite">Confidentialité</Link>
           <p>Tous droits réservés.</p>
         </div>
         <div className={styles.signature} aria-hidden="true"><BrandLogo outlined /></div>

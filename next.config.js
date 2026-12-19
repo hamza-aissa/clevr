@@ -7,8 +7,15 @@ const scandinaveSlugs = ['scandinave', 'le-scandinave-contenu', 'le-scandinave-s
 const nextConfig = {
   poweredByHeader: false,
   output: "standalone",
+  async headers() {
+    // Videos, photos and logos: kept one day by the visitor's browser and refreshed in the background.
+    return [{ source: '/content/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+  },
   async redirects() {
     return [
+      { source: '/:path*', has: [{ type: 'host', value: 'www.clevr-agency.com' }], destination: 'https://clevr-agency.com/:path*', permanent: true },
+      // Archinest is the former name of Archigora.
+      { source: '/work/archinest', destination: '/work/archigora', permanent: true },
       ...['analyse', 'amelioration'].map(slug => ({ source: `/services/${slug}`, destination: '/services/suivi-optimisation', permanent: true })),
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/about.html', destination: '/about', permanent: true },

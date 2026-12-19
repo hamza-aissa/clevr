@@ -32,15 +32,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Partir des clients",
+        "title": "On part de vos clients",
         "body": "Chaque public a ses propres attentes."
       },
       {
-        "title": "Fixer le message",
+        "title": "On fixe le message",
         "body": "Ce que chaque public doit retenir."
       },
       {
-        "title": "Choisir les vidéos",
+        "title": "On choisit les vidéos",
         "body": "Les sujets et les formats qui en découlent."
       }
     ],
@@ -91,15 +91,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Le hook",
+        "title": "On trouve le hook",
         "body": "Une situation ou une question qui parle au public."
       },
       {
-        "title": "Le récit",
+        "title": "On écrit le récit",
         "body": "Une idée par vidéo, du début à la fin."
       },
       {
-        "title": "Les scènes",
+        "title": "On découpe les scènes",
         "body": "Le texte devient des plans à tourner."
       }
     ],
@@ -150,15 +150,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Préparer",
+        "title": "On prépare",
         "body": "Le lieu, l’action, l’intention."
       },
       {
-        "title": "Cadrer",
+        "title": "On cadre",
         "body": "Cadre, lumière et son au service de la scène."
       },
       {
-        "title": "Tourner",
+        "title": "On tourne",
         "body": "Les prises qui serviront au montage."
       }
     ],
@@ -209,15 +209,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Sélectionner",
+        "title": "On sélectionne",
         "body": "Garder les passages qui portent le message."
       },
       {
-        "title": "Rythmer",
+        "title": "On rythme",
         "body": "Des coupes qui tiennent l’attention."
       },
       {
-        "title": "Finaliser",
+        "title": "On finalise",
         "body": "Son, sous-titres et export."
       }
     ],
@@ -238,7 +238,7 @@ export const serviceDetails = {
     }
   },
   "publication": {
-    "caseStudy": "le-scandinave",
+    "caseStudy": "laffa",
     "background": "#9aa8a1",
     "tone": "light",
     "work": [
@@ -268,15 +268,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Préparer",
+        "title": "On prépare",
         "body": "Une vidéo, sa légende, son format."
       },
       {
-        "title": "Planifier",
+        "title": "On planifie",
         "body": "La bonne date, le bon réseau."
       },
       {
-        "title": "Publier",
+        "title": "On publie",
         "body": "La version validée, en ligne."
       }
     ],
@@ -327,15 +327,15 @@ export const serviceDetails = {
     ],
     "process": [
       {
-        "title": "Observer",
+        "title": "On observe",
         "body": "Les chiffres et les retours."
       },
       {
-        "title": "Décider",
+        "title": "On décide",
         "body": "Un ajustement à tester."
       },
       {
-        "title": "Ajuster",
+        "title": "On ajuste",
         "body": "Puis mesurer à nouveau."
       }
     ],

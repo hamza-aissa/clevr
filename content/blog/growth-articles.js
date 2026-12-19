@@ -31,7 +31,7 @@ export const growthArticles = [
         heading: 'Associer chaque sujet à une preuve disponible',
         paragraphs: [
           'Construisez un tableau avec trois colonnes : la question du client, le message à transmettre et ce que vous pouvez montrer. Pour expliquer un savoir-faire, un geste peut être plus parlant qu’une promesse. Pour présenter un service, une démonstration ou un exemple documenté aide à rendre le travail compréhensible.',
-          'La preuve doit rester proportionnée à ce qui a réellement été réalisé. Un prototype n’est pas un produit déployé et une intention de campagne n’est pas un résultat commercial. Cette précision protège la crédibilité du contenu. Elle permet aussi de repérer ce qu’il manque : une photographie, une explication du fondateur ou un exemple à mieux documenter.'
+          'Montrez ce que vous avez vraiment fait, avec des exemples précis. C’est ce qui rend votre contenu crédible. Elle permet aussi de repérer ce qu’il manque : une photographie, une explication du fondateur ou un exemple à mieux documenter.'
         ]
       },
       {
@@ -204,7 +204,7 @@ export const growthArticles = [
         heading: 'Relier la publication aux échanges qui suivent',
         paragraphs: [
           'Prévoyez qui reçoit les demandes et comment elles seront orientées. Une publication peut susciter une bonne question au mauvais endroit : commentaire, message privé, appel ou formulaire. Assurez-vous que ces entrées rejoignent une personne capable de répondre. Le parcours ne s’arrête pas à la qualité du bouton ; il comprend aussi la manière dont la conversation commence.',
-          'Pour faire évoluer le contenu, notez les informations déjà comprises par les nouveaux contacts et celles qu’il faut encore expliquer. Demandez, quand cela s’y prête, ce qui les a amenés à vous écrire. Ces retours ne garantissent pas davantage de demandes, mais ils permettent d’améliorer progressivement la précision de votre présentation et la préparation des échanges.'
+          'Pour faire évoluer le contenu, notez les informations déjà comprises par les nouveaux contacts et celles qu’il faut encore expliquer. Demandez, quand cela s’y prête, ce qui les a amenés à vous écrire. Ces retours vous aident à améliorer peu à peu votre présentation et à mieux préparer les échanges.'
         ],
         items: ['Choisir une incompréhension fréquente.', 'Montrer une décision ou une démonstration de métier.', 'Préciser le contexte des preuves présentées.', 'Adapter la destination du contenu au besoin du visiteur.', 'Organiser la réception et la lecture des demandes.']
       }

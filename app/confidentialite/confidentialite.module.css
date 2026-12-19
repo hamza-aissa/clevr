@@ -1,0 +1,10 @@
+.page { background: var(--surface); color: var(--text-primary); font-family: var(--sans); }
+.wrap { width: min(720px, 88%); margin-inline: auto; padding-block: clamp(130px, 12vw, 176px) clamp(64px, 7vw, 96px); }
+.wrap h1 { font-size: clamp(36px, 4.8vw, 68px); line-height: 1.07; letter-spacing: -.04em; font-weight: 500; }
+.lead { margin-block-start: 20px; font-size: 19px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.wrap section { margin-block-start: 44px; }
+.wrap h2 { font-size: 24px; line-height: 1.3; letter-spacing: -.03em; font-weight: 500; }
+.wrap section p, .wrap li { margin-block-start: 12px; font-size: var(--copy-size); line-height: 1.75; color: var(--muted); text-wrap: pretty; }
+.wrap ul { margin: 0; padding-inline-start: 20px; }
+.wrap section a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.date { margin-block-start: 48px; font-size: 14px; color: var(--muted); }

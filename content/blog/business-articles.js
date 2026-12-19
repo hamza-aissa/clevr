@@ -88,7 +88,7 @@ export const businessArticles = [
         heading: 'Partir d’une question déjà posée par les clients',
         paragraphs: [
           'Les meilleurs points de départ sont souvent présents dans vos échanges commerciaux. « À qui s’adresse cette solution ? », « Comment préparez-vous une mission ? » ou « Pourquoi avoir choisi ce fonctionnement ? » permettent d’exprimer une expertise sans réciter la présentation complète de l’entreprise.',
-          'Préparez une réponse en trois temps : la situation rencontrée, votre manière de l’aborder et un exemple que vous pouvez partager. Dans le travail documenté pour Ishri, la parole du fondateur complète les contenus qui expliquent la plateforme aux vendeurs. Elle s’inscrit dans une direction éditoriale ; elle ne constitue pas, à elle seule, une preuve de résultats commerciaux.'
+          'Préparez une réponse en trois temps : la situation rencontrée, votre manière de l’aborder et un exemple que vous pouvez partager. Pour Ishri, par exemple, la parole du fondateur complète les reels qui expliquent la plateforme aux vendeurs.'
         ]
       },
       {
