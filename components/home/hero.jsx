@@ -76,7 +76,7 @@ export default function HomeHero() {
           <p className="home-hero-lead"><span>{t('Stratégie, tournage et montage de vos reels.')}</span><span>{t('De l’idée à la croissance.')}</span></p>
           <div className="home-hero-actions">
             <Link className="home-button" href="/contact">{t('Demander un devis gratuit')}</Link>
-            <a className="home-text-link" href="#work">{t('Voir nos réalisations')}</a>
+            <Link className="home-text-link" href="/work">{t('Voir nos réalisations')}</Link>
           </div>
         </div>
         <button className="home-hero-pause" type="button" onClick={toggleVideo} aria-label={paused ? t('Relancer la vidéo de fond') : t('Mettre en pause la vidéo de fond')}>

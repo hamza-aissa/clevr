@@ -11,6 +11,7 @@ import SelectedProjects from '../home/selected-projects.jsx';
 import HomeServices from '../home/services.jsx';
 import Collaboration from '../home/collaboration.jsx';
 import HomeContact from '../home/contact.jsx';
+import PortfolioWall from '../home/portfolio-wall.jsx';
 import SiteFooter from '../layout/site-footer.jsx';
 import AgencyStructuredData from '../home/agency-structured-data.jsx';
 
@@ -36,6 +37,7 @@ export default async function HomePage() {
         <Collaboration creations={creations} />
         <HomeContact />
         <HomeNews articles={articles} />
+        <PortfolioWall />
         <SiteFooter />
       </main>
     </>

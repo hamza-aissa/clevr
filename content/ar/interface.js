@@ -65,6 +65,8 @@ export const interfaceTexts = {
   'Stratégie, tournage et montage de vos reels.': 'استراتيجية وتصوير ومونتاج للريلز.',
   'De l’idée à la croissance.': 'من الفكرة إلى النموّ.',
   'Voir nos réalisations': 'شاهد أعمالنا',
+  'Voir notre portfolio': 'شاهد معرض أعمالنا',
+  'Notre portfolio': 'معرض أعمالنا',
   'Relancer la vidéo de fond': 'تشغيل فيديو الخلفية',
   'Mettre en pause la vidéo de fond': 'إيقاف فيديو الخلفية',
   'Ils nous ont fait confiance.': 'وثقوا بنا.',

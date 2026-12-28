@@ -229,7 +229,7 @@
 .home-cta-agency .home-text-link { margin-block-start: 16px; color: var(--surface); }
 .home-cta-agency .home-text-link:hover { color: var(--surface-accent); }
 .home-cta-bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-block-start: 40px; }
-.home-cta-bars > span { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #a8b5a085, #a8b5a008); }
+.home-cta-bars > span { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #a8b5a085, #a8b5a0b3 35%, var(--surface)); }
 .home-cta :focus-visible { outline: 2px solid var(--surface); outline-offset: 5px; }
 @media (max-width: 1000px) {
   .home-cta-panel { padding: 48px 6% 0; }
@@ -345,3 +345,57 @@
 /* From one language to the other: a short fade instead of a white flash. */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Portfolio wall, right before the footer. White like the page: the bars of the green panel
+   above fade into it, so the graph seems to grow out of the work. */
+.home-wall { --wall-card: max(clamp(168px, 15vw, 220px), 9vw); --wall-gap: 16px; position: relative; isolation: isolate; overflow: hidden; background: var(--surface); }
+.home-wall-rows { display: grid; gap: var(--wall-gap); padding-block: 40px; }
+.home-wall-track { display: flex; width: max-content; animation: home-wall-scroll 80s linear infinite; }
+/* The second row runs the other way, half a card out of step. */
+.home-wall-track + .home-wall-track { animation-direction: reverse; animation-delay: -3.3s; }
+.home-wall[data-paused="true"] .home-wall-track { animation-play-state: paused; }
+.home-wall-list { display: flex; flex: none; gap: var(--wall-gap); padding-right: var(--wall-gap); }
+.home-wall-list > span { flex: none; width: var(--wall-card); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--surface-accent); }
+.home-wall-list img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes home-wall-scroll { to { transform: translate3d(-50%, 0, 0); } }
+/* White veil: thicker behind the button and on the four edges. It clears a little on hover. */
+.home-wall-veil { position: absolute; inset: 0; z-index: 1; transition: opacity .6s var(--ease); background:
+  linear-gradient(180deg, #fff 0, #fff0 26%, #fff0 78%, #fff 100%),
+  linear-gradient(90deg, #fff 0, #fff0 18%, #fff0 82%, #fff 100%),
+  radial-gradient(50% 46% at 50% 50%, #ffffffb3, #fff0),
+  #ffffff80; }
+.home-wall-link { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding-inline: 24px; }
+.home-wall-button { position: relative; display: inline-flex; align-items: center; gap: clamp(16px, 2vw, 28px); padding: 14px 14px 14px clamp(28px, 3.4vw, 48px); border-radius: 999px; background: var(--green); color: var(--surface);
+  font-size: clamp(22px, 3.4vw, 48px); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap; box-shadow: 0 28px 56px -20px rgba(23, 52, 46, .6); transition: background .2s, transform .4s var(--ease); }
+.home-wall-button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--green); animation: home-wall-pulse 2.8s ease-out infinite; }
+.home-wall[data-paused="true"] .home-wall-button::before { animation-play-state: paused; }
+@keyframes home-wall-pulse { 0% { opacity: .35; transform: none; } 70%, 100% { opacity: 0; transform: scale(1.09, 1.42); } }
+.home-wall-button > i { display: grid; place-items: center; flex: none; width: clamp(52px, 5.4vw, 80px); aspect-ratio: 1; border-radius: 50%; background: var(--surface-accent); color: var(--green); font-style: normal; letter-spacing: 0; }
+.home-wall-button > i > svg { width: 46%; transition: transform .4s var(--ease); }
+html[dir="rtl"] .home-wall-button > i > svg { scale: -1 1; }
+html[dir="rtl"] .home-wall-button { padding: 14px clamp(28px, 3.4vw, 48px) 14px 14px; }
+.home-wall-link:focus-visible { outline: none; }
+.home-wall-link:focus-visible .home-wall-button { outline: 3px solid var(--green); outline-offset: 6px; }
+.home-wall-link:active .home-wall-button { transform: scale(.97); }
+@media (hover: hover) {
+  .home-wall:hover .home-wall-veil { opacity: .72; }
+  .home-wall-link:hover .home-wall-button { background: #103e2d; transform: translateY(-3px); }
+  .home-wall-link:hover .home-wall-button > i > svg { transform: translateX(5px); }
+}
+@media (max-width: 700px) {
+  .home-wall { --wall-card: 148px; --wall-gap: 12px; }
+  .home-wall-rows { padding-block: 32px; }
+  .home-wall-track { animation-duration: 64s; }
+  .home-wall-list > span { border-radius: 14px; }
+  .home-wall-button { padding: 10px 10px 10px 26px; font-size: clamp(20px, 6.2vw, 26px); }
+  html[dir="rtl"] .home-wall-button { padding: 10px 26px 10px 10px; }
+  .home-wall-veil { background:
+    linear-gradient(180deg, #fff 0, #fff0 24%, #fff0 80%, #fff 100%),
+    linear-gradient(90deg, #ffffffb3 0, #fff0 16%, #fff0 84%, #ffffffb3 100%),
+    radial-gradient(80% 34% at 50% 50%, #ffffffb3, #fff0),
+    #ffffff73; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-wall-track, .home-wall-button::before { animation: none; }
+  .home-wall-button, .home-wall-button > i > svg, .home-wall-veil { transition: none; }
+}
