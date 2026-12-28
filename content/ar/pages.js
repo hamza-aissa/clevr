@@ -30,6 +30,10 @@ export const pageTexts = {
   'Équipe efficace, accompagnement complet de l’idée à la publication.': 'فريق فعّال ومرافقة كاملة من الفكرة إلى النشر.',
   'Un seul interlocuteur. Devis gratuit. Réponse en moins de 24 h.': 'شخص واحد تتعامل معه. عرض سعر مجاني. ردّ في أقل من 24 ساعة.',
   'Qui sommes-nous ?': 'من نحن؟',
+  'Une équipe efficace': 'فريق فعّال',
+  'De l’idée à la publication': 'من الفكرة إلى النشر',
+  'Un seul interlocuteur': 'شخص واحد تتعامل معه',
+  'Notre page et nos nouveautés.': 'صفحتنا وآخر أخبارنا.',
 
   // Agency
   'Qui sommes-nous': 'من نحن',

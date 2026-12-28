@@ -228,6 +228,7 @@
 .home-cta-agency p + p { margin-block-start: 16px; }
 .home-cta-agency .home-text-link { margin-block-start: 16px; color: var(--surface); }
 .home-cta-agency .home-text-link:hover { color: var(--surface-accent); }
+.home-cta-agency ul { display: none; }
 .home-cta-bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-block-start: 40px; }
 .home-cta-bars > span { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #a8b5a085, #a8b5a0b3 35%, var(--surface)); }
 .home-cta :focus-visible { outline: 2px solid var(--surface); outline-offset: 5px; }
@@ -237,13 +238,21 @@
 }
 @media (max-width: 700px) {
   [data-page="home"] { --home-space-section: 40px; }
-  .home-cta-panel { padding: 32px 24px 0; }
-  .home-cta-content { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .home-cta-invitation h2 { font-size: clamp(34px, 8.8vw, 48px); }
-  .home-cta-invitation > p { margin-block: 20px 24px; }
-  .home-cta-email { font-size: 13px; }
-  .home-cta-agency h3 { font-size: 26px; }
-  .home-cta-agency p { margin-block-start: 16px; }
+  .home-cta-panel { padding: 48px 24px 0; }
+  .home-cta-content { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .home-cta-invitation h2 { font-size: clamp(40px, 12vw, 60px); line-height: 1.02; }
+  .home-cta-invitation > p { margin-block: 16px 28px; line-height: 1.6; }
+  /* One full-width button, its second choice centred underneath. The email is in the footer, just below. */
+  .home-cta-invitation > .home-button { display: flex; justify-content: center; min-height: 60px; margin-inline-end: 0; font-size: 18px; }
+  .home-cta-invitation > .home-text-link { display: flex; justify-content: center; margin-top: 8px; }
+  .home-cta-email { display: none; }
+  .home-cta-agency { padding: 24px 24px 12px; border-radius: 20px; background: #ffffff12; }
+  .home-cta-agency h3 { font-size: 22px; }
+  .home-cta-agency > p { display: none; }
+  .home-cta-agency ul { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .home-cta-agency li { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.4; }
+  .home-cta-agency li > svg { flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--surface-accent); color: var(--green); }
+  .home-cta-agency .home-text-link { margin-block-start: 12px; color: var(--surface-accent); text-decoration: underline; text-underline-offset: 5px; }
   .home-cta-bars { height: 112px; gap: 8px; margin-block-start: 32px; }
   .home-cta-bars > span { border-radius: 5px 5px 0 0; }
 }

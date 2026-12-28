@@ -27,6 +27,7 @@ export default async function SiteFooter() {
           <div className={styles.brand}>
             <Link href="/" className={styles.logo} aria-label={t('Clevr, accueil')}><BrandLogo /></Link>
             <p>{t('Agence de croissance digitale à La Marsa. Stratégie, tournage, montage, publication.')}</p>
+            <div className={styles.socials}>
             <a className={styles.social} href="https://www.instagram.com/clevr.agency/" target="_blank" rel="noreferrer">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -35,6 +36,11 @@ export default async function SiteFooter() {
               </svg>
               Instagram<span className="sr-only"> {t('(nouvel onglet)')}</span>
             </a>
+            <a className={styles.social} href="https://www.facebook.com/clevragency" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" width="20" height="20" viewBox="3 4 18 18" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.4-3.5 3.6V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9.2c0-.5.2-.7.7-.7Z" /></svg>
+              Facebook<span className="sr-only"> {t('(nouvel onglet)')}</span>
+            </a>
+            </div>
           </div>
           <div className={styles.columns}>
             <div>
@@ -51,8 +57,8 @@ export default async function SiteFooter() {
               <ul>
                 <li><a href="mailto:contact@clevr-agency.com">contact@clevr-agency.com</a></li>
                 <li><a href="tel:+21628762120" dir="ltr">+216 28 762 120</a></li>
-                <li><a href="https://wa.me/21628762120" target="_blank" rel="noreferrer">WhatsApp<span className="sr-only"> {t('(nouvel onglet)')}</span></a></li>
-                <li><Link href="/contact">{t('Nous écrire')}</Link></li>
+                <li className={styles.wide}><a href="https://wa.me/21628762120" target="_blank" rel="noreferrer">WhatsApp<span className="sr-only"> {t('(nouvel onglet)')}</span></a></li>
+                <li className={styles.wide}><Link href="/contact">{t('Nous écrire')}</Link></li>
               </ul>
               <p>{t('La Marsa, Tunisie')}</p>
             </div>

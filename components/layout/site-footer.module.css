@@ -22,6 +22,7 @@
 .brand { display: flex; flex-direction: column; align-items: start; gap: 24px; }
 .logo { display: block; width: 132px; color: var(--sage); }
 .brand > p { max-width: 35ch; font-size: var(--copy-size); line-height: var(--copy-leading); color: var(--muted-dark); text-wrap: pretty; }
+.socials { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .social { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--sage); }
 .columns { display: grid; grid-template-columns: .8fr 1fr 1.35fr; gap: 32px; }
 .columns h2 { margin-block-end: 16px; font-size: 16px; font-weight: 500; line-height: 1.5; }
@@ -49,17 +50,34 @@
 }
 
 @media (max-width: 600px) {
-  .panel { padding-block-start: 32px; padding-inline: 24px; }
-  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .panel { padding-block-start: 48px; padding-inline: 24px; }
+  .top { gap: 32px; }
+  .brand { gap: 16px; align-items: stretch; }
+  .brand > p { font-size: 17px; line-height: 1.6; }
+  .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block-start: 8px; }
+  .social { justify-content: center; min-height: 50px; border: 1px solid #ffffff2e; border-radius: 999px; }
+  .columns { grid-template-columns: .8fr 1fr; gap: 32px 24px; padding-block-start: 32px; border-block-start: 1px solid #ffffff2e; }
+  .columns h2 { margin-block-end: 8px; font-size: 14px; color: var(--sage); }
+  .columns li + li { margin-block-start: 0; }
+  .columns a { font-size: 16px; color: var(--ink); }
+  /* Already in the bar fixed at the bottom of the screen, and in the menu. */
+  .columns .serviceContact, .wide { display: none; }
   .contact { grid-column: 1 / -1; }
-  .bottom { flex-direction: column; align-items: flex-start; }
+  .contact > p { margin-block-start: 8px; font-size: 16px; }
   .signature { margin-block-start: 32px; }
+  .bottom { flex-direction: column; text-align: center; }
+  .bottom nav { justify-content: center; gap: 0 20px; }
 }
 
 .newsletter { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.4fr); gap: 64px; margin-top: 48px; padding-top: 40px; border-top: 1px solid #ffffff2e; }
 .newsletter h2 { font-size: clamp(28px,3vw,40px); line-height: 1.15; letter-spacing: -.035em; font-weight: 500; }
 .newsletter p { margin-top: 16px; max-width: 38ch; color: var(--muted-dark); font-size: 16px; line-height: 1.7; }
-@media (max-width: 900px) { .newsletter { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 900px) { .newsletter { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+@media (max-width: 600px) {
+  .newsletter { gap: 20px; margin-block-start: 32px; padding: 24px 20px; border: 0; border-radius: 20px; background: #ffffff12; }
+  .newsletter h2 { font-size: 26px; }
+  .newsletter h2 + p { margin-block-start: 8px; line-height: 1.6; }
+}
 
 /* Looks like the legal links beside it. */
 .consent { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
